@@ -1,9 +1,14 @@
 .home-hero {
   position: relative;
   width: 100%;
-  height: clamp(470px, 46vw, 560px);
+  min-height: clamp(470px, 46vw, 560px);
   background: var(--color-background);
   border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 58%, var(--color-border-strong));
+}
+
+.home-hero > .parallax-frame {
+  height: auto;
+  min-height: inherit;
 }
 
 .home-banner {
@@ -13,7 +18,8 @@
 }
 
 .home-banner-overlay {
-  position: absolute;
+  position: relative;
+  min-height: inherit;
   inset: 0;
   display: flex;
   align-items: center;
@@ -119,7 +125,7 @@
 
 @media (max-width: 640px) {
   .home-hero {
-    height: clamp(540px, 138vw, 650px);
+    min-height: clamp(540px, 138vw, 650px);
   }
 
   .home-banner-copy {

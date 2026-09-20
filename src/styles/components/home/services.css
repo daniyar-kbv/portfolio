@@ -59,6 +59,18 @@
   max-width: 620px;
 }
 
+.home-service-copy h3 a {
+  display: inline-block;
+  padding-block: 8px;
+  margin-block: -8px;
+  min-height: 44px;
+}
+
+.home-service-copy h3 a:hover,
+.home-service-copy h3 a:focus-visible {
+  color: var(--color-accent-hover);
+}
+
 .home-service-card:not(.home-service-card--featured) .home-service-copy {
   max-width: 260px;
 }

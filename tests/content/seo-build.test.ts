@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { services, servicePath } from '../../src/data/services';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -8,6 +9,9 @@ const repoRoot = path.resolve(__dirname, '../..');
 const distDir = path.join(repoRoot, 'dist');
 const projectsDistDir = path.join(distDir, 'projects');
 const failures: string[] = [];
+const siteUrl = new URL(process.env.SITE_URL || 'http://localhost:4321');
+const url = (route: string) => new URL(route, siteUrl).href;
+const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function addFailure(scope: string, message: string) {
   failures.push(`${scope}: ${message}`);
@@ -15,7 +19,9 @@ function addFailure(scope: string, message: string) {
 
 async function readBuiltHtml(scope: string, relativePath: string): Promise<string> {
   try {
-    return await readFile(path.join(distDir, relativePath), 'utf8');
+    const html = await readFile(path.join(distDir, relativePath), 'utf8');
+    // Astro uses numeric entities in attributes and named entities in text.
+    return html.replace(/&#38;/g, '&amp;').replace(/&#34;/g, '&quot;');
   } catch (error) {
     addFailure(scope, `unable to read ${relativePath}: ${error instanceof Error ? error.message : String(error)}`);
     return '';
@@ -60,16 +66,19 @@ function assertHomepageSeo(html: string) {
   expectIncludes(
     scope,
     html,
-    '<title>Dan Kurman | Senior iOS Developer for Native &amp; AI Apps</title>',
+    '<title>Dan Kurman | Senior Mobile App Developer | iOS &amp; Swift</title>',
     'homepage title template is missing',
   );
   expectIncludes(
     scope,
     html,
-    'Senior native iOS developer building Swift/SwiftUI apps, AI-powered features, StoreKit monetization, Stripe/Apple Pay checkout, and App Store-ready releases.',
+    '<meta name="description" content="Senior mobile app developer with deep Swift and SwiftUI expertise. Build, rescue, and launch apps with reliable API integration, payments, and release support.">',
     'homepage meta description is missing',
   );
-  expectIncludes(scope, html, '<link rel="canonical" href="http://localhost:4321/">', 'homepage canonical is missing');
+  expectIncludes(scope, html, `<link rel="canonical" href="${url('/')}">`, 'homepage canonical is missing');
+  expectIncludes(scope, html, 'Senior Mobile App Developer · Native iOS Specialist', 'approved role label is missing');
+  expectIncludes(scope, html, 'I build, rescue, and launch production mobile apps.', 'approved hero headline is missing');
+  expectIncludes(scope, html, 'Native iOS and Swift are my deepest expertise.', 'native specialization is missing');
   expectIncludes(scope, html, 'href="/assets/favicon/favicon-32.png" type="image/png" sizes="32x32"', '32px favicon link is missing');
   expectIncludes(scope, html, 'href="/assets/favicon/favicon-96.png" type="image/png" sizes="96x96"', '96px favicon link is missing');
   expectIncludes(scope, html, 'href="/assets/favicon/apple-touch-icon.png" sizes="180x180"', 'Apple touch icon link is missing');
@@ -96,7 +105,7 @@ function assertProjectSeo(html: string) {
   expectIncludes(
     scope,
     html,
-    '<link rel="canonical" href="http://localhost:4321/projects/blackville">',
+    `<link rel="canonical" href="${url('/projects/blackville')}">`,
     'project canonical is missing',
   );
 
@@ -105,6 +114,84 @@ function assertProjectSeo(html: string) {
     if (!hasJsonLdType(nodes, type)) {
       addFailure(scope, `JSON-LD graph is missing ${type}`);
     }
+  }
+}
+
+async function assertServiceSeo(homepageHtml: string) {
+  const expectedSlugs = [
+    'mobile-app-development', 'ios-app-development', 'app-rescue-modernization',
+    'storekit-payments-monetization', 'mobile-backend-api-integration', 'ai-mobile-app-integration',
+  ];
+  const actualSlugs = services.map((service) => service.slug);
+  if (actualSlugs.length !== expectedSlugs.length || expectedSlugs.some((slug) => !actualSlugs.includes(slug))) {
+    addFailure('services', 'the six approved service routes must exist exactly once');
+  }
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
+  const sitemapFiles = (await readdir(distDir)).filter((file) => /^sitemap-\d+\.xml$/.test(file));
+  const sitemap = (await Promise.all(sitemapFiles.map((file) => readFile(path.join(distDir, file), 'utf8')))).join('');
+  const sitemapUrls = new Set(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]));
+  const homepageServices = homepageHtml.match(/<section id="services"[\s\S]*?<\/section>/)?.[0] || '';
+
+  for (const service of services) {
+    const scope = `services/${service.slug}/index.html`;
+    const html = await readBuiltHtml(scope, scope);
+    const canonical = url(servicePath(service.slug));
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1] || '';
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1] || '';
+    if (!title || titles.has(title)) addFailure(scope, 'missing or duplicate rendered title');
+    if (!description || descriptions.has(description)) addFailure(scope, 'missing or duplicate rendered description');
+    titles.add(title);
+    descriptions.add(description);
+    expectIncludes(scope, html, `<title>${escapeHtml(service.seoTitle)}</title>`, 'wrong service title');
+    expectIncludes(scope, html, `<meta name="description" content="${escapeHtml(service.description)}">`, 'wrong service description');
+    expectIncludes(scope, html, `<link rel="canonical" href="${canonical}">`, 'wrong service canonical');
+    expectIncludes(scope, html, `property="og:url" content="${canonical}"`, 'wrong Open Graph URL');
+    for (const [attribute, key, value] of [
+      ['property', 'og:title', service.seoTitle], ['property', 'og:description', service.description],
+      ['name', 'twitter:title', service.seoTitle], ['name', 'twitter:description', service.description],
+    ]) {
+      expectIncludes(scope, html, `${attribute}="${key}" content="${escapeHtml(value)}"`, `missing ${key}`);
+    }
+    expectIncludes(scope, html, 'name="twitter:card" content="summary_large_image"', 'missing Twitter card');
+    const headings = Array.from(html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g));
+    if (headings.length !== 1 || headings[0][1] !== escapeHtml(service.heading)) addFailure(scope, 'expected one descriptive H1');
+    expectIncludes(scope, homepageServices, `href="${servicePath(service.slug)}"`, 'homepage card does not link to the service');
+    if (!sitemapUrls.has(canonical)) addFailure(scope, 'service canonical is missing from the sitemap');
+
+    const nodes = parseJsonLd(scope, html);
+    const serviceNode = nodes.find((node) => node['@type'] === 'Service');
+    const provider = serviceNode?.provider as Record<string, unknown> | undefined;
+    if (serviceNode?.url !== canonical || serviceNode?.['@id'] !== `${canonical}#service` ||
+        serviceNode?.name !== service.title || serviceNode?.description !== service.description ||
+        provider?.['@id'] !== `${url('/')}#person` || provider?.name !== 'Daniyar Kurmanbayev' || provider?.alternateName !== 'Dan Kurman') {
+      addFailure(scope, 'Service schema or provider identity is incorrect');
+    }
+    const breadcrumb = nodes.find((node) => node['@type'] === 'BreadcrumbList');
+    const items = breadcrumb?.itemListElement as Array<Record<string, unknown>> | undefined;
+    if (items?.length !== 3 || items[0]?.item !== url('/') || items[1]?.item !== url('/#services') || items[2]?.item !== canonical) {
+      addFailure(scope, 'service breadcrumb URLs are incorrect');
+    }
+    if (/"(?:aggregateRating|review|offers|price|areaServed|address)"/.test(JSON.stringify(nodes))) {
+      addFailure(scope, 'service schema must not add ratings, prices, or geography');
+    }
+    const proofSection = html.match(/<section id="service-proof"[\s\S]*?<\/section>/)?.[0] || '';
+    const projectLinks = Array.from(proofSection.matchAll(/<a\b[^>]*href="\/projects\/([^"/]+)"/g), (match) => match[1]);
+    if (projectLinks.length < 2 || projectLinks.length > 4 || new Set(projectLinks).size !== projectLinks.length) {
+      addFailure(scope, 'expected 2–4 distinct, crawlable proof links');
+    }
+    for (const item of service.proof) {
+      if (!projectLinks.includes(item.slug)) addFailure(scope, `missing proof link: ${item.slug}`);
+      await readBuiltHtml(scope, `projects/${item.slug}/index.html`);
+      expectIncludes(scope, proofSection, escapeHtml(item.text), `missing evidence context for ${item.slug}`);
+    }
+    for (const relatedSlug of service.related) {
+      if (!actualSlugs.includes(relatedSlug) || relatedSlug === service.slug) addFailure(scope, `invalid related service: ${relatedSlug}`);
+      expectIncludes(scope, html, `href="${servicePath(relatedSlug)}"`, 'missing related service link');
+    }
+    expectIncludes(scope, html, 'href="#service-contact"', 'missing contact CTA');
+    expectIncludes(scope, html, 'href="mailto:', 'missing direct email contact');
+    if (html.includes('/projects/meta-purchase-attribution')) addFailure(scope, 'private attribution project is linked');
   }
 }
 
@@ -142,6 +229,7 @@ async function assertRelatedLinks() {
 
 const homepageHtml = await readBuiltHtml('dist/index.html', 'index.html');
 assertHomepageSeo(homepageHtml);
+await assertServiceSeo(homepageHtml);
 
 const blackvilleHtml = await readBuiltHtml('dist/projects/blackville/index.html', 'projects/blackville/index.html');
 assertProjectSeo(blackvilleHtml);

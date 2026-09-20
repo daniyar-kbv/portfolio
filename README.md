@@ -28,6 +28,8 @@ The Wix CSV and asset export workflow is retained only as legacy migration tooli
 - Legacy local asset manifest: `src/data/local-assets.json`
 - Local asset copies: `public/assets/`
 - Site metadata and contact data: `src/data/site.ts`
+- Service content and proof mapping: `src/data/services.ts`
+- Shared service page template: `src/pages/services/[slug].astro`
 - Legacy Wix migration scripts: `scripts/legacy-wix/`
 
 Source content used for imports:
@@ -72,6 +74,15 @@ Run golden-source content integrity checks:
 ```bash
 npm run test:content
 ```
+
+Check Astro/TypeScript and built-page SEO (including service routes and sitemap):
+
+```bash
+npm run check
+npm run test:seo
+```
+
+`test:seo` uses `SITE_URL` when supplied, matching the build configuration. Service copy and routes derive from `src/data/services.ts`; proof links must resolve to checked-in project pages. Preserve distinct buyer intent and verified project context when editing them.
 
 Run the full Playwright suite:
 

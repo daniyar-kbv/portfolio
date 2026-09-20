@@ -21,7 +21,7 @@ const serviceSymbols: Record<ServiceIcon, string> = {
 <SectionShell
   id="services"
   title="How I can help"
-  description="Focused support for founders and teams who need senior iOS execution without losing product judgment."
+  description="Build, rescue, launch, and maintain your mobile product, with deep native iOS expertise and ownership beyond the app."
   class="home-services-section"
 >
   <div class="home-service-grid">
@@ -37,7 +37,7 @@ const serviceSymbols: Record<ServiceIcon, string> = {
             />
           </span>
           <div class="home-service-copy">
-            <h3>{service.title}</h3>
+            <h3><a href={service.href}>{service.title}<span aria-hidden="true"> ›</span></a></h3>
             <p>{service.description}</p>
           </div>
         </article>

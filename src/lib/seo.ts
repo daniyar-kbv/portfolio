@@ -1,6 +1,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { siteAssets } from '../data/assets';
 import { siteContact, siteOwner } from '../data/identity';
+import { servicePath, type Service } from '../data/services';
 
 export type JsonLdNode = Record<string, unknown>;
 type ProjectEntry = CollectionEntry<'projects'>;
@@ -30,6 +31,38 @@ export function absoluteUrl(pathOrUrl: string | undefined, site: URL | undefined
 
 export function formatProjectSeoTitle(project: ProjectEntry): string {
   return `${project.data.title} Case Study | ${project.data.subtitle} | ${siteOwner.publicName}`;
+}
+
+export function buildServiceStructuredData(service: Service, site: URL | undefined): JsonLdNode[] {
+  const pageUrl = absoluteUrl(servicePath(service.slug), site);
+  const siteUrl = absoluteUrl('/', site);
+
+  return [
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: service.title,
+      serviceType: service.title,
+      description: service.description,
+      url: pageUrl,
+      provider: {
+        '@type': 'Person',
+        '@id': `${siteUrl}#person`,
+        name: siteOwner.legalName,
+        alternateName: siteOwner.publicName,
+        url: siteUrl,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Portfolio', item: siteUrl },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: absoluteUrl('/#services', site) },
+        { '@type': 'ListItem', position: 3, name: service.title, item: pageUrl },
+      ],
+    },
+  ];
 }
 
 function personNode(pageUrl?: string, imageUrl?: string): JsonLdNode {

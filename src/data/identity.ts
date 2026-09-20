@@ -3,7 +3,7 @@ export const siteOwner = {
   publicName: 'Dan Kurman',
   legalName: 'Daniyar Kurmanbayev',
   portfolioName: 'Daniyar Kurmanbayev (Dan Kurman)',
-  role: 'Senior iOS Developer / Technical PM',
+  role: 'Senior Mobile App Developer · Native iOS Specialist',
   location: 'Toronto, Canada',
 };
 

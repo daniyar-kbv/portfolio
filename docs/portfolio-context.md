@@ -18,15 +18,16 @@ This file captures project knowledge and decisions that should survive across ch
 - Current homepage treatment intentionally makes `Dan Kurman` a visible primary hero identity and uses `Daniyar Kurmanbayev · Toronto, Canada` as secondary supporting identity.
 - Contact sections should also make `Dan Kurman` primary and use `Daniyar Kurmanbayev` as the secondary/full legal identity.
 - `siteOwner.publicName` and `siteOwner.legalName` in `src/data/identity.ts` are the source for this public/legal identity split.
-- Default formal role line: `Senior iOS Developer / Technical PM`.
-- Homepage hero role label: `Senior native iOS developer`.
+- Website lead identity (September 17, 2026 positioning): `Senior Mobile App Developer` with deep native iOS expertise.
+- Homepage hero and shared role label: `Senior Mobile App Developer · Native iOS Specialist`.
 - Location/contact data live in `src/data/identity.ts`.
-- Tone: senior iOS/product engineer with production delivery, architecture cleanup, launch readiness, and client communication strength.
+- Tone: a senior mobile/product engineer with native iOS as the deepest specialization, production delivery, architecture cleanup, launch readiness, and client communication strength. Broader scope must not imply equal historical expertise across frameworks.
 - The homepage is intentionally client-first for Upwork, LinkedIn, and resume traffic while staying platform-neutral. It should persuade founders/clients first, with recruiter usefulness as a secondary benefit.
-- Homepage positioning is: `I build reliable native iOS apps and AI-powered mobile features.`
+- Homepage headline is: `I build, rescue, and launch production mobile apps.` The commercial promise covers building, rescuing, launching, and maintaining mobile products end to end. Supporting copy keeps Swift/native iOS depth explicit alongside backend APIs, payments, AI features, stability, releases, and ongoing development.
 - AI positioning should mean AI service/API integration for native products: native UX, backend proxy/API integration, persistence, usage limits, credits/paywalls, cost/failure-state handling, and App Store-ready delivery.
 - Do not position the user as an ML researcher, custom model-training engineer, or AI lab/research profile.
 - Main conversion path is Contact. Do not add Upwork-specific language, rates, availability claims, testimonials, or unverified metrics unless the user explicitly approves them.
+- The September website update deliberately preserves existing location text and Canadian JSON-LD data. A geography change needs a separate decision; do not add new local SEO claims to service pages.
 
 ## Design Direction
 
@@ -64,14 +65,10 @@ This file captures project knowledge and decisions that should survive across ch
   - selected client outcomes,
   - `More selected work` archive,
   - contact.
-- Service areas are problem-based, not technology-category based:
-  - native iOS apps from design to release,
-  - AI-powered mobile features,
-  - payments, StoreKit, and entitlements,
-  - launch readiness and stabilization,
-  - legacy app rescue and architecture cleanup,
-  - mobile and backend integration.
-- The first two homepage services (`Native iOS apps from design to release` and `AI-powered mobile features`) are intentionally featured as larger Apple-style tiles. The remaining services are supporting tiles.
+- Service areas connect buyer problems with verified specialization: mobile app development, native iOS development, app rescue/modernization, payments/monetization, mobile backend/API integration, and AI feature integration.
+- The first two homepage services (`Mobile app development` and `Native iOS development`) are featured as larger Apple-style tiles. The remaining services are supporting tiles. Every title is a crawlable link to its dedicated service page.
+- The homepage Services section remains the navigation hub. Six pages do not currently need another index route or header item. Existing related-project links stay in the project template; service pages provide the new contextual proof links.
+- Homepage hero sizing is content-driven with the existing minimum-height treatment so the longer role/supporting copy remains visible on narrow screens.
 - Homepage services use exported SF Symbols from `public/assets/sf-symbols/`, selected through `serviceAreas[].icon` and rendered as monochrome CSS masks; keep them subtle and HIG-like rather than decorative.
 - Selected homepage proof is intentionally curated:
   - large cards: `blackville`, `kalyan-studio-apps`, `hashtaggenerator`, `mountainxperience-tracking`;
@@ -107,7 +104,10 @@ This file captures project knowledge and decisions that should survive across ch
   - `Backend`
   - `Legacy`
   - `AI`
-- Homepage positioning, proof points, services, selected-proof slugs, and project-outcome copy live in `src/data/homepage.ts`.
+- Homepage positioning, proof points, selected-proof slugs, and project-outcome copy live in `src/data/homepage.ts`. Its service cards derive from `src/data/services.ts`.
+- `src/data/services.ts` owns the six service records: card copy, metadata, buyer problem, technical scope, approach, contextual project proof, related-service slugs, and contact prompt. `src/pages/services/[slug].astro` is the shared static route/template with component-local styling and existing semantic tokens; do not duplicate it into six implementations.
+- Service routes use trailing slashes: `/services/mobile-app-development/`, `/services/ios-app-development/`, `/services/app-rescue-modernization/`, `/services/storekit-payments-monetization/`, `/services/mobile-backend-api-integration/`, `/services/ai-mobile-app-integration/`.
+- Each service contains 2–4 public case-study links. Missing proof or related-service targets fail the build. HashtagGenerator is direct AI API proof delivered as a buildable project, not an App Store launch. The AI page explicitly labels Stop Overthinking as non-AI supporting persistence/paid-access proof. Do not imply that integration of HashtagGenerator's existing API included building or training its backend model.
 - Archive sections and category taxonomy live in `src/data/project-taxonomy.ts`.
 - Owner/contact/meta data live in `src/data/identity.ts`.
 - Runtime asset paths live in `src/data/assets.ts`.
@@ -149,19 +149,22 @@ This file captures project knowledge and decisions that should survive across ch
 
 - Keep SEO platform-neutral for Upwork, LinkedIn, resume, search, and direct client traffic. Do not add keyword stuffing, fake ratings, fake testimonials, fake service pricing, or claims that are not backed by the portfolio content.
 - `astro.config.mjs` reads `SITE_URL` for canonical, Open Graph, sitemap, and JSON-LD URLs. Production deployment must set `SITE_URL` to the deployed domain.
-- Homepage title template: `Dan Kurman | Senior iOS Developer for Native & AI Apps`.
-- Homepage description should emphasize Swift/SwiftUI, AI-powered app features, StoreKit, Stripe/Apple Pay, and App Store-ready releases.
+- Homepage title: `Dan Kurman | Senior Mobile App Developer | iOS & Swift`.
+- Homepage description: `Senior mobile app developer with deep Swift and SwiftUI expertise. Build, rescue, and launch apps with reliable API integration, payments, and release support.`
+- Service pages have unique descriptive titles, descriptions, and H1s, inherited Open Graph/Twitter metadata, canonical URLs from `Astro.site`/`SITE_URL`, and generated sitemap entries. Keep each page useful for a distinct buyer intent; no artificial word-count targets, filler FAQs, near-duplicate landing pages, or location pages.
 - Project page title template: `{Project Title} Case Study | {Project Subtitle} | Dan Kurman`.
 - Project meta descriptions should continue to come from each project’s existing `description` field.
 - Base metadata should include author, canonical URL, Open Graph locale, Open Graph image dimensions/type when known, Twitter card metadata, and the favicon set.
 - JSON-LD is built in `src/lib/seo.ts`:
   - homepage emits `Person`, `ProfilePage`, and `WebSite`;
   - project pages emit `CreativeWork` and `BreadcrumbList`;
+  - service pages emit `Service` and `BreadcrumbList`, with a Person provider referencing the same homepage person ID; no added geography, prices, ratings, or reviews;
   - `Daniyar Kurmanbayev` is the full/legal person name and `Dan Kurman` is the public/alternate name;
   - LinkedIn is the stable `sameAs` URL;
   - project `typeTags` and `techTags` are used as JSON-LD keywords.
 - Related project links on case-study pages are crawlable internal links. Selection is deterministic: same category is strongest, then shared `typeTags`, then shared `techTags`, with priority as the tie-breaker. Related sections must exclude the current project and point only to valid `/projects/<slug>` routes.
 - Favicon/search asset set should include `32x32`, `96x96`, and `180x180` Apple touch icon PNG files. Runtime `.DS_Store` files should not exist under `public/`.
+- Technical SEO and structured data do not prove ranking improvements or guarantee a rich result. Use [Google's people-first SEO guidance](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [title guidance](https://developers.google.com/search/docs/appearance/title-link), [crawlable link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), and [Schema.org Service](https://schema.org/Service) when extending this architecture.
 
 ## Repository Structure Notes
 
@@ -343,6 +346,7 @@ Important checks already covered:
 - project banner lightbox keyboard behavior,
 - reduced motion disables parallax,
 - built HTML contains homepage/project SEO metadata, JSON-LD, canonical links, favicon links, and valid related case-study links,
+- all six service routes have unique metadata, canonical/social URLs, Service/provider/breadcrumb data, homepage links, valid proof links, related services, contact, and sitemap coverage; SEO tests honor `SITE_URL` so an alternate-origin build can verify portability,
 - visual snapshots for homepage and representative project pages.
 
 ## Commit And Workflow Rules

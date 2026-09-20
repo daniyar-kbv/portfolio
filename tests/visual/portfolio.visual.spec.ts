@@ -21,6 +21,26 @@ const pages: VisualPage[] = [
     viewport: { width: 390, height: 844 },
   },
   {
+    name: 'service-mobile-app-desktop',
+    path: '/services/mobile-app-development/',
+    viewport: { width: 1512, height: 900 },
+  },
+  {
+    name: 'service-mobile-app-mobile',
+    path: '/services/mobile-app-development/',
+    viewport: { width: 390, height: 844 },
+  },
+  {
+    name: 'service-ai-desktop',
+    path: '/services/ai-mobile-app-integration/',
+    viewport: { width: 1512, height: 900 },
+  },
+  {
+    name: 'service-ai-mobile',
+    path: '/services/ai-mobile-app-integration/',
+    viewport: { width: 390, height: 844 },
+  },
+  {
     name: 'slackless-desktop',
     path: '/projects/slackless',
     viewport: { width: 1512, height: 900 },

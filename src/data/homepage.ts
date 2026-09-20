@@ -1,36 +1,22 @@
 import { siteOwner } from './identity';
+import { services, servicePath } from './services';
 
-export const serviceIconNames = [
-  'iphone.gen3',
-  'wand.and.sparkles',
-  'creditcard',
-  'checkmark.seal',
-  'wrench.and.screwdriver',
-  'server.rack',
-] as const;
-
-export type ServiceIcon = (typeof serviceIconNames)[number];
-
-export type ServiceArea = {
-  title: string;
-  icon: ServiceIcon;
-  description: string;
-  featured?: boolean;
-};
+export { serviceIconNames } from './services';
+export type { ServiceIcon } from './services';
 
 export const homepageMeta = {
-  title: 'Dan Kurman | Senior iOS Developer for Native & AI Apps',
+  title: 'Dan Kurman | Senior Mobile App Developer | iOS & Swift',
   description:
-    'Senior native iOS developer building Swift/SwiftUI apps, AI-powered features, StoreKit monetization, Stripe/Apple Pay checkout, and App Store-ready releases.',
+    'Senior mobile app developer with deep Swift and SwiftUI expertise. Build, rescue, and launch apps with reliable API integration, payments, and release support.',
   ogImageAlt: 'Portfolio SEO image',
 };
 
 export const homepageHero = {
-  roleLabel: 'Senior native iOS developer',
+  roleLabel: 'Senior Mobile App Developer · Native iOS Specialist',
   primaryName: 'Dan Kurman',
-  headline: 'I build reliable native iOS apps and AI-powered mobile features.',
+  headline: 'I build, rescue, and launch production mobile apps.',
   supporting:
-    'I turn inherited codebases, AI APIs, payment flows, backend integrations, and product ideas into polished App Store-ready software.',
+    'Native iOS and Swift are my deepest expertise. I take care of the product around the app too: backend APIs, payments, AI features, production stability, releases, and ongoing development.',
   secondaryIdentity: `${siteOwner.legalName} · ${siteOwner.location}`,
   bannerAlt: 'Portfolio banner',
   ctas: [
@@ -50,7 +36,7 @@ export const homepageHero = {
 export const homepagePositioning = {
   role: siteOwner.role,
   summary:
-    'Senior native iOS developer for product teams and founders who need production-quality apps, AI API integration, launch support, and calm technical judgment.',
+    'Senior mobile app developer with deep native iOS expertise, helping founders and product teams build, rescue, launch, and maintain production mobile products end to end.',
 };
 
 export const homepageProofPoints = [
@@ -59,8 +45,8 @@ export const homepageProofPoints = [
     description: 'SwiftUI/UIKit apps shaped from design, APIs, and product requirements.',
   },
   {
-    label: 'AI API integration',
-    description: 'Text, image, and assistant features with native UX and reliable app plumbing.',
+    label: 'Mobile product ownership',
+    description: 'App flows, backend APIs, and ongoing development connected end to end.',
   },
   {
     label: 'Payments & monetization',
@@ -72,46 +58,15 @@ export const homepageProofPoints = [
   },
 ];
 
-export const serviceAreas: ServiceArea[] = [
-  {
-    title: 'Native iOS apps from design to release',
-    icon: 'iphone.gen3',
-    description:
-      'Implement polished SwiftUI/UIKit experiences, wire APIs, handle QA, and support TestFlight or App Store submission.',
-    featured: true,
-  },
-  {
-    title: 'AI-powered mobile features',
-    icon: 'wand.and.sparkles',
-    description:
-      'Turn AI APIs into native UX with backend proxy/API integration, persistence, usage limits, credits/paywalls, and clear failure states.',
-    featured: true,
-  },
-  {
-    title: 'Payments, StoreKit & entitlements',
-    icon: 'creditcard',
-    description:
-      'Build and debug IAP, subscriptions, legacy access, Stripe checkout, Apple Pay, and restore flows.',
-  },
-  {
-    title: 'Launch readiness & stabilization',
-    icon: 'checkmark.seal',
-    description:
-      'Audit risky flows, fix blockers, add monitoring, and get the app ready for real users.',
-  },
-  {
-    title: 'Legacy app rescue & architecture cleanup',
-    icon: 'wrench.and.screwdriver',
-    description:
-      'Untangle older projects, reduce fragile logic, remove dead flows, and make future changes safer.',
-  },
-  {
-    title: 'Mobile + backend integration',
-    icon: 'server.rack',
-    description:
-      'Connect apps to Firebase, PHP, Django, APIs, notifications, analytics, and release infrastructure.',
-  },
-];
+export const serviceAreas = services.map((service) => ({
+  title: service.title,
+  icon: service.icon,
+  description: service.summary,
+  featured: service.featured,
+  href: servicePath(service.slug),
+}));
+
+export type ServiceArea = (typeof serviceAreas)[number];
 
 export const featuredProofSlugs = [
   'blackville',

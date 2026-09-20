@@ -1,4 +1,31 @@
 import { expect, test, type Page } from '@playwright/test';
+import { services, servicePath } from '../../src/data/services';
+
+test('service pages remain readable and reachable across screen sizes', async ({ page }) => {
+  for (const width of [320, 390, 834, 1512]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const service of services) {
+      await page.goto(servicePath(service.slug), { waitUntil: 'domcontentloaded' });
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(service.heading);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      const contactLink = page.getByRole('link', { name: 'Discuss your app' });
+      await contactLink.focus();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(/#service-contact$/);
+      await expect(page.getByRole('link', { name: 'Email Dan Kurman' })).toBeInViewport();
+    }
+  }
+});
+
+test('homepage service links navigate to their matching page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const service of services) {
+    await page.goto('/#services', { waitUntil: 'domcontentloaded' });
+    await page.locator('#services').getByRole('link', { name: service.title, exact: false }).click();
+    await expect(page).toHaveURL(new RegExp(`${servicePath(service.slug)}$`));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(service.heading);
+  }
+});
 
 async function openSlackLessProject(page: Page) {
   await page.setViewportSize({ width: 1512, height: 900 });
