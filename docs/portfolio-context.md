@@ -22,8 +22,7 @@ This file captures project knowledge and decisions that should survive across ch
 - Homepage hero and shared role label: `Senior Mobile App Developer · Native iOS Specialist`.
 - Location/contact data live in `src/data/identity.ts`.
 - Tone: a senior mobile/product engineer with native iOS as the deepest specialization, production delivery, architecture cleanup, launch readiness, and client communication strength. Broader scope must not imply equal historical expertise across frameworks.
-- The homepage is intentionally client-first for Upwork, LinkedIn, and resume traffic while staying platform-neutral. It should persuade founders/clients first, with recruiter usefulness as a secondary benefit.
-- Homepage headline is: `I build, rescue, and launch production mobile apps.` The commercial promise covers building, rescuing, launching, and maintaining mobile products end to end. Supporting copy keeps Swift/native iOS depth explicit alongside backend APIs, payments, AI features, stability, releases, and ongoing development.
+- Clients and employers are equally important. Use personal project contributions to show design, mobile, backend, AI, and team responsibilities. Use About & Experience for hiring inquiries.
 - AI positioning should mean AI service/API integration for native products: native UX, backend proxy/API integration, persistence, usage limits, credits/paywalls, cost/failure-state handling, and App Store-ready delivery.
 - Do not position the user as an ML researcher, custom model-training engineer, or AI lab/research profile.
 - Main conversion path is Contact. Do not add Upwork-specific language, rates, availability claims, testimonials, or unverified metrics unless the user explicitly approves them.
@@ -57,28 +56,15 @@ This file captures project knowledge and decisions that should survive across ch
   - Escape close,
   - close on link click,
   - left-aligned full-width menu rows.
-- Header nav is conversion-focused: `Services`, `Selected work`, `Projects`, `Contact`.
-- Homepage structure is:
-  - hero positioning,
-  - proof strip,
-  - `How I can help` services,
-  - selected client outcomes,
-  - `More selected work` archive,
-  - contact.
-- Service areas connect buyer problems with verified specialization: mobile app development, native iOS development, app rescue/modernization, payments/monetization, mobile backend/API integration, and AI feature integration.
-- The first two homepage services (`Mobile app development` and `Native iOS development`) are featured as larger Apple-style tiles. The remaining services are supporting tiles. Every title is a crawlable link to its dedicated service page.
-- The homepage Services section remains the navigation hub. Six pages do not currently need another index route or header item. Existing related-project links stay in the project template; service pages provide the new contextual proof links.
+- Navigation links to Home, Services, Work, About & Experience, and Contact. Home leads with UniClub, Blackville, and MountainXperience Tracking in a three-card row. Use transparent website thumbnails for cards. MountainXperience uses the satellite route phone from the transparent website banner. Explore my work uses two equal columns, and Services links three cards to matching directory sections. The grids stack on phones. Preserve project URLs and legacy homepage anchors.
+- Services groups mobile product development, backend/API work, and AI features and automation. Retain native iOS, payments, and modernization specialties.
 - Homepage hero sizing is content-driven with the existing minimum-height treatment so the longer role/supporting copy remains visible on narrow screens.
-- Homepage services use exported SF Symbols from `public/assets/sf-symbols/`, selected through `serviceAreas[].icon` and rendered as monochrome CSS masks; keep them subtle and HIG-like rather than decorative.
-- Selected homepage proof is intentionally curated:
-  - large cards: `blackville`, `kalyan-studio-apps`, `hashtaggenerator`, `mountainxperience-tracking`;
-  - compact cards: `end-of-day`, `stop-overthinking`, `snowdon-summit-weather`.
 - In both homepage Selected work rows, put the project name and outcome or contribution headline above the phone image. Keep one concrete detail and a project link below. Use 8px between name and headline and 16px between content groups. The second row uses smaller phone images.
-- The lower project archive should exclude those selected recent projects and group the remaining non-recent work by archive category. It should stay visible but compact so it does not overpower the selected client outcomes section.
+- Align project links along the bottom of each desktop row. Homepage project, Explore my work, and Services cards use full-card links without chevrons. Explore and Services titles use the orange accent and brighten on hover or keyboard focus. Keep the card focus outline and omit title underlines.
 - Homepage project cards should show visuals for every non-AI project, including compact selected proof cards. AI/ML experiment cards remain text-only in the archive unless the user explicitly changes that direction.
 - Archive cards are intentionally quieter than selected proof cards, but their visuals should still feel product-like and intentional: media should be large enough to read, bottom padding inside media wells should stay tight, and copy should start soon after the visual rather than leaving a large blank stage.
 - The generated portrait is approved only as a restrained trust cue near conversion points. Use it in the homepage contact card and project-page final CTA, not in the hero. Runtime portrait asset: `public/assets/profile/portrait.png`.
-- The homepage contact section should finish like a restrained iOS contact/business card: `Need this kind of app work?`, `Dan Kurman` as the main identity, `Daniyar Kurmanbayev · Toronto, Canada` secondary, short shipping/stabilizing/modernizing copy, portrait, and grouped action cells for Email and LinkedIn.
+- Lead contact with “Email me about your project”, welcome employment inquiries, and keep LinkedIn secondary.
 - Project detail case-study sections should feel like grouped inset surfaces: softer fill, lower border contrast, readable width, and less aggressive orange headings.
 - The homepage hero keeps `/assets/hero/banner-apps.png`.
 - Hero overlays should use black/elevated-color vignette gradients that fade into the `#000000` page background. Avoid bringing back the older blue-gray overlay tint because it clashes with the current Apple-like dark palette.
@@ -149,8 +135,7 @@ This file captures project knowledge and decisions that should survive across ch
 
 - Keep SEO platform-neutral for Upwork, LinkedIn, resume, search, and direct client traffic. Do not add keyword stuffing, fake ratings, fake testimonials, fake service pricing, or claims that are not backed by the portfolio content.
 - `astro.config.mjs` reads `SITE_URL` for canonical, Open Graph, sitemap, and JSON-LD URLs. Production deployment must set `SITE_URL` to the deployed domain.
-- Homepage title: `Dan Kurman | Senior Mobile App Developer | iOS & Swift`.
-- Homepage description: `Senior mobile app developer with deep Swift and SwiftUI expertise. Build, rescue, and launch apps with reliable API integration, payments, and release support.`
+- Homepage title and description are maintained in src/data/homepage.ts and cover product delivery and employment.
 - Service pages have unique descriptive titles, descriptions, and H1s, inherited Open Graph/Twitter metadata, canonical URLs from `Astro.site`/`SITE_URL`, and generated sitemap entries. Keep each page useful for a distinct buyer intent; no artificial word-count targets, filler FAQs, near-duplicate landing pages, or location pages.
 - Project page title template: `{Project Title} Case Study | {Project Subtitle} | Dan Kurman`.
 - Project meta descriptions should continue to come from each project’s existing `description` field.

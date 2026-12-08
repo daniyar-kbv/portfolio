@@ -5,9 +5,9 @@ export { serviceIconNames } from './services';
 export type { ServiceIcon } from './services';
 
 export const homepageMeta = {
-  title: 'Dan Kurman | Senior Mobile App Developer | iOS & Swift',
+  title: 'Dan Kurman | Senior Mobile Developer for iOS and Android',
   description:
-    'Senior mobile app developer with deep Swift and SwiftUI expertise. Build, rescue, and launch apps with reliable API integration, payments, and release support.',
+    'Explore Dan Kurman’s work across mobile design, iOS and Android development, backend integration, and engineering leadership. Open to contract work and employment.',
   ogImageAlt: 'Portfolio SEO image',
 };
 
@@ -37,7 +37,7 @@ export const homepageHero = {
 export const homepagePositioning = {
   role: siteOwner.role,
   summary:
-    'Senior mobile app developer with deep native iOS expertise, helping founders and product teams build, rescue, launch, and maintain production mobile products end to end.',
+    'Senior mobile app developer with deep native iOS expertise, building mobile products and contributing to engineering teams across design, implementation, backend integration, testing, and release.',
 };
 
 export const homepageProofPoints = [

@@ -1,6 +1,7 @@
 export const headerNavItems = [
-  { label: 'Services', href: '/#services' },
-  { label: 'Selected work', href: '/#selected-work' },
-  { label: 'Projects', href: '/#projects' },
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Work', href: '/work/' },
+  { label: 'About & Experience', href: '/about/' },
   { label: 'Contact', href: '/#contact' },
 ];

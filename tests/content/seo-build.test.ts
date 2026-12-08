@@ -66,13 +66,13 @@ function assertHomepageSeo(html: string) {
   expectIncludes(
     scope,
     html,
-    '<title>Dan Kurman | Senior Mobile App Developer | iOS &amp; Swift</title>',
+    '<title>Dan Kurman | Senior Mobile Developer for iOS and Android</title>',
     'homepage title template is missing',
   );
   expectIncludes(
     scope,
     html,
-    '<meta name="description" content="Senior mobile app developer with deep Swift and SwiftUI expertise. Build, rescue, and launch apps with reliable API integration, payments, and release support.">',
+    '<meta name="description" content="Explore Dan Kurman’s work across mobile design, iOS and Android development, backend integration, and engineering leadership. Open to contract work and employment.">',
     'homepage meta description is missing',
   );
   expectIncludes(scope, html, `<link rel="canonical" href="${url('/')}">`, 'homepage canonical is missing');
@@ -80,6 +80,10 @@ function assertHomepageSeo(html: string) {
   expectIncludes(scope, html, 'I build mobile apps and lead development on existing products.', 'approved hero headline is missing');
   expectIncludes(scope, html, 'Open to contract work and employment.</p>', 'hero availability line is missing');
   expectIncludes(scope, html, 'Native iOS is my deepest specialty.', 'native specialization is missing');
+  const serviceCards = html.match(/<section id="services"[\s\S]*?<\/section>/)?.[0] || '';
+  for (const slug of ['mobile-app-development', 'mobile-backend-api-integration', 'ai-mobile-app-integration']) {
+    expectIncludes(scope, serviceCards, `href="/services/#${slug}"`, 'missing homepage service directory link');
+  }
   expectIncludes(scope, html, 'href="/assets/favicon/favicon-32.png" type="image/png" sizes="32x32"', '32px favicon link is missing');
   expectIncludes(scope, html, 'href="/assets/favicon/favicon-96.png" type="image/png" sizes="96x96"', '96px favicon link is missing');
   expectIncludes(scope, html, 'href="/assets/favicon/apple-touch-icon.png" sizes="180x180"', 'Apple touch icon link is missing');
@@ -118,7 +122,7 @@ function assertProjectSeo(html: string) {
   }
 }
 
-async function assertServiceSeo(homepageHtml: string) {
+async function assertServiceSeo() {
   const expectedSlugs = [
     'mobile-app-development', 'ios-app-development', 'app-rescue-modernization',
     'storekit-payments-monetization', 'mobile-backend-api-integration', 'ai-mobile-app-integration',
@@ -132,7 +136,6 @@ async function assertServiceSeo(homepageHtml: string) {
   const sitemapFiles = (await readdir(distDir)).filter((file) => /^sitemap-\d+\.xml$/.test(file));
   const sitemap = (await Promise.all(sitemapFiles.map((file) => readFile(path.join(distDir, file), 'utf8')))).join('');
   const sitemapUrls = new Set(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]));
-  const homepageServices = homepageHtml.match(/<section id="services"[\s\S]*?<\/section>/)?.[0] || '';
 
   for (const service of services) {
     const scope = `services/${service.slug}/index.html`;
@@ -157,7 +160,6 @@ async function assertServiceSeo(homepageHtml: string) {
     expectIncludes(scope, html, 'name="twitter:card" content="summary_large_image"', 'missing Twitter card');
     const headings = Array.from(html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g));
     if (headings.length !== 1 || headings[0][1] !== escapeHtml(service.heading)) addFailure(scope, 'expected one descriptive H1');
-    expectIncludes(scope, homepageServices, `href="${servicePath(service.slug)}"`, 'homepage card does not link to the service');
     if (!sitemapUrls.has(canonical)) addFailure(scope, 'service canonical is missing from the sitemap');
 
     const nodes = parseJsonLd(scope, html);
@@ -230,7 +232,7 @@ async function assertRelatedLinks() {
 
 const homepageHtml = await readBuiltHtml('dist/index.html', 'index.html');
 assertHomepageSeo(homepageHtml);
-await assertServiceSeo(homepageHtml);
+await assertServiceSeo();
 
 const blackvilleHtml = await readBuiltHtml('dist/projects/blackville/index.html', 'projects/blackville/index.html');
 assertProjectSeo(blackvilleHtml);

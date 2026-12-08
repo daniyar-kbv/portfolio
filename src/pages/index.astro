@@ -2,10 +2,8 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroIntro from '../components/HeroIntro.astro';
-import HomeProofStrip from '../components/HomeProofStrip.astro';
-import HomeServices from '../components/HomeServices.astro';
+import SectionShell from '../components/SectionShell.astro';
 import SelectedProofSection from '../components/SelectedProofSection.astro';
-import ProjectArchiveSection from '../components/ProjectArchiveSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { siteAssets } from '../data/assets';
 import {
@@ -13,14 +11,10 @@ import {
   featuredProofSlugs,
   homepageHero,
   homepageMeta,
-  homepageProofPoints,
   projectOutcomeCopy,
   projectOutcomeHeadlines,
-  serviceAreas,
 } from '../data/homepage';
-import { archiveSections } from '../data/project-taxonomy';
 import {
-  groupProjectsByArchiveSection,
   indexProjectsBySlug,
   selectProjectsBySlug,
   sortProjectsByPriority,
@@ -31,8 +25,6 @@ const projects = sortProjectsByPriority(await getCollection('projects'));
 const projectsBySlug = indexProjectsBySlug(projects);
 const featuredProofProjects = selectProjectsBySlug(projectsBySlug, featuredProofSlugs);
 const compactProofProjects = selectProjectsBySlug(projectsBySlug, compactProofSlugs);
-const selectedProofSlugs = new Set([...featuredProofSlugs, ...compactProofSlugs]);
-const archiveProjectsByCategory = groupProjectsByArchiveSection(projects, archiveSections, selectedProofSlugs);
 const canonicalUrl = absoluteUrl('/', Astro.site);
 const homepageStructuredData = buildHomepageStructuredData({
   pageUrl: canonicalUrl,
@@ -67,15 +59,42 @@ const homepageStructuredData = buildHomepageStructuredData({
       bannerAlt={homepageHero.bannerAlt}
     />
 
-    <HomeProofStrip proofPoints={homepageProofPoints} />
-    <HomeServices services={serviceAreas} />
     <SelectedProofSection
       featuredProjects={featuredProofProjects}
       compactProjects={compactProofProjects}
       outcomes={projectOutcomeCopy}
       outcomeHeadlines={projectOutcomeHeadlines}
     />
-    <ProjectArchiveSection sections={archiveSections} projectsByCategory={archiveProjectsByCategory} />
+    <SectionShell id="projects" title="Explore my work">
+      <div class="home-compact-proof-grid home-explore-grid">
+        <a class="home-compact-proof-card" href="/work/">
+          <div class="home-compact-proof-copy">
+            <h3>All projects</h3>
+            <p>Browse mobile products, integrations, and tools by the work involved.</p>
+          </div>
+        </a>
+        <a class="home-compact-proof-card" href="/about/">
+          <div class="home-compact-proof-copy">
+            <h3>About &amp; Experience</h3>
+            <p>I led iOS development at AirbaFresh and owned workflow improvements as a technical product manager at RBC.</p>
+          </div>
+        </a>
+      </div>
+    </SectionShell>
+    <SectionShell id="services" title="Services">
+      <div class="home-compact-proof-grid">
+        {[
+          ['Mobile product development', 'Build an iOS or Android app from the first design through store submission.', 'iphone.gen3', 'mobile-app-development'],
+          ['Backend & API integration', 'Connect your app to the accounts, data, and payments it depends on.', 'server.rack', 'mobile-backend-api-integration'],
+          ['AI & workflow automation', 'Add AI to a mobile feature or turn customer messages into CRM inquiries.', 'wand.and.sparkles', 'ai-mobile-app-integration'],
+        ].map(([title, description, icon, section]) => (
+          <a class="home-compact-proof-card home-service-card" href={`/services/#${section}`}>
+            <span class="home-service-glyph" aria-hidden="true"><span class="home-service-glyph-symbol" style={`--service-symbol-url:url('/assets/sf-symbols/${icon}.svg')`}></span></span>
+            <div class="home-service-copy"><h3>{title}</h3><p>{description}</p></div>
+          </a>
+        ))}
+      </div>
+    </SectionShell>
 
     <ContactSection />
   </main>

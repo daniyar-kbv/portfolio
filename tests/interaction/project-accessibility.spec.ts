@@ -17,13 +17,13 @@ test('service pages remain readable and reachable across screen sizes', async ({
   }
 });
 
-test('homepage service links navigate to their matching page', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  for (const service of services) {
-    await page.goto('/#services', { waitUntil: 'domcontentloaded' });
-    await page.locator('#services').getByRole('link', { name: service.title, exact: false }).click();
-    await expect(page).toHaveURL(new RegExp(`${servicePath(service.slug)}$`));
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(service.heading);
+test('homepage service cards link to the three directory sections', async ({ page }) => {
+  await page.goto('/#services');
+  const links = page.locator('#services a');
+  const sections = ['mobile-app-development', 'mobile-backend-api-integration', 'ai-mobile-app-integration'];
+  await expect(links).toHaveCount(sections.length);
+  for (const [index, section] of sections.entries()) {
+    await expect(links.nth(index)).toHaveAttribute('href', `/services/#${section}`);
   }
 });
 

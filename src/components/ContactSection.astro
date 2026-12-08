@@ -17,7 +17,7 @@ const {
 } = Astro.props as Props;
 const links = [
   {
-    title: 'Email',
+    title: 'Email me about your project',
     value: email,
     href: `mailto:${email}`,
     icon: siteAssets.icons.contact,
@@ -40,13 +40,13 @@ const links = [
           <ProfilePortrait class="contact-portrait" />
           <div class="contact-identity">
             <p class="contact-kicker">Contact</p>
-            <h2 class="contact-heading">Need this kind of app work?</h2>
+            <h2 class="contact-heading">Get in touch</h2>
             <p class="contact-name">{siteOwner.publicName}</p>
             <p class="contact-location">{siteOwner.legalName} · {siteOwner.location}</p>
           </div>
         </div>
         {!compact && (
-          <p class="contact-note">Tell me what you’re shipping, stabilizing, or modernizing.</p>
+          <p class="contact-note">I’m open to contract work and employment. Tell me about your project or the role you’re hiring for.</p>
         )}
         <ContactActions
           actions={links}
