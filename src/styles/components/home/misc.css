@@ -7,7 +7,7 @@
 }
 
 .home-service-card h3,
-.home-featured-proof-copy h3,
+.home-featured-proof-heading h3,
 .home-compact-proof-card h3,
 .home-archive-heading h3 {
   font-size: clamp(18px, 2vw, 22px);

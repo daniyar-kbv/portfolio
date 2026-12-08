@@ -73,7 +73,7 @@ This file captures project knowledge and decisions that should survive across ch
 - Selected homepage proof is intentionally curated:
   - large cards: `blackville`, `kalyan-studio-apps`, `hashtaggenerator`, `mountainxperience-tracking`;
   - compact cards: `end-of-day`, `stop-overthinking`, `snowdon-summit-weather`.
-- Selected proof cards should feel more editorial than the archive: larger visuals, outcome-first headlines from `projectOutcomeHeadlines`, subdued metadata, and text CTAs.
+- In both homepage Selected work rows, put the project name and outcome or contribution headline above the phone image. Keep one concrete detail and a project link below. Use 8px between name and headline and 16px between content groups. The second row uses smaller phone images.
 - The lower project archive should exclude those selected recent projects and group the remaining non-recent work by archive category. It should stay visible but compact so it does not overpower the selected client outcomes section.
 - Homepage project cards should show visuals for every non-AI project, including compact selected proof cards. AI/ML experiment cards remain text-only in the archive unless the user explicitly changes that direction.
 - Archive cards are intentionally quieter than selected proof cards, but their visuals should still feel product-like and intentional: media should be large enough to read, bottom padding inside media wells should stay tight, and copy should start soon after the visual rather than leaving a large blank stage.

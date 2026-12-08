@@ -23,8 +23,8 @@ function getOutcomeHeadline(project: ProjectEntry) {
 
 <SectionShell
   id="selected-work"
-  title="Selected client outcomes"
-  description="Recent work chosen for the kinds of client problems it proves: launch risk, AI API integration, payments, entitlement logic, mobile/backend delivery, and App Store readiness."
+  title="Selected work"
+  description="Three products where I owned the mobile app, its backend, or both."
   class="home-selected-work-section"
 >
   <div class="home-featured-proof-grid">
@@ -34,6 +34,10 @@ function getOutcomeHeadline(project: ProjectEntry) {
       return (
         <article class="home-featured-proof-card">
           <a href={`/projects/${project.slug}`} class="home-featured-proof-link" aria-label={`Open ${project.data.title} project`}>
+            <header class="home-featured-proof-heading">
+              <p class="home-proof-project-label">{project.data.title}</p>
+              <h3>{getOutcomeHeadline(project)}</h3>
+            </header>
             {image && (
               <div class="home-featured-proof-media">
                 <img
@@ -45,11 +49,7 @@ function getOutcomeHeadline(project: ProjectEntry) {
               </div>
             )}
             <div class="home-featured-proof-copy">
-              <p class="home-proof-project-label">{project.data.title}</p>
-              <h3>{getOutcomeHeadline(project)}</h3>
               <p class="home-featured-proof-outcome">{getOutcome(project)}</p>
-              <p class="home-proof-kicker">{project.data.subtitle}</p>
-              {project.data.status && <p class="home-featured-proof-status">{project.data.status}</p>}
               <span class="home-text-cta">View case study <span aria-hidden="true">›</span></span>
             </div>
           </a>
@@ -64,6 +64,10 @@ function getOutcomeHeadline(project: ProjectEntry) {
 
       return (
         <a href={`/projects/${project.slug}`} class="home-compact-proof-card">
+          <header class="home-compact-proof-heading">
+            <span class="home-proof-project-label">{project.data.title}</span>
+            <h3>{getOutcomeHeadline(project)}</h3>
+          </header>
           {image && (
             <div class="home-compact-proof-media">
               <img
@@ -75,8 +79,6 @@ function getOutcomeHeadline(project: ProjectEntry) {
             </div>
           )}
           <div class="home-compact-proof-copy">
-            <p class="home-proof-kicker">{project.data.subtitle}</p>
-            <h3>{project.data.title}</h3>
             <p>{getOutcome(project)}</p>
             <span class="home-text-cta">View project <span aria-hidden="true">›</span></span>
           </div>

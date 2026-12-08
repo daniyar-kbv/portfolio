@@ -69,39 +69,21 @@ export const serviceAreas = services.map((service) => ({
 
 export type ServiceArea = (typeof serviceAreas)[number];
 
-export const featuredProofSlugs = [
-  'blackville',
-  'kalyan-studio-apps',
-  'hashtaggenerator',
-  'mountainxperience-tracking',
-] as const;
-
-export const compactProofSlugs = [
-  'end-of-day',
-  'stop-overthinking',
-  'snowdon-summit-weather',
-] as const;
-
-export const projectOutcomeCopy: Record<string, string> = {
-  blackville:
-    'Stabilized an inherited marketplace, rebuilt checkout around Stripe and Apple Pay, and helped get real orders flowing after App Store launch.',
-  'mountainxperience-tracking':
-    'Built iOS, Android, and Firebase safety tracking with background location, late-back alerts, OS map layers, and release support.',
-  'kalyan-studio-apps':
-    'Migrated a multi-target audio app suite to StoreKit 2 and restored lifetime access for legacy paid users after a freemium transition.',
-  hashtaggenerator:
-    'Built a SwiftUI AI hashtag app that turns text and image generation APIs into native UX with StoreKit 2 credit packs, SwiftData history, and Keychain-backed credits.',
-  'end-of-day':
-    'Built a focused SwiftUI journaling app from Figma to App Store with StoreKit 2 unlock and release support.',
-  'stop-overthinking':
-    'Implemented a private SwiftUI journaling app with SwiftData, CloudKit sync, StoreKit 2, and App Store-ready polish.',
-  'snowdon-summit-weather':
-    'Rebuilt a broken weather utility as native iOS and Android apps with cleaner release-ready user flows.',
+export const featuredProofSlugs = ['uniclub', 'blackville', 'mountainxperience-tracking'] as const;
+export const compactProofSlugs = ['kalyan-studio-apps', 'airbafresh', 'slackless'] as const;
+export const projectOutcomeCopy: Record<string,string> = {
+  'kalyan-studio-apps': 'Musicians could preview the Heritage Collection recordings before buying them and keep access to the music they already owned.',
+  airbafresh: "A shopper's delivery address determined which warehouse supplied the groceries they could order.",
+  slackless: 'People chose which apps to limit. When their daily time ran out, SlackLess blocked those apps.',
+  uniclub: 'I built the iOS and Android app and its Django backend so parents could find a class, choose a session, and send the school a booking request.',
+  blackville: 'I took the inherited marketplace through App Store release. After customers started ordering, I rebuilt checkout across iOS and PHP.',
+  'mountainxperience-tracking': 'I built both native apps and the Firebase backend so guides could record their routes and alert the team when someone was overdue.',
 };
-
-export const projectOutcomeHeadlines: Record<string, string> = {
-  blackville: 'Stabilized checkout and launch flow for a live marketplace.',
-  'kalyan-studio-apps': 'Restored lifetime access while modernizing StoreKit.',
-  hashtaggenerator: 'Turned AI generation APIs into a monetized native app.',
-  'mountainxperience-tracking': 'Built safety tracking across mobile and Firebase.',
+export const projectOutcomeHeadlines: Record<string,string> = {
+  'kalyan-studio-apps': 'Rebuilt the paywall and added a paid music collection',
+  airbafresh: 'Led iOS development through the first release',
+  slackless: 'Designed and launched an iPhone app to limit distractions',
+  uniclub: 'From class search to a booking request',
+  blackville: 'From an inherited app to customer orders',
+  'mountainxperience-tracking': 'Following guides on the mountain',
 };

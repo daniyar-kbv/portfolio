@@ -1,9 +1,15 @@
 .home-featured-proof-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(18px, 3vw, 26px);
   max-width: var(--site-width);
   margin-inline: auto;
+}
+
+.home-selected-work-section {
+  --card-content-gap: 16px;
+  --card-heading-gap: 8px;
+  --card-block-inset: 24px;
 }
 
 .home-featured-proof-card {
@@ -15,17 +21,34 @@
   background: var(--surface-card-quiet);
 }
 
+.home-featured-proof-heading,
+.home-compact-proof-heading {
+  padding: var(--card-block-inset) 18px var(--card-content-gap);
+  background: var(--surface-media-well);
+  text-align: center;
+}
+
+@media (min-width: 641px) {
+  .home-featured-proof-card,
+  .home-featured-proof-link,
+  .home-selected-work-section .home-compact-proof-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
 .home-featured-proof-media {
   display: grid;
   align-items: end;
   justify-items: center;
-  min-height: clamp(260px, 27vw, 344px);
-  padding: clamp(24px, 3.8vw, 40px) clamp(24px, 4vw, 44px) clamp(8px, 1.6vw, 16px);
+  padding-inline: clamp(24px, 4vw, 44px);
   background: var(--surface-media-well);
 }
 
 .home-featured-proof-media img {
-  max-height: clamp(238px, 26vw, 328px);
+  height: clamp(238px, 26vw, 328px);
   object-fit: contain;
   filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.16));
 }
@@ -41,37 +64,24 @@
   flex: 1;
   flex-direction: column;
   align-items: center;
-  padding: clamp(18px, 2.8vw, 28px) clamp(24px, 3.6vw, 38px) clamp(24px, 3.6vw, 36px);
+  gap: var(--card-content-gap);
+  padding: var(--card-content-gap) clamp(24px, 3.6vw, 38px) var(--card-block-inset);
 }
 
 .home-proof-project-label {
-  margin: 0 0 10px;
+  display: block;
+  margin: 0 0 var(--card-heading-gap);
   font-size: 13px;
   line-height: 1.35;
   font-weight: 600;
   color: var(--color-accent);
 }
 
-.home-proof-kicker {
-  margin: 12px 0 0;
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--color-text-soft);
-}
-
 .home-featured-proof-outcome {
-  margin-top: 12px;
   max-width: 420px;
   font-size: clamp(15px, 1.5vw, 17px);
   line-height: 1.58;
   color: var(--color-text-muted);
-}
-
-.home-featured-proof-status {
-  margin-top: 8px;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--color-text-soft);
 }
 
 .home-text-cta {
@@ -83,6 +93,11 @@
   color: var(--color-accent);
   font-size: 14px;
   font-weight: 600;
+}
+
+.home-featured-proof-copy .home-text-cta {
+  margin-top: 0;
+  padding-top: 0;
 }
 
 .home-compact-proof-grid {
@@ -97,27 +112,42 @@
   margin-top: 10px;
 }
 
+.home-selected-work-section .home-compact-proof-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: var(--card-content-gap) var(--card-block-inset);
+}
+
+.home-selected-work-section .home-compact-proof-copy p {
+  margin: 0;
+}
+
+.home-compact-proof-copy .home-text-cta {
+  margin-top: var(--card-content-gap);
+  padding-top: 0;
+}
+
 .home-compact-proof-media {
   display: grid;
   align-items: end;
   justify-items: center;
-  min-height: clamp(154px, 16vw, 184px);
-  padding: 18px 18px 8px;
+  padding-inline: 18px;
   background: var(--surface-media-well);
 }
 
 .home-compact-proof-media img {
   width: 100%;
-  max-height: clamp(132px, 15vw, 162px);
+  height: clamp(132px, 15vw, 162px);
   object-fit: contain;
   filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.16));
 }
 
-@media (max-width: 960px) {
-  .home-featured-proof-grid,
-  .home-compact-proof-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 641px) and (max-width: 860px) {
+  .home-featured-proof-media {
+    padding-inline: 16px;
   }
+  .home-featured-proof-copy { padding-inline: 18px; }
 }
 
 @media (max-width: 640px) {
@@ -126,19 +156,11 @@
     grid-template-columns: 1fr;
   }
 
-  .home-featured-proof-media {
-    min-height: 246px;
-  }
-
   .home-featured-proof-media img {
-    max-height: 228px;
-  }
-
-  .home-compact-proof-media {
-    min-height: 150px;
+    height: 228px;
   }
 
   .home-compact-proof-media img {
-    max-height: 132px;
+    height: 132px;
   }
 }
