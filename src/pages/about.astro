@@ -1,0 +1,47 @@
+---
+import Landing from '../layouts/Landing.astro';
+import LandingHero from '../components/LandingHero.astro';
+import SectionShell from '../components/SectionShell.astro';
+---
+<Landing centered heading="About & Experience" description="I’m Daniyar Kurmanbayev. I’m a senior mobile developer with a background in iOS engineering and technical product management. I work directly with clients and as part of product teams." canonicalPath="/about/">
+  <LandingHero
+    slot="intro"
+    heading="About & Experience"
+    introduction="I’m Daniyar Kurmanbayev, a senior mobile developer. Native iOS is my deepest specialty. I’ve led an iOS team through its first release, taken over a marketplace for a founder, and worked on the systems behind investment products at RBC."
+  />
+  <SectionShell id="team" title="Leading iOS development at AirbaFresh">
+    <div class="leadership-story">
+      <p>I led iOS development for AirbaFresh’s grocery delivery app from the initial architecture through its first release. I built the catalog and checkout around the warehouse serving each shopper’s address, so shoppers could order the groceries available for delivery to them.</p>
+      <a href="/projects/airbafresh">Read the AirbaFresh case study</a>
+    </div>
+  </SectionShell>
+  <SectionShell id="experience" title="Experience">
+    <div class="home-archive-stack">
+      <article>
+        <h3>Founder and senior mobile developer</h3>
+        <p class="role-details">InnoProducts Inc. · <span>July 2025 to present</span></p>
+        <p>I took over <a href="/projects/blackville">Blackville</a>’s iOS marketplace, fixed crashes that interrupted shopping, and worked with the founder to get it through TestFlight and onto the App Store.</p>
+      </article>
+      <article>
+        <h3>Technical Product Manager</h3>
+        <p class="role-details">RBC Global Asset Management · <span>May 2022 to June 2025</span></p>
+        <p>I improved the workflow the team used to launch investment funds, making the process 50% faster.</p>
+      </article>
+      <article>
+        <h3>Lead Full Stack Mobile Developer</h3>
+        <p class="role-details">MTI.kz · <span>April 2019 to April 2022</span></p>
+        <p>I led the iOS team through a rewrite of <a href="/projects/kex">KEX</a>, a food delivery app, and later took responsibility for its Django backend.</p>
+      </article>
+    </div>
+  </SectionShell>
+</Landing>
+<style>
+  .leadership-story { max-width: 62ch; margin-inline: auto; line-height: 1.65; }
+  .leadership-story a { display: inline-block; margin-top: .75rem; color: var(--color-accent); font-weight: 600; }
+  .leadership-story a:is(:hover, :focus-visible) { color: var(--color-accent-hover); }
+  article h3 { font-size: 1.25rem; font-weight: 600; text-wrap: balance; }
+  .role-details { margin-block: 4px 10px; color: var(--color-text-muted); font-size: .875rem; text-wrap: balance; }
+  .role-details span { white-space: nowrap; }
+  article p { max-width: 62ch; margin-inline: auto; line-height: 1.65; }
+  p a { color: var(--color-accent-hover); text-decoration: underline; }
+</style>

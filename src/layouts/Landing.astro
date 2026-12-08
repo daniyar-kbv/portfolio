@@ -1,10 +1,10 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import ContactSection from '../components/ContactSection.astro';
-const { heading, description, canonicalPath } = Astro.props;
+const { heading, description, canonicalPath, centered = false } = Astro.props;
 ---
 <BaseLayout title={heading + ' | Dan Kurman'} description={description} canonicalPath={canonicalPath}>
-  <main id="content">
+  <main id="content" class:list={[{ 'landing-centered': centered }]}>
     <slot name="intro">
       <header class="section-inner section-inner--homepage landing-intro"><p class="section-kicker">Dan Kurman</p><h1 class="section-title">{heading}</h1><p class="section-description">{description}</p></header>
     </slot>
@@ -12,3 +12,17 @@ const { heading, description, canonicalPath } = Astro.props;
   </main>
 </BaseLayout>
 <style>.landing-intro{padding-block:clamp(32px,6vw,76px)}.landing-intro h1{margin-block:12px}</style>
+<style>
+  .landing-centered { text-align: center; }
+  .landing-centered :global(.contact-section .contact-card) { display: block; text-align: center; }
+  .landing-centered :global(.contact-profile) { grid-template-columns: 1fr; justify-items: center; }
+  .landing-centered :global(.contact-note) { margin-inline: auto; }
+  .landing-centered :global(.contact-section .contact-hero-links) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .landing-centered :global(.contact-hero-link) { flex-direction: column; text-align: center; }
+  .landing-centered :global(.contact-hero-chevron) { display: none; }
+</style>
