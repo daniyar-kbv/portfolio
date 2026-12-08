@@ -6,6 +6,7 @@ interface Props {
   primaryName: string;
   headline: string;
   supporting: string;
+  availability: string;
   secondaryIdentity: string;
   ctas: Array<{
     label: string;
@@ -21,6 +22,7 @@ const {
   primaryName,
   headline,
   supporting,
+  availability,
   secondaryIdentity,
   ctas,
   bannerImage,
@@ -48,6 +50,7 @@ const {
         <h1 class="home-banner-name">{headline}</h1>
         <p class="home-banner-secondary-name">{secondaryIdentity}</p>
         <p class="home-banner-role">{supporting}</p>
+        <p class="home-banner-availability">{availability}</p>
         <div class="home-hero-actions" aria-label="Primary actions">
           {ctas.map((cta) => (
             <ButtonLink href={cta.href} variant={cta.variant} class={`home-hero-action home-hero-action--${cta.variant}`}>

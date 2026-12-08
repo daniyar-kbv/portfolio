@@ -1,4 +1,4 @@
-import { siteOwner } from './identity';
+import { siteContact, siteOwner } from './identity';
 import { services, servicePath } from './services';
 
 export { serviceIconNames } from './services';
@@ -14,15 +14,16 @@ export const homepageMeta = {
 export const homepageHero = {
   roleLabel: 'Senior Mobile App Developer · Native iOS Specialist',
   primaryName: 'Dan Kurman',
-  headline: 'I build, rescue, and launch production mobile apps.',
+  headline: 'I build mobile apps and lead development on existing products.',
   supporting:
-    'Native iOS and Swift are my deepest expertise. I take care of the product around the app too: backend APIs, payments, AI features, production stability, releases, and ongoing development.',
+    'I work across iOS, Android, and the backend services they depend on. Native iOS is my deepest specialty.',
+  availability: 'Open to contract work and employment.',
   secondaryIdentity: `${siteOwner.legalName} · ${siteOwner.location}`,
   bannerAlt: 'Portfolio banner',
   ctas: [
     {
-      label: 'Contact me',
-      href: '#contact',
+      label: 'Email me about your project',
+      href: `mailto:${siteContact.email}`,
       variant: 'primary' as const,
     },
     {

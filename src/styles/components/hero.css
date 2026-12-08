@@ -1,7 +1,7 @@
 .home-hero {
   position: relative;
   width: 100%;
-  min-height: clamp(470px, 46vw, 560px);
+  min-height: 440px;
   background: var(--color-background);
   border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 58%, var(--color-border-strong));
 }
@@ -24,7 +24,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(46px, 7vw, 72px) var(--site-padding);
+  padding: clamp(32px, 4vw, 48px) var(--site-padding);
   background:
     radial-gradient(ellipse at 50% 38%, rgba(28, 28, 30, 0.12), rgba(0, 0, 0, 0.5) 68%, rgba(0, 0, 0, 0.78)),
     linear-gradient(180deg, rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.48) 48%, rgba(0, 0, 0, 0.88)),
@@ -67,8 +67,13 @@
 }
 
 .home-banner-role,
-.home-banner-label {
+.home-banner-availability,
+.home-hero-actions {
   margin-top: 12px;
+}
+
+.home-banner-role,
+.home-banner-label {
   font-size: clamp(18px, 2vw, 24px);
   line-height: 1.28;
   font-weight: 600;
@@ -95,13 +100,17 @@
   color: var(--color-text-muted);
 }
 
+.home-banner-availability {
+  color: var(--color-text-muted);
+  font-size: 16px;
+}
+
 .home-hero-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 10px 16px;
-  margin-top: clamp(26px, 3.5vw, 36px);
 }
 
 .home-hero-action {
@@ -124,17 +133,13 @@
 }
 
 @media (max-width: 640px) {
-  .home-hero {
-    min-height: clamp(540px, 138vw, 650px);
-  }
-
   .home-banner-copy {
     text-align: left;
   }
 
   .home-banner-overlay {
     align-items: center;
-    padding-block: 48px;
+    padding-block: 32px;
   }
 
   .home-banner-name {

@@ -77,8 +77,9 @@ function assertHomepageSeo(html: string) {
   );
   expectIncludes(scope, html, `<link rel="canonical" href="${url('/')}">`, 'homepage canonical is missing');
   expectIncludes(scope, html, 'Senior Mobile App Developer · Native iOS Specialist', 'approved role label is missing');
-  expectIncludes(scope, html, 'I build, rescue, and launch production mobile apps.', 'approved hero headline is missing');
-  expectIncludes(scope, html, 'Native iOS and Swift are my deepest expertise.', 'native specialization is missing');
+  expectIncludes(scope, html, 'I build mobile apps and lead development on existing products.', 'approved hero headline is missing');
+  expectIncludes(scope, html, 'Open to contract work and employment.</p>', 'hero availability line is missing');
+  expectIncludes(scope, html, 'Native iOS is my deepest specialty.', 'native specialization is missing');
   expectIncludes(scope, html, 'href="/assets/favicon/favicon-32.png" type="image/png" sizes="32x32"', '32px favicon link is missing');
   expectIncludes(scope, html, 'href="/assets/favicon/favicon-96.png" type="image/png" sizes="96x96"', '96px favicon link is missing');
   expectIncludes(scope, html, 'href="/assets/favicon/apple-touch-icon.png" sizes="180x180"', 'Apple touch icon link is missing');
