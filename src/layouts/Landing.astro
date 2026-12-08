@@ -1,0 +1,14 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+const { heading, description, canonicalPath } = Astro.props;
+---
+<BaseLayout title={heading + ' | Dan Kurman'} description={description} canonicalPath={canonicalPath}>
+  <main id="content">
+    <slot name="intro">
+      <header class="section-inner section-inner--homepage landing-intro"><p class="section-kicker">Dan Kurman</p><h1 class="section-title">{heading}</h1><p class="section-description">{description}</p></header>
+    </slot>
+    <slot /><ContactSection />
+  </main>
+</BaseLayout>
+<style>.landing-intro{padding-block:clamp(32px,6vw,76px)}.landing-intro h1{margin-block:12px}</style>

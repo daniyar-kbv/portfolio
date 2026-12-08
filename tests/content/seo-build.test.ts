@@ -104,7 +104,7 @@ function assertProjectSeo(html: string) {
   expectIncludes(
     scope,
     html,
-    '<title>Blackville Case Study | iOS Marketplace · Stripe | Dan Kurman</title>',
+    '<title>Blackville Case Study | iOS Marketplace Launch and Checkout Rebuild | Dan Kurman</title>',
     'project title template is missing',
   );
   expectIncludes(

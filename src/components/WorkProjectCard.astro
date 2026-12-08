@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { selectProjectCardImage } from '../lib/projects';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, subtitle, workCardSummary, category, techTags } = project.data;
+const image = category !== 'AI' && selectProjectCardImage(project);
+if (!workCardSummary) throw new Error(`Missing Work card summary for ${project.slug}`);
+---
+
+<article class="project-card">
+  <a class="work-card" href={`/projects/${project.slug}`} aria-label={`Open ${title} project`}>
+    <header>
+      <h3 class="project-card-title">{title}</h3>
+      <p class="project-card-kicker">{subtitle}</p>
+    </header>
+    {image && <img class="work-image" src={image} alt="" loading="lazy" decoding="async" />}
+    <p class="project-card-description work-card-summary">{workCardSummary}</p>
+    {techTags.length > 0 && <p class="project-card-tech">{techTags.join(' · ')}</p>}
+    <span class="project-card-button">View project</span>
+  </a>
+</article>
+
+<style>
+  .work-card {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .work-card:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -3px;
+    border-radius: var(--radius-card);
+  }
+
+  header { width: 100%; }
+  h3 { font-size: 18px; }
+  .project-card-kicker { margin-top: 4px; }
+  .work-image { width: 100%; height: 156px; object-fit: contain; }
+  .project-card-description, .project-card-tech { margin: 0; }
+  .work-card-summary { display: block; overflow: visible; -webkit-line-clamp: unset; }
+  .project-card-button { min-height: 24px; }
+</style>
