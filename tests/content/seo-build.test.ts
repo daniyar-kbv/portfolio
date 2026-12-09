@@ -191,6 +191,10 @@ async function assertServiceSeo(homepageHtml: string) {
       'ai-mobile-app-integration': 'hashtaggenerator',
     };
     const body = html.split('</h1>')[1] || '';
+    const serviceNav = body.match(/<nav\b[^>]*aria-label="Service navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
+    if (!/<a\b[^>]*href="\/services\/"[^>]*>\s*Back to services\s*<\/a>/.test(serviceNav)) {
+      addFailure(scope, 'missing return link to the Services directory');
+    }
     const projectLinks = Array.from(body.matchAll(/href="\/projects\/([^"/]+)"/g), match => match[1]);
     const expected = service.proof.map(item => item.slug);
     if (projectLinks[0] !== leadProjects[service.slug] || projectLinks.join() !== expected.join() || new Set(expected).size !== expected.length) {
