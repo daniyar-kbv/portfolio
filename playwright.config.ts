@@ -2,6 +2,14 @@ import { defineConfig } from '@playwright/test';
 
 const previewPort = 4321;
 const previewHost = `http://127.0.0.1:${previewPort}`;
+export const previewServer = {
+  command: `npm run preview -- --host 127.0.0.1 --port ${previewPort}`,
+  url: previewHost,
+  timeout: 120_000,
+  reuseExistingServer: false,
+  stdout: 'pipe',
+  stderr: 'pipe',
+} as const;
 
 export default defineConfig({
   testDir: './tests',
@@ -35,11 +43,7 @@ export default defineConfig({
     navigationTimeout: 30_000,
   },
   webServer: {
-    command: `npm run build && npm run preview -- --host 127.0.0.1 --port ${previewPort}`,
-    url: previewHost,
-    timeout: 120_000,
-    reuseExistingServer: false,
-    stdout: 'pipe',
-    stderr: 'pipe',
+    ...previewServer,
+    command: `npm run build && ${previewServer.command}`,
   },
 });

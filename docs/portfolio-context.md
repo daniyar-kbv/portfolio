@@ -201,7 +201,7 @@ This file captures project knowledge and decisions that should survive across ch
 - Dead Wix-era runtime helpers such as old text classes, divider helpers, promo styles, and obsolete project/contact tile styles have been removed. Add new component-local styles instead of restoring those generic helpers.
 - `tests/content/content-integrity.test.ts` runs through `tsx` and imports the real TypeScript data modules for taxonomy/assets instead of parsing them with source-code regexes.
 - `npm run check` uses `astro check` and is part of `npm test`. Keep source and test TypeScript strict enough for this to stay useful.
-- Run Playwright visual and interaction suites sequentially. Both suites start a web server that rebuilds/serves `dist`, and running them in parallel can race on the generated output.
+- `npm test` builds once for SEO, visual and interaction checks. The browser suites run sequentially on the same preview port. Each uses `playwright.prebuilt.config.ts` to serve that build. Standalone Playwright runs use the default configuration, which builds before previewing.
 
 ## Asset Conventions
 

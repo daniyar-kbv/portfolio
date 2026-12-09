@@ -75,7 +75,7 @@ Run visitor journeys, responsive layout, card interactions, gallery, keyboard an
 npm run test:interaction
 ```
 
-The interaction suite also crawls local links, fragments and assets, and runs axe accessibility checks in Chromium. To reproduce one engine's result, append `-- --project=webkit` (or `chromium` or `firefox`). Run Playwright suites sequentially because each builds and serves the same directory.
+The interaction suite also crawls local links, fragments and assets, and runs axe accessibility checks in Chromium. To reproduce one engine's result, append `-- --project=webkit` (or `chromium` or `firefox`). Run Playwright suites sequentially because they share the preview port and results directory.
 
 Run golden-source content integrity checks:
 
@@ -98,7 +98,7 @@ Run the full local test suite:
 npm test
 ```
 
-This runs Astro checks, unit tests for project and media selection, content checks, built-page SEO tests, visual snapshots and browser interactions, in order.
+After Astro, unit and content checks, `npm test` builds once. SEO checks read that build, then the visual and interaction suites each start a fresh preview of the same files. Running `test:seo`, `test:visual` or `test:interaction` individually still builds first.
 
 Update committed visual baselines only when the current rendered site is intentionally becoming the new source of truth:
 

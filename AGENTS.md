@@ -16,7 +16,7 @@ Automatically update `docs/portfolio-context.md` when new durable knowledge appe
 
 Do not wait for an explicit reminder to document this knowledge. Do not document secrets, credentials, private keys, tokens, or temporary access details.
 
-Run Playwright visual and interaction suites sequentially. They both rebuild and serve `dist`, so parallel runs can race on generated output.
+Run Playwright visual and interaction suites sequentially. They share the preview port and results directory. Standalone suites build before serving. Within `npm test`, both suites serve the same build checked by SEO.
 
 Update AGENTS.md file(s) if needed after each change.
 
