@@ -8,17 +8,14 @@ export interface ProjectSectionLike {
   category: ProjectCategory;
 }
 
-export function indexProjectsBySlug(projects: readonly ProjectEntry[]): Map<string, ProjectEntry> {
-  return new Map(projects.map((project) => [project.slug, project]));
-}
+export function createProjectLookup(projects: readonly ProjectEntry[], referringPage: string) {
+  const projectsBySlug = new Map(projects.map(project => [project.slug, project]));
 
-export function selectProjectsBySlug(
-  projectsBySlug: ReadonlyMap<string, ProjectEntry>,
-  slugs: readonly string[],
-): ProjectEntry[] {
-  return slugs
-    .map((slug) => projectsBySlug.get(slug))
-    .filter((project): project is ProjectEntry => Boolean(project));
+  return (slug: string): ProjectEntry => {
+    const project = projectsBySlug.get(slug);
+    if (!project) throw new Error(`Missing project "${slug}" referenced by ${referringPage}`);
+    return project;
+  };
 }
 
 export function sortProjectsByPriority(projects: readonly ProjectEntry[]): ProjectEntry[] {
@@ -27,8 +24,9 @@ export function sortProjectsByPriority(projects: readonly ProjectEntry[]): Proje
 
 export function selectRelatedProjects(project: ProjectEntry, projects: readonly ProjectEntry[]): ProjectEntry[] {
   const slugs = project.data.relatedProjectSlugs;
-  const related = selectProjectsBySlug(indexProjectsBySlug(projects), slugs);
-  if (related.length !== slugs.length || slugs.includes(project.slug) || new Set(slugs).size !== slugs.length) {
+  const requireProject = createProjectLookup(projects, `/projects/${project.slug}/`);
+  const related = slugs.map(requireProject);
+  if (slugs.includes(project.slug) || new Set(slugs).size !== slugs.length) {
     throw new Error(`Invalid related projects for ${project.slug}: ${slugs.join(', ')}`);
   }
   return related;

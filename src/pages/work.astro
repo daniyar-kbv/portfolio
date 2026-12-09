@@ -4,9 +4,10 @@ import Landing from '../layouts/Landing.astro';
 import SectionShell from '../components/SectionShell.astro';
 import WorkProjectCard from '../components/WorkProjectCard.astro';
 import LandingHero from '../components/LandingHero.astro';
+import { createProjectLookup } from '../lib/projects';
 
 const description = 'Choose a project by the kind of responsibility you need, from building a first release to adding a feature to an established product.';
-const projects = await getCollection('projects');
+const requireProject = createProjectLookup(await getCollection('projects'), Astro.url.pathname);
 const groups = [
   {
     id: 'uniclub',
@@ -37,11 +38,7 @@ const groups = [
   {groups.map(({ id, title, slugs }) => (
     <SectionShell id={id} title={title} class="work-group">
       <div class="work-grid">
-        {slugs.map(slug => {
-          const project = projects.find(entry => entry.slug === slug);
-          if (!project) throw new Error(`Missing Work project: ${slug}`);
-          return <WorkProjectCard project={project} />;
-        })}
+        {slugs.map(slug => <WorkProjectCard project={requireProject(slug)} />)}
       </div>
     </SectionShell>
   ))}

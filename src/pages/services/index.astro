@@ -1,8 +1,11 @@
 ---
+import { getCollection } from 'astro:content';
 import Landing from '../../layouts/Landing.astro';
 import LandingHero from '../../components/LandingHero.astro';
 import { serviceListings, servicePath } from '../../data/services';
+import { createProjectLookup } from '../../lib/projects';
 
+const requireProject = createProjectLookup(await getCollection('projects'), Astro.url.pathname);
 const specialties = [
   ['Native iOS development', 'ios-app-development'],
   ['Payments and monetization', 'storekit-payments-monetization'],
@@ -24,7 +27,7 @@ const specialties = [
         <h2><a href={servicePath(slug)}>{directoryTitle ?? title}</a></h2>
         <p>{directoryDescription}</p>
         <div class="project-example">
-          <a class="text-link" href={`/projects/${project.slug}/`}>{project.name}</a>
+          <a class="text-link" href={`/projects/${requireProject(project.slug).slug}/`}>{project.name}</a>
           <span>{project.detail}</span>
         </div>
       </section>

@@ -15,17 +15,12 @@ import {
   projectOutcomeCopy,
   projectOutcomeHeadlines,
 } from '../data/homepage';
-import {
-  indexProjectsBySlug,
-  selectProjectsBySlug,
-  sortProjectsByPriority,
-} from '../lib/projects';
+import { createProjectLookup } from '../lib/projects';
 import { absoluteUrl, buildHomepageStructuredData } from '../lib/seo';
 
-const projects = sortProjectsByPriority(await getCollection('projects'));
-const projectsBySlug = indexProjectsBySlug(projects);
-const featuredProofProjects = selectProjectsBySlug(projectsBySlug, featuredProofSlugs);
-const compactProofProjects = selectProjectsBySlug(projectsBySlug, compactProofSlugs);
+const requireProject = createProjectLookup(await getCollection('projects'), Astro.url.pathname);
+const featuredProofProjects = featuredProofSlugs.map(requireProject);
+const compactProofProjects = compactProofSlugs.map(requireProject);
 const canonicalUrl = absoluteUrl('/', Astro.site);
 const homepageStructuredData = buildHomepageStructuredData({
   pageUrl: canonicalUrl,

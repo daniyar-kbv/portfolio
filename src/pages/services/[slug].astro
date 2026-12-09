@@ -6,7 +6,7 @@ import LandingHero from '../../components/LandingHero.astro';
 import SectionShell from '../../components/SectionShell.astro';
 import WorkProjectCard from '../../components/WorkProjectCard.astro';
 import ContactSection from '../../components/ContactSection.astro';
-import { selectProjectCardImage } from '../../lib/projects';
+import { createProjectLookup, selectProjectCardImage } from '../../lib/projects';
 import { siteAssets } from '../../data/assets';
 import { siteContact, siteOwner } from '../../data/identity';
 import { services, servicePath, type Service } from '../../data/services';
@@ -18,12 +18,8 @@ export function getStaticPaths() {
 
 interface Props { service: Service }
 const { service } = Astro.props;
-const projects = await getCollection('projects');
-const proof = service.proof.map((item) => {
-  const project = projects.find((project) => project.slug === item.slug);
-  if (!project) throw new Error(`Unknown proof project: ${item.slug}`);
-  return { ...item, project };
-});
+const requireProject = createProjectLookup(await getCollection('projects'), Astro.url.pathname);
+const proof = service.proof.map(item => ({ ...item, project: requireProject(item.slug) }));
 const [featured, ...supporting] = proof;
 const thumbnail = selectProjectCardImage(featured.project);
 const related = service.related.map((slug) => {

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  createProjectLookup,
   selectProjectCardImage, selectProjectMediaBanner, selectProjectMediaBanners, selectRelatedProjects,
   shouldRenderProjectLinks, shouldRenderProjectMedia, type ProjectEntry,
 } from '../../src/lib/projects';
@@ -12,6 +13,16 @@ function project(slug: string, overrides: Partial<ProjectEntry['data']> = {}): P
   return { slug, data: { links: [], relatedProjectSlugs: [], ...overrides } } as ProjectEntry;
 }
 
+test('curated project references keep editorial order and report the referring page on a miss', () => {
+  const one = project('one');
+  const two = project('two');
+  const requireProject = createProjectLookup([one, two], '/work/');
+  assert.deepEqual(['two', 'one'].map(requireProject), [two, one]);
+  assert.throws(() => ['two', 'typo'].map(requireProject), {
+    message: 'Missing project "typo" referenced by /work/',
+  });
+});
+
 test('curated related work keeps its order and rejects missing, repeated and self references', () => {
   const one = project('one');
   const two = project('two');
@@ -21,7 +32,10 @@ test('curated related work keeps its order and rejects missing, repeated and sel
   };
   assert.deepEqual(select(['two', 'one']), [two, one]);
   assert.deepEqual(select([]), []);
-  for (const invalid of [['missing'], ['one', 'one'], ['current']]) {
+  assert.throws(() => select(['one', 'missing']), {
+    message: 'Missing project "missing" referenced by /projects/current/',
+  });
+  for (const invalid of [['one', 'one'], ['current']]) {
     assert.throws(() => select(invalid), /Invalid related projects for current/);
   }
 });
