@@ -1,30 +1,26 @@
 ---
 import { getRenderableMediaType } from '../lib/media';
+import { bannerImage } from '../lib/responsive-images';
+import { siteAssets } from '../data/assets';
 
 interface Props {
   title: string;
-  subtitle?: string;
   description: string;
-  category?: string;
-  typeTags?: string[];
-  techTags?: string[];
   banner?: string | null;
+  poster?: string | null;
   bannerAlt?: string;
 }
 
 const {
   title,
-  subtitle,
   description,
-  category = 'Project',
-  typeTags = [],
-  techTags = [],
   banner,
+  poster,
   bannerAlt = `${title} banner`,
 } = Astro.props as Props;
 
-const heroTags = [...typeTags, ...techTags].slice(0, 5);
 const bannerType = getRenderableMediaType(banner);
+const still = bannerType === 'video' ? await bannerImage(poster || siteAssets.heroImage) : undefined;
 ---
 
 <section class="project-hero" data-parallax-hero data-parallax-travel="56">
@@ -35,16 +31,16 @@ const bannerType = getRenderableMediaType(banner);
         aria-label={bannerAlt}
         muted
         loop
-        autoplay
+        poster={still?.src}
         playsinline
-        preload="metadata"
+        preload="none"
         class="project-hero-image parallax-image"
         data-parallax-image
       />
     )}
     {banner && bannerType === 'image' && (
       <img
-        src={banner}
+        {...await bannerImage(banner)}
         alt={bannerAlt}
         width="1512"
         height="156"
@@ -57,17 +53,8 @@ const bannerType = getRenderableMediaType(banner);
     )}
     <div class="project-hero-overlay">
       <div class="project-hero-copy">
-        <p class="project-hero-label">{category} case study</p>
         <h1 class="project-title">{title}</h1>
-        {subtitle && <p class="project-subtitle">{subtitle}</p>}
         <p class="project-description">{description}</p>
-        {heroTags.length > 0 && (
-          <ul class="project-hero-tags" aria-label={`${title} tags`}>
-            {heroTags.map((tag) => (
-              <li>{tag}</li>
-            ))}
-          </ul>
-        )}
       </div>
     </div>
   </div>

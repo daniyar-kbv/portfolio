@@ -1,24 +1,29 @@
-import { playVideo } from './helpers';
 import type { ProjectMediaElements, ProjectMediaSlide, ProjectMediaState } from './helpers';
 
 interface ProjectLightboxDialogOptions {
   elements: ProjectMediaElements;
   slides: ProjectMediaSlide[];
   state: ProjectMediaState;
-  startAutoSwipe: () => void;
-  stopAutoSwipe: () => void;
+  syncPlayback: () => void;
 }
 
 const minScale = 1;
 const maxScale = 4;
 const zoomStep = 0.25;
+const panStep = 48;
+// Arrow keys move the view toward the requested edge of the image.
+const panDirections: Record<string, [number, number]> = {
+  ArrowLeft: [1, 0],
+  ArrowRight: [-1, 0],
+  ArrowUp: [0, 1],
+  ArrowDown: [0, -1],
+};
 
 export function createProjectLightboxDialog({
   elements,
   slides,
   state,
-  startAutoSwipe,
-  stopAutoSwipe,
+  syncPlayback,
 }: ProjectLightboxDialogOptions) {
   const {
     dialog,
@@ -39,6 +44,7 @@ export function createProjectLightboxDialog({
   let dragStartY = 0;
   let startOffsetX = 0;
   let startOffsetY = 0;
+  let opening = 0;
 
   const updateTransform = () => {
     if (image.hidden) {
@@ -46,10 +52,10 @@ export function createProjectLightboxDialog({
       return;
     }
 
-    if (scale <= minScale) {
-      offsetX = 0;
-      offsetY = 0;
-    }
+    const maxX = image.offsetWidth * (scale - 1) / 2;
+    const maxY = image.offsetHeight * (scale - 1) / 2;
+    offsetX = Math.max(-maxX, Math.min(maxX, offsetX));
+    offsetY = Math.max(-maxY, Math.min(maxY, offsetY));
 
     image.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) scale(${scale})`;
     stage.classList.toggle('is-zoomed', scale > minScale);
@@ -77,12 +83,6 @@ export function createProjectLightboxDialog({
       image.removeAttribute('src');
       video.src = activeSlide.src;
       video.setAttribute('aria-label', activeSlide.alt);
-      resetZoom();
-      if (dialog.open) {
-        playVideo(video);
-      } else {
-        video.pause();
-      }
       return;
     }
 
@@ -109,13 +109,13 @@ export function createProjectLightboxDialog({
     } else {
       dialog.removeAttribute('open');
       document.documentElement.classList.remove('lightbox-open');
+      syncPlayback();
     }
   };
 
   const openDialog = () => {
-    resetZoom();
-    stopAutoSwipe();
-    syncLightboxMedia();
+    const currentOpening = ++opening;
+    dialog.classList.remove('media-ready');
     document.documentElement.classList.add('lightbox-open');
 
     if (typeof dialog.showModal === 'function') {
@@ -124,17 +124,20 @@ export function createProjectLightboxDialog({
       dialog.setAttribute('open', '');
     }
 
+    syncLightboxMedia();
+    syncPlayback();
+    resetZoom();
     closeButton.focus();
-  };
 
-  const playActiveDialogVideo = () => {
-    if (dialog.open && slides[state.activeIndex]?.type === 'video') {
-      playVideo(video);
+    if (image.hidden) {
+      dialog.classList.add('media-ready');
+    } else {
+      // Start the visible fade after the full-resolution banner can be painted.
+      const reveal = () => {
+        if (dialog.open && opening === currentOpening) dialog.classList.add('media-ready');
+      };
+      image.decode().then(reveal, reveal);
     }
-  };
-
-  const pauseDialogVideo = () => {
-    video.pause();
   };
 
   const bindEvents = () => {
@@ -142,6 +145,17 @@ export function createProjectLightboxDialog({
     zoomInButton.addEventListener('click', () => zoomBy(zoomStep));
     zoomOutButton.addEventListener('click', () => zoomBy(-zoomStep));
     resetButton.addEventListener('click', resetZoom);
+
+    dialog.addEventListener('keydown', (event) => {
+      if (image.hidden || scale <= minScale || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const direction = panDirections[event.key];
+      if (!direction) return;
+
+      event.preventDefault();
+      offsetX += direction[0] * panStep;
+      offsetY += direction[1] * panStep;
+      updateTransform();
+    });
 
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) {
@@ -153,13 +167,12 @@ export function createProjectLightboxDialog({
       document.documentElement.classList.remove('lightbox-open');
       video.pause();
       slides[state.activeIndex]?.button.focus();
-      startAutoSwipe();
+      syncPlayback();
     });
 
     dialog.addEventListener('cancel', () => {
       document.documentElement.classList.remove('lightbox-open');
       video.pause();
-      startAutoSwipe();
     });
 
     stage.addEventListener(
@@ -226,9 +239,6 @@ export function createProjectLightboxDialog({
 
   return {
     initialize,
-    syncLightboxMedia,
     openDialog,
-    pauseDialogVideo,
-    playActiveDialogVideo,
   };
 }

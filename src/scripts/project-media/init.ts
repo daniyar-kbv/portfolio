@@ -1,13 +1,14 @@
 import { createBannerCarousel } from './carousel';
+import { createProjectVideoPlayback } from './playback';
 import { createProjectLightboxDialog } from './lightbox';
 import {
   collectProjectMediaElements,
   collectProjectMediaSlides,
-  reducedMotionQuery,
 } from './helpers';
 import type { ProjectMediaState } from './helpers';
 
 export function initializeProjectMediaLightbox() {
+  const syncPlayback = createProjectVideoPlayback();
   const lightboxes = Array.from(document.querySelectorAll<HTMLElement>('[data-project-lightbox]'));
 
   for (const lightbox of lightboxes) {
@@ -16,23 +17,8 @@ export function initializeProjectMediaLightbox() {
 
     const slides = collectProjectMediaSlides(elements.openButtons);
     const state: ProjectMediaState = { activeIndex: 0 };
-    let syncLightboxMedia: () => void = () => {};
-
-    const carousel = createBannerCarousel({
-      elements,
-      slides,
-      state,
-      onActiveChange: () => syncLightboxMedia(),
-    });
-    const dialog = createProjectLightboxDialog({
-      elements,
-      slides,
-      state,
-      startAutoSwipe: carousel.startAutoSwipe,
-      stopAutoSwipe: carousel.stopAutoSwipe,
-    });
-
-    syncLightboxMedia = dialog.syncLightboxMedia;
+    const carousel = createBannerCarousel({ elements, slides, state, syncPlayback });
+    const dialog = createProjectLightboxDialog({ elements, slides, state, syncPlayback });
 
     for (const [index, openButton] of elements.openButtons.entries()) {
       openButton.addEventListener('click', (event) => {
@@ -45,18 +31,6 @@ export function initializeProjectMediaLightbox() {
         dialog.openDialog();
       });
     }
-
-    reducedMotionQuery.addEventListener('change', () => {
-      if (reducedMotionQuery.matches) {
-        dialog.pauseDialogVideo();
-        carousel.pauseCarouselVideos();
-      } else {
-        carousel.syncCarouselVideoPlayback();
-        dialog.playActiveDialogVideo();
-      }
-
-      carousel.restartAutoSwipe();
-    });
 
     dialog.initialize();
     carousel.initialize();

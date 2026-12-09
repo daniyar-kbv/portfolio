@@ -2,8 +2,9 @@
 {
   "title": "Think Clearly Journal",
   "slug": "stop-overthinking",
+  "relatedProjectSlugs": ["end-of-day", "24goals", "slackless"],
   "subtitle": "Guided Journaling App for iPhone",
-  "description": "Guided journaling app with SwiftData, private CloudKit sync, StoreKit 2, and App Store release support.",
+  "description": "I built a guided iPhone journal with writing prompts, private iCloud sync, and a one-time unlock for a returning client.",
   "workCardSummary": "People could choose a writing prompt and revisit earlier entries. The Sleep Journal client hired me again to build this iPhone app, including private iCloud sync and a one-time premium unlock.",
   "category": "Recent",
   "typeTags": [
@@ -16,10 +17,11 @@
     "CloudKit",
     "StoreKit 2"
   ],
+  "delivery": "An iPhone journal with private iCloud sync and a premium unlock",
   "status": "Shipped to the App Store",
   "featured": true,
   "priority": 5,
-  "role": "Solo SwiftUI implementer, SwiftData/CloudKit owner, StoreKit and release support",
+  "role": "Solo iOS Developer",
   "stack": [
     "Swift",
     "SwiftUI",
@@ -51,7 +53,9 @@
     "/assets/projects/stop-overthinking/screenshots/screenshot-4.png",
     "/assets/projects/stop-overthinking/screenshots/screenshot-5.png"
   ],
-  "coverAlt": "Stop Overthinking app screens",
+  "coverAlt": "Think Clearly Journal app screens",
+  "highlightsHeading": "Keeping private journal entries in sync",
+  "relatedCardSummary": "A returning client hired me to build a second journal, this time with private iCloud sync.",
   "highlights": [
     "Built a second SwiftUI journaling app from Figma through App Store release",
     "Implemented SwiftData writing history with private CloudKit sync",
@@ -59,6 +63,10 @@
   ]
 }
 ---
+
+## My contribution
+
+I built Think Clearly Journal from the client's Figma designs and took it through TestFlight to App Store release. Users choose what they want to work through, write in response to a prompt, and revisit past entries. I built the iPhone app in SwiftUI, saved entries with SwiftData, and added private iCloud sync and a one-time premium purchase with StoreKit 2. This was the second journaling app I shipped for the same client, after Sleep Journal: Clear Your Mind.
 
 ## Quick facts
 
@@ -70,7 +78,7 @@
 
 ## Context
 
-Stop Overthinking followed the same calm-app pattern as End of Day, but with a richer product model: multiple writing intentions, saved writings, private iCloud sync, a larger prompt library, and a revised free-to-premium path.
+Think Clearly Journal followed the same calm-app pattern as Sleep Journal: Clear Your Mind, but with a richer product model: multiple writing intentions, saved writings, private iCloud sync, a larger prompt library, and a revised free-to-premium path.
 
 The app needed to match the Figma spec closely while staying private, simple, and native.
 
@@ -99,4 +107,4 @@ The full app shipped publicly on the App Store. The contract closed with a 5.0 r
 
 The app uses SwiftUI feature folders, shared services, models, a design system, a manual `AppComponents` composition root, a custom router, SwiftData for writings, private CloudKit sync, and StoreKit 2 for monetization.
 
-Unlike End of Day, this app keeps writing history. That made persistence, deletion, restore behavior, and iCloud availability first-class product flows rather than implementation details.
+Unlike Sleep Journal: Clear Your Mind, this app keeps writing history. That made persistence, deletion, restore behavior, and iCloud availability first-class product flows rather than implementation details.

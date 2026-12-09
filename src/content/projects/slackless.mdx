@@ -2,8 +2,9 @@
 {
   "title": "SlackLess",
   "slug": "slackless",
+  "relatedProjectSlugs": ["24goals", "stop-overthinking", "devicecluster"],
   "subtitle": "iOS Screen Time App Design and Development",
-  "description": "Productivity app that monitors and limits distracting apps using Apple Screen Time APIs.",
+  "description": "I designed, built, and launched SlackLess, an iPhone app that helps people limit time spent on distracting apps.",
   "workCardSummary": "I designed and built an iPhone app that lets people set daily limits for distracting apps. I used Apple's Screen Time controls to block the apps when time ran out and show progress over the week.",
   "category": "Flagship",
   "typeTags": [
@@ -16,10 +17,11 @@
     "RxSwift",
     "Clean Architecture"
   ],
+  "delivery": "An iPhone app for setting and enforcing daily screen-time limits",
   "status": "Shipped (monetization concept removed after App Review rejection)",
   "featured": true,
   "priority": 7,
-  "role": "Solo iOS developer (product + design + engineering)",
+  "role": "Founder, UX/UI Designer and iOS Developer",
   "stack": [
     "Swift",
     "Screen Time API",
@@ -42,6 +44,8 @@
   "image": "/assets/projects/slackless/banner.png",
   "showMediaBanner": true,
   "coverAlt": "SlackLess Banner.png",
+  "highlightsHeading": "Enforcing daily limits across iOS extensions",
+  "relatedCardSummary": "I designed and built an iPhone app that blocked distracting apps at a daily limit and showed weekly progress.",
   "highlights": [
     "Built around Screen Time reporting + limit enforcement (DeviceActivity + ManagedSettings)",
     "Modular MVVM with Coordinator navigation and shared app-group storage across extensions",
@@ -83,63 +87,12 @@
 }
 ---
 
-## Quick facts
+## From choosing apps to setting a weekly limit
 
-- Role: Solo iOS developer (product + design + engineering)
-- Timeframe: Ongoing / iterated over multiple releases
-- Platform: iOS 16+
-- Status: Shipped (monetization concept removed after App Review rejection)
-- Team: 1
+I designed and built SlackLess for people who wanted to spend less time in particular iPhone apps. Each week, a person chose the apps and their daily limits. I kept those limits fixed until the end of the week. When time ran out, iOS covered the selected app with a Screen Time shield. The weekly report let the person see where their time went before choosing the next week's limits.
 
-## Summary
+## Keeping the app and its extensions in sync
 
-SlackLess is an iOS app that helps users monitor and limit time spent in distracting apps using Apple’s Screen Time APIs. It guides users through onboarding, weekly setup, and daily/weekly reporting across Summary, Progress, and Customize tabs, with enforcement via shields and reminders.
-Key highlights:
-- Built around Screen Time reporting + limit enforcement (DeviceActivity + ManagedSettings)
-- Modular MVVM with Coordinator navigation and shared app-group storage across extensions
-- Workarounds to stabilize unreliable Screen Time behavior (refresh cycles, state handling)
+The settings screen, usage report, and shield ran in different processes. I used shared app-group storage so the monitor could enforce the limits someone had set in the app. For the daily and weekly reports, I separated usage of the selected apps from other activity and filtered out system services that could distort the totals.
 
-## Problem
-
-- Most screen time apps fail at the moment of distraction: the limit is reached, but the enforcement and feedback loop are weak.
-- Apple’s Screen Time APIs were immature and inconsistent in real-world use (lag, broken initial loads, timing issues).
-- The initial monetization concept was blocked by App Review, forcing a product reset without compromising the core behavior.
-
-## Solution
-
-SlackLess combines weekly commitment, daily limits for selected apps, and clear reporting to make behavior change measurable and enforceable. Users pick distracting apps, set limits, get interrupted at threshold moments, and review weekly trends to adjust next week’s plan.
-- Summary, Progress, and Customize tabs plus onboarding and weekly report flow
-
-## Architecture
-
-- Clean modular layering: Presentation (MVVM) → Domain → Data
-- Reactive MVVM using RxSwift/RxCocoa; feature modules built via factories
-- Coordinator pattern for navigation; conditional flows for onboarding and weekly report
-- Multiple targets: main app + DeviceActivity report extension + monitor + shield extensions
-- Shared app-group KeyValueStorage (UserDefaults) for cross-target state and configuration
-- Repository interface for day data + shield configuration (SLActivityMonitor module)
-- Firebase initialization in AppDelegate; services for settings, feedback, notifications, shielding
-- Strongly-typed localization via enums; tappable attributed Terms/Privacy links
-
-## Hard problems solved
-
-- Stabilized DeviceActivity report rendering with a custom state machine to handle “broken” first-load states and refresh timing in extensions
-- Designed shared-state plumbing across app + extensions using app-group storage without corrupting configuration or race conditions
-- Implemented shield actions via extension entry points and synchronized outcomes back to the main app through shared repositories
-- Built reliable “slacked vs other” aggregation from DeviceActivityResults into domain models (day/week/time) for multiple report scenes
-- Filtered FamilyControls selections while excluding system services using heuristics to avoid misleading totals
-- Enforced weekly constraints in configuration flows (limits locked until week end) while keeping UX recoverable
-- Removed the rejected monetization path cleanly without breaking existing user flows and app structure
-
-## Impact / Results
-
-- Shipped a working Screen Time companion app with dashboards, weekly trends, and limit enforcement
-- Delivered a stable experience on top of inconsistent system APIs through defensive state handling and refresh strategies
-- Maintained user trust with on-device privacy positioning and minimal data collection (feedback only)
-
-## Tech stack
-
-- iOS: Swift, UIKit, SwiftUI (DeviceActivity reports), RxSwift/RxCocoa, Screen Time APIs (DeviceActivity, FamilyControls, ManagedSettings)
-- Architecture: MVVM, Coordinator, modular feature factories, repository pattern
-- Backend/Infra: Firebase Firestore (feedback)
-- Tooling: CocoaPods, SnapKit, Moya/Alamofire (scaffolding), DeviceKit, IQKeyboardManager
+Screen Time sometimes returned an empty report on the first load. I tracked the report's loading state so the dashboard could refresh when data became available. When App Review rejected the original monetization flow, I removed it and shipped the app with its limits, shields, and reporting intact.

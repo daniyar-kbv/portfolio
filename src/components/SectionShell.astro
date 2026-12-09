@@ -19,7 +19,7 @@ const { id, eyebrow, title, description, icon, iconAlt = '', class: className = 
       {icon && <img src={icon} alt={iconAlt} class="section-icon" loading="lazy" decoding="async" />}
       <div>
         {eyebrow && <p class="section-kicker">{eyebrow}</p>}
-        <h2 class="mt-3 section-title">{title}</h2>
+        <h2 class:list={['section-title', { 'mt-3': eyebrow }]}>{title}</h2>
         {description && <p class="mt-3 section-description">{description}</p>}
       </div>
     </div>

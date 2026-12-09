@@ -1,0 +1,110 @@
+---
+const folder = '/assets/projects/mountainxperience-tracking';
+---
+
+<figure id="route-maps" class="route-comparison">
+  <figcaption>
+    <strong>Three views of the mountain</strong>
+    Find the three guides on the standard Google map. Follow Alex’s demo route on the
+    Pyg Track in satellite imagery or read the contour lines on the Ordnance Survey Leisure map.
+    <small>Demo route data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</small>
+  </figcaption>
+  <fieldset aria-label="Map layer">
+    <div class="map-options">
+      <label><input type="radio" name="route-layer" value="standard" /><span>Google Maps</span></label>
+      <label><input type="radio" name="route-layer" value="satellite" checked /><span>Google Satellite</span></label>
+      <label><input type="radio" name="route-layer" value="leisure" /><span>Ordnance Survey</span></label>
+    </div>
+    <div class="phone">
+      <img class="standard" src={folder + '/standard-map.webp'} width="680" height="1372" loading="lazy" alt="Alex, Morgan and Sam appear as separate guide markers on the standard Google map near Pen-y-Pass." />
+      <img class="satellite" src={folder + '/satellite-map.webp'} width="680" height="1372" loading="lazy" alt="Alex’s green trail crosses the rocky hillside on satellite imagery." />
+      <img class="leisure" src={folder + '/leisure-map.webp'} width="680" height="1372" loading="lazy" alt="The same green trail crosses orange contour lines near Carreg Gwalch on the Leisure map." />
+    </div>
+  </fieldset>
+</figure>
+
+<style>
+  :global(.case-study:has(.route-comparison)) {
+    container-type: inline-size;
+  }
+  .route-comparison {
+    width: 100cqw;
+    margin-inline: calc((100% - 100cqw) / 2);
+    display: grid;
+    grid-template-columns: minmax(0, 30ch) minmax(0, 320px);
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 5vw, 64px);
+    margin-top: 24px;
+    padding: clamp(20px, 4vw, 40px);
+    background: var(--surface-featured);
+    border-radius: var(--radius-card);
+    scroll-margin-top: calc(var(--header-height) + 12px);
+  }
+  figcaption { color: var(--color-text-muted); line-height: 1.55; }
+  strong { display: block; margin-bottom: 8px; color: var(--color-text); font-size: 22px; }
+  small { display: block; margin-top: 16px; }
+  small a { text-decoration: underline; }
+  fieldset { min-width: 0; display: grid; justify-items: center; gap: 12px; }
+  .map-options {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100%, 320px);
+    padding: 3px;
+    background: var(--color-background);
+    border-radius: var(--radius-card);
+  }
+  .map-options::before {
+    content: '';
+    position: absolute;
+    inset: 3px auto 3px 3px;
+    width: calc((100% - 6px) / 3);
+    background: var(--color-elevated-2);
+    border-radius: 6px;
+  }
+  .map-options:has(input[value="satellite"]:checked)::before { transform: translateX(100%); }
+  .map-options:has(input[value="leisure"]:checked)::before { transform: translateX(200%); }
+  label { position: relative; cursor: pointer; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  span { display: grid; place-items: center; height: 100%; min-height: 44px; padding: 4px 6px; font-size: 14px; line-height: 1.2; text-align: center; border-radius: 6px; }
+  label span { font-weight: 500; color: var(--color-text-muted); }
+  input:checked + span { color: var(--color-text); }
+  input:focus-visible + span { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+  .phone {
+    display: grid;
+    width: min(100%, 224px);
+    aspect-ratio: 680 / 1372;
+    isolation: isolate;
+    background: url('/assets/projects/mountainxperience-tracking/satellite-map.webp') center / contain no-repeat;
+  }
+  .phone img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+    /* Overlay only the display. The outer bezel is always the same image. */
+    clip-path: inset(2.6% 5.4% round 13% / 6.5%);
+    visibility: hidden;
+    opacity: 0;
+  }
+  fieldset:has(input[value="standard"]:checked) .standard,
+  fieldset:has(input[value="satellite"]:checked) .satellite,
+  fieldset:has(input[value="leisure"]:checked) .leisure {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .map-options::before { transition: transform 160ms ease-out; }
+    /* Keep the previous map opaque behind the incoming one until the fade ends. */
+    .phone img { transition: opacity 160ms step-end, visibility 0s linear 160ms; }
+    fieldset:has(input[value="standard"]:checked) .standard,
+    fieldset:has(input[value="satellite"]:checked) .satellite,
+    fieldset:has(input[value="leisure"]:checked) .leisure {
+      transition: opacity 160ms ease-out;
+    }
+  }
+  @media (max-width: 640px) {
+    .route-comparison { grid-template-columns: 1fr; }
+  }
+</style>

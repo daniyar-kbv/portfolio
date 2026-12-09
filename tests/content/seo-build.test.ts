@@ -9,7 +9,7 @@ const repoRoot = path.resolve(__dirname, '../..');
 const distDir = path.join(repoRoot, 'dist');
 const projectsDistDir = path.join(distDir, 'projects');
 const failures: string[] = [];
-const siteUrl = new URL(process.env.SITE_URL || 'http://localhost:4321');
+const siteUrl = new URL(process.env.SITE_URL || 'https://dankurman.com');
 const url = (route: string) => new URL(route, siteUrl).href;
 const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -117,7 +117,7 @@ function assertProjectSeo(html: string) {
   expectIncludes(
     scope,
     html,
-    `<link rel="canonical" href="${url('/projects/blackville')}">`,
+    `<link rel="canonical" href="${url('/projects/blackville/')}">`,
     'project canonical is missing',
   );
 
@@ -195,8 +195,11 @@ async function assertServiceSeo(homepageHtml: string) {
     if (!/<a\b[^>]*href="\/services\/"[^>]*>\s*Back to services\s*<\/a>/.test(serviceNav)) {
       addFailure(scope, 'missing return link to the Services directory');
     }
-    const projectLinks = Array.from(body.matchAll(/href="\/projects\/([^"/]+)"/g), match => match[1]);
+    const projectLinks = Array.from(body.matchAll(/href="\/projects\/([^"/]+)\/"/g), match => match[1]);
     const expected = service.proof.map(item => item.slug);
+    const supportingWork = body.match(/<section id="more-work"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const supportingCards = Array.from(supportingWork.matchAll(/<a\b[^>]*class="work-card"[^>]*>[\s\S]*?<\/a>/g));
+    if (supportingCards.length !== expected.length - 1) addFailure(scope, 'supporting projects must use related Work cards');
     if (projectLinks[0] !== leadProjects[service.slug] || projectLinks.join() !== expected.join() || new Set(expected).size !== expected.length) {
       addFailure(scope, 'wrong featured project or supporting case studies');
     }
@@ -220,18 +223,56 @@ async function assertRelatedLinks() {
   const entries = await readdir(projectsDistDir, { withFileTypes: true });
   const projectSlugs = new Set(entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name));
 
+  const highlightHeadings = new Set<string>();
   for (const slug of projectSlugs) {
     const scope = `dist/projects/${slug}/index.html`;
     const html = await readBuiltHtml(scope, `projects/${slug}/index.html`);
-    const relatedSection = html.match(/Related case studies([\s\S]*?)project-contact-section/);
+    const imageUrl = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+    if (!imageUrl?.startsWith(url('/'))) {
+      addFailure(scope, 'link preview image must have an absolute site URL');
+    } else {
+      const image = await readFile(path.join(distDir, new URL(imageUrl).pathname));
+      for (const [dimension, pixels] of [['width', image.readUInt32BE(16)], ['height', image.readUInt32BE(20)]]) {
+        expectIncludes(scope, html, `property="og:image:${dimension}" content="${pixels}"`, 'link preview dimensions must match the PNG thumbnail');
+      }
+    }
+    expectIncludes(scope, html, 'href="#contact"', 'header Contact must stay on the project');
+    expectIncludes(scope, html, 'id="contact"', 'missing project contact destination');
+    const story = html.indexOf('case-study-content');
+    const gallery = html.indexOf('project-media-section');
+    const facts = html.indexOf('project-summary-section');
+    if (story < 0 || story > facts || (gallery >= 0 && story > gallery)) addFailure(scope, 'project story must precede the gallery and facts');
+    if (html.includes('class="project-hero-tags"') || html.includes('class="project-hero-label"')) addFailure(scope, 'project hero repeats taxonomy');
+    const highlights = html.match(/<article class="project-highlights-card">([\s\S]*?)<\/article>/)?.[1];
+    if (highlights) {
+      const heading = highlights.match(/<h2\b[^>]*>([^<]+)<\/h2>/)?.[1]?.trim();
+      if (!heading || highlightHeadings.has(heading) || heading === 'Selected work from the build') {
+        addFailure(scope, 'highlights need a heading specific to this project');
+      }
+      if (heading) highlightHeadings.add(heading);
+    }
+    const resources = html.indexOf('project-links-section');
+    if (resources > html.indexOf('project-related-section')) addFailure(scope, 'project resources must precede related work');
+    const relatedSection = html.match(/Related case studies([\s\S]*?)<section id="contact"/);
 
     if (!relatedSection) {
       addFailure(scope, 'missing Related case studies section before the project contact CTA');
       continue;
     }
 
-    const relatedLinks = Array.from(relatedSection[1].matchAll(/href="\/projects\/([^"]+)"/g)).map((match) => match[1]);
+    const relatedLinks = Array.from(relatedSection[1].matchAll(/href="\/projects\/([^"/]+)\/"/g)).map((match) => match[1]);
 
+    const cards = Array.from(relatedSection[1].matchAll(/<a\b[^>]*class="work-card"[^>]*>([\s\S]*?)<\/a>/g));
+    if (cards.length !== relatedLinks.length || cards.some(([, card]) => !/<h3\b/.test(card) || /[›»]/.test(card))) {
+      addFailure(scope, 'related projects must use the name-first Work card without chevrons');
+    }
+    if (slug === 'blackville' && relatedLinks.slice(0, 2).join() !== 'kalyan-studio-apps,airbafresh') {
+      addFailure(scope, 'Blackville should lead with purchase restoration and grocery checkout');
+    }
+    if (slug === 'airbafresh' && relatedLinks[0] !== 'kex') {
+      addFailure(scope, 'AirbaFresh should lead with the KEX ordering and team leadership case');
+    }
+    if (new Set(relatedLinks).size !== relatedLinks.length) addFailure(scope, 'duplicate related project');
     if (relatedLinks.length === 0) {
       addFailure(scope, 'Related case studies section has no project links');
     }
@@ -255,6 +296,27 @@ await assertServiceSeo(homepageHtml);
 const blackvilleHtml = await readBuiltHtml('dist/projects/blackville/index.html', 'projects/blackville/index.html');
 assertProjectSeo(blackvilleHtml);
 await assertRelatedLinks();
+
+for (const [route, title] of [
+  ['work', 'Mobile App Development Case Studies | Dan Kurman'],
+  ['services', 'Mobile App, Backend & Automation Services | Dan Kurman'],
+  ['about', 'Dan Kurman (Daniyar Kurmanbayev) | Senior Mobile Developer'],
+]) {
+  const file = `${route}/index.html`;
+  const html = await readBuiltHtml(file, file);
+  expectIncludes(file, html, `<title>${escapeHtml(title)}</title>`, 'incorrect landing page title');
+}
+
+for (const [project, service] of [
+  ['blackville', 'storekit-payments-monetization'],
+  ['uniclub', 'mobile-app-development'],
+  ['kaz-tour-telegram-bot', 'workflow-automation'],
+]) {
+  const file = `projects/${project}/index.html`;
+  const html = await readBuiltHtml(file, file);
+  const story = html.split('class="case-study-content"')[1]?.split('</section>')[0] ?? '';
+  expectIncludes(file, story, `href="${servicePath(service)}"`, 'missing contextual service link');
+}
 
 if (failures.length > 0) {
   console.error('SEO build check failed:');

@@ -1,5 +1,6 @@
 ---
 import { siteAssets } from '../data/assets';
+import { bannerImage } from '../lib/responsive-images';
 
 interface Props {
   heading: string;
@@ -8,7 +9,7 @@ interface Props {
 const { heading, introduction } = Astro.props;
 ---
 <header class="landing-hero">
-  <img src={siteAssets.heroImage} alt="" fetchpriority="high" />
+  <img {...await bannerImage(siteAssets.heroImage)} alt="" fetchpriority="high" />
   <div class="home-banner-overlay">
     <h1>{heading}</h1>
     <p>{introduction}</p>

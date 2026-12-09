@@ -13,7 +13,6 @@ interface Props {
   variant: 'home' | 'project';
   showChevron?: boolean;
   ariaLabel?: string;
-  iconLoading?: 'eager' | 'lazy';
 }
 
 const {
@@ -21,7 +20,6 @@ const {
   variant,
   showChevron = false,
   ariaLabel,
-  iconLoading = 'lazy',
 } = Astro.props as Props;
 
 const classNames = {
@@ -60,7 +58,6 @@ const classNames = {
           <IconImage
             src={action.icon}
             class="absolute inset-0 h-full w-full object-contain transition-transform group-hover:scale-105"
-            loading={iconLoading}
           />
         </span>
         <span class={classNames.copy}>

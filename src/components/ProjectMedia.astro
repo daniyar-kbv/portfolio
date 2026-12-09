@@ -1,14 +1,16 @@
 ---
 import { ChevronLeft, ChevronRight, Maximize2, RotateCcw, X, ZoomIn, ZoomOut } from '@lucide/astro';
 import { getRenderableMediaType, isRenderableMediaRef } from '../lib/media';
+import { bannerImage } from '../lib/responsive-images';
 
 interface Props {
   title: string;
   banner?: string | null;
   banners?: string[];
+  captions?: Record<string, string>;
 }
 
-const { title, banner = null, banners = [] } = Astro.props as Props;
+const { title, banner = null, banners = [], captions = {} } = Astro.props as Props;
 const bannerCandidates = banners.length > 0 ? banners : [banner];
 const renderBanners = bannerCandidates.filter((candidate): candidate is string => isRenderableMediaRef(candidate));
 const hasMultipleBanners = renderBanners.length > 1;
@@ -26,8 +28,6 @@ function getBannerLabel(src: string, index: number) {
 
 const firstBanner = renderBanners[0];
 const firstBannerType = firstBanner ? getRenderableMediaType(firstBanner) : 'image';
-const initialLightboxImage = renderBanners.find((renderBanner) => getRenderableMediaType(renderBanner) === 'image') ?? '';
-const initialLightboxVideo = firstBannerType === 'video' ? firstBanner : '';
 ---
 
 {renderBanners.length > 0 && (
@@ -41,11 +41,10 @@ const initialLightboxVideo = firstBannerType === 'video' ? firstBanner : '';
       <div
         class:list={['project-banner-carousel', { 'project-banner-carousel--single': !hasMultipleBanners }]}
         data-banner-carousel
-        data-banner-autoplay={hasMultipleBanners ? 'true' : 'false'}
       >
         <div class="project-banner-viewport" data-banner-viewport>
           <div class="project-banner-track" data-banner-track>
-            {renderBanners.map((renderBanner, index) => {
+            {renderBanners.map(async (renderBanner, index) => {
               const bannerLabel = hasMultipleBanners ? getBannerLabel(renderBanner, index) : 'banner';
               const alt = `${title} ${bannerLabel}`;
               const mediaType = getRenderableMediaType(renderBanner);
@@ -53,8 +52,9 @@ const initialLightboxVideo = firstBannerType === 'video' ? firstBanner : '';
               return (
                 <button
                   type="button"
-                  class="project-banner-button"
+                  class:list={['project-banner-button', captions[renderBanner] && 'project-banner-button--captioned']}
                   aria-label={`Open ${alt} fullscreen`}
+                  aria-describedby={captions[renderBanner] ? `banner-caption-${index}` : undefined}
                   aria-hidden={index === 0 ? undefined : 'true'}
                   tabindex={index === 0 ? undefined : '-1'}
                   data-lightbox-open
@@ -74,7 +74,8 @@ const initialLightboxVideo = firstBannerType === 'video' ? firstBanner : '';
                     />
                   ) : (
                     <img
-                      src={renderBanner}
+                      {...await bannerImage(renderBanner)}
+                      data-original-src={renderBanner}
                       alt={alt}
                       loading={index === 0 ? 'eager' : 'lazy'}
                       decoding="async"
@@ -82,6 +83,7 @@ const initialLightboxVideo = firstBannerType === 'video' ? firstBanner : '';
                       data-banner-media
                     />
                   )}
+                  {captions[renderBanner] && <span class="project-banner-caption" id={`banner-caption-${index}`}>{captions[renderBanner]}</span>}
                   <span class="project-banner-expand-icon" aria-hidden="true">
                     <Maximize2 class="h-5 w-5" />
                   </span>
@@ -144,6 +146,7 @@ const initialLightboxVideo = firstBannerType === 'video' ? firstBanner : '';
             type="button"
             class="project-lightbox-control"
             aria-label="Zoom in"
+            aria-description="When zoomed in, use the arrow keys to pan."
             data-lightbox-image-control
             data-lightbox-zoom-in
           >
@@ -164,7 +167,6 @@ const initialLightboxVideo = firstBannerType === 'video' ? firstBanner : '';
         </div>
         <div class="project-lightbox-stage" data-lightbox-stage>
           <img
-            src={initialLightboxImage}
             alt={`${title} ${hasMultipleBanners ? getBannerLabel(renderBanners[0], 0) : 'banner'}`}
             decoding="async"
             class="project-lightbox-image"
@@ -173,7 +175,6 @@ const initialLightboxVideo = firstBannerType === 'video' ? firstBanner : '';
             hidden={firstBannerType === 'video'}
           />
           <video
-            src={initialLightboxVideo}
             class="project-lightbox-video"
             controls
             playsinline
@@ -186,5 +187,3 @@ const initialLightboxVideo = firstBannerType === 'video' ? firstBanner : '';
     </div>
   </section>
 )}
-
-<script src="../scripts/project-lightbox.ts"></script>

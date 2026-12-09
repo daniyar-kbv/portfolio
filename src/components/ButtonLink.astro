@@ -5,6 +5,7 @@ interface Props {
   href: string;
   variant?: 'primary' | 'secondary' | 'ghost';
   external?: boolean;
+  showIcon?: boolean;
   class?: string;
 }
 
@@ -12,6 +13,7 @@ const {
   href,
   variant = 'secondary',
   external = false,
+  showIcon = true,
   class: className = '',
 } = Astro.props as Props;
 
@@ -20,7 +22,7 @@ const base =
 
 const variants = {
   primary:
-    'border-[var(--color-accent)] bg-[var(--color-accent)] text-white hover:border-[var(--color-accent-hover)] hover:bg-[var(--color-accent-hover)]',
+    'border-[var(--color-accent)] bg-[var(--color-accent)] text-black hover:border-[var(--color-accent-hover)] hover:bg-[var(--color-accent-hover)] focus-visible:ring-offset-2 focus-visible:ring-offset-black',
   secondary:
     'border-[var(--color-border)] bg-[var(--color-elevated)] text-white hover:border-[var(--color-border-strong)] hover:bg-[var(--color-elevated-2)]',
   ghost:
@@ -37,5 +39,5 @@ const variants = {
   <span class="min-w-0 whitespace-nowrap">
     <slot />
   </span>
-  {external ? <ArrowUpRight class="h-4 w-4" aria-hidden="true" /> : <ChevronRight class="h-4 w-4" aria-hidden="true" />}
+  {showIcon && (external ? <ArrowUpRight class="h-4 w-4" aria-hidden="true" /> : <ChevronRight class="h-4 w-4" aria-hidden="true" />)}
 </a>

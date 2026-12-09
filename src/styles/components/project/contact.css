@@ -79,7 +79,7 @@
 
 .project-contact-action:hover,
 .project-contact-action:focus-visible {
-  transform: translateY(var(--card-hover-lift));
+  transform: translateY(var(--control-hover-lift));
 }
 
 .project-contact-action:active {

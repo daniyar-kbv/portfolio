@@ -12,8 +12,6 @@
   gap: 18px;
   min-height: 178px;
   padding: clamp(20px, 3vw, 28px);
-  transition:
-    transform 160ms ease;
 }
 
 .home-service-card--featured {
@@ -64,11 +62,6 @@
   padding-block: 8px;
   margin-block: -8px;
   min-height: 44px;
-}
-
-.home-service-copy h3 a:hover,
-.home-service-copy h3 a:focus-visible {
-  color: var(--color-accent-hover);
 }
 
 .home-service-card:not(.home-service-card--featured) .home-service-copy {

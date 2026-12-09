@@ -2,9 +2,10 @@
 {
   "title": "AirbaFresh",
   "slug": "airbafresh",
+  "relatedProjectSlugs": ["kex", "blackville", "magazinchik"],
   "subtitle": "Grocery Delivery App for iOS",
   "workCardSubtitle": "Led iOS development through the first release",
-  "description": "Production grocery delivery app with full catalog, checkout, and order lifecycle.",
+  "description": "I led iOS development for a grocery delivery app whose catalog and checkout depended on the warehouse serving each address.",
   "workCardSummary": "Shoppers could order groceries from the warehouse serving their address. I led iOS development from architecture through the first release and built the catalog, cart, and checkout.",
   "category": "Flagship",
   "typeTags": [
@@ -17,10 +18,11 @@
     "Moya",
     "Firebase"
   ],
-  "status": "Shipped",
+  "delivery": "The first iOS release with warehouse-specific shopping and checkout",
+  "status": "The company has closed.",
   "featured": true,
   "priority": 10,
-  "role": "Lead iOS Developer (led v1 build)",
+  "role": "Lead iOS Developer",
   "stack": [
     "UIKit",
     "RxSwift",
@@ -43,10 +45,12 @@
   "image": "/assets/projects/airbafresh/banner.png",
   "showMediaBanner": true,
   "coverAlt": "AirbaFresh Banner.png",
+  "highlightsHeading": "How the warehouse shaped checkout",
+  "relatedCardSummary": "I led the first iOS release, keeping the catalog and cart tied to the warehouse that served each shopper.",
   "highlights": [
-    "Built v1 end-to-end: auth, address, catalog, cart/workflow, and profile",
-    "Clean layered architecture with MVVM + RxSwift and Moya networking",
-    "Strong workflow/session handling across the app via shared headers and events"
+    "The delivery address determined which warehouse supplied the catalog.",
+    "A quantity change on the product page also updated the catalog and cart.",
+    "Guests could browse the available groceries before signing in to place an order."
   ],
   "wix": {
     "id": "1daf9dd6-c459-4ef7-8ad7-5268e916a7bb",
@@ -84,62 +88,10 @@
 }
 ---
 
-## Quick facts
+## Grocery Delivery App for iOS
 
-- Role: Lead iOS Developer (led v1 build)
-- Timeframe: V1 delivery + early iterations
-- Platform: iOS
-- Status: Shipped
-- Team: iOS lead within a product team
+I led iOS development for AirbaFresh from the initial architecture through its first release. The app showed shoppers which groceries were available from the warehouse serving their delivery address. I built the catalog, search, cart, and checkout in Swift and UIKit. When a shopper changed an item's quantity, the catalog, product page, and cart all reflected the change. Guests could browse before signing in to place an order. AirbaFresh has since closed.
 
-## Summary
+## Implementation
 
-Airba Fresh is a grocery delivery app focused on fast browsing, search, and checkout driven by delivery address and the nearest warehouse. I led the iOS development of the first version, setting up the architecture, core flows, and delivery-ready feature set.
-Key highlights:
-- Built v1 end-to-end: auth, address, catalog, cart/workflow, and profile
-- Clean layered architecture with MVVM + RxSwift and Moya networking
-- Strong workflow/session handling across the app via shared headers and events
-
-## Problem
-
-- Grocery UX is state-heavy: address, warehouse availability, promotions, cart, and delivery slots must stay consistent.
-- Catalog needed scalable filtering, search, product availability states, and fast product detail loading.
-- App had to support both guest browsing and gated actions (addresses, favorites, ordering) without confusing users.
-
-## Solution
-
-I implemented a tab-based shopping flow with address-first delivery context, a category catalog with search and filters, and a workflow-driven cart/session that stays consistent across screens. The app supports guest browsing, then escalates to auth only when needed.
-- Address selection drives assortment, delivery eligibility, and order readiness
-
-## Architecture
-
-- Layered structure: Data (DTO/API/Storage) → Domain (services/repos) → Presentation (MVVM) → Application (factories/coordinator)
-- Networking via Moya targets with a single base URL and unified target conventions
-- Workflow/session propagated to all requests through a custom Moya plugin header
-- Reactive state with RxSwift/RxCocoa (PublishRelay) across services and view models
-- App-wide events via EventManager (unauthorized, data refresh, limit events)
-- DTO → Entity → UI mapping for catalog, sections, and product details
-- Shared workflow repository emits cart count and session changes to update UI globally
-- Address CRUD + suggestions/geocoding integrated via a dedicated service layer
-
-## Hard problems solved
-
-- Made workflow/cart a first-class shared state and ensured every request carried the right context without leaking it into feature code
-- Designed a reactive update model so catalog, product detail, and cart screens stay consistent after mutations (add/remove/qty)
-- Built clean boundaries between “nomenclature” (catalog) and workflow/cart to avoid circular dependencies
-- Handled auth/unauthorized events globally and safely reset session, repositories, and workflow without stale UI
-- Implemented address gating rules (guest vs authorized paths) while keeping navigation predictable
-- Ensured search/filter flows degrade cleanly (empty states, clear filter confirmation, out-of-stock states)
-
-## Impact / Results
-
-- Delivered the first production version of the iOS app as the iOS lead
-- Established a maintainable architecture that supported multiple feature areas and ongoing iteration
-- Shipped a stable shopping flow across address, catalog, cart, promotions, and profile
-
-## Tech stack
-
-- iOS: Swift, UIKit, RxSwift/RxCocoa
-- Architecture: MVVM, Coordinator, layered Data/Domain/Presentation, event bus
-- Backend/Infra: REST API (Moya targets), Yandex geocoding/suggest integration
-- Tooling: CocoaPods, SnapKit, Kingfisher, Husky (pre-commit), SwiftFormat, xUnique
+I used a shared cart repository so a quantity change on a product page also updated the catalog and cart badge. Requests carried the current shopping session, which kept the warehouse, address, and available items consistent through checkout.

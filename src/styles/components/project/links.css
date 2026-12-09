@@ -1,12 +1,12 @@
 .project-links-wrap {
   width: 100%;
-  max-width: 720px;
+  max-width: var(--site-width);
   margin-inline: auto;
   text-align: center;
 }
 
 .project-links-section {
-  padding-block: clamp(18px, 3vw, 34px) clamp(16px, 3vw, 24px);
+  padding-block: var(--section-space);
 }
 
 .project-links-grid {
@@ -24,8 +24,9 @@
 }
 
 .project-links-grid--project {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 276px));
-  justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  max-width: none;
 }
 
 .project-link-tile {
@@ -33,9 +34,10 @@
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
-  min-height: 64px;
+  max-width: 100%;
+  min-height: 48px;
   padding: 10px 14px;
   border: 0;
   border-radius: var(--radius-card);
@@ -59,16 +61,24 @@
   line-height: 1.2;
   font-weight: 600;
   color: var(--color-text);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+}
+
+.project-link-tile:is(:hover, :focus-visible) .project-link-tile-label {
+  color: var(--color-accent-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-link-tile-label { transition: color 160ms ease; }
 }
 
 .project-link-tile .relative {
-  width: 42px;
-  height: 42px;
+  width: 28px;
+  height: 28px;
   filter: drop-shadow(var(--shadow-icon));
 }
 
 .project-link-tile img {
-  width: 42px;
-  height: 42px;
+  width: 100%;
+  height: 100%;
 }

@@ -8,6 +8,23 @@
     transform 160ms ease;
 }
 
+/* Card links share one title treatment across Home, Work and both detail templates. */
+:is(.home-featured-proof-card, .home-compact-proof-card, .home-service-card, .project-card):is(:hover, :focus-within) {
+  --card-title-color: var(--color-accent-hover);
+}
+
+:is(.home-featured-proof-card, .home-compact-proof-card, .home-service-card, .project-card)
+  :is(h2, h3, .home-proof-project-label) {
+  color: var(--card-title-color, var(--color-text));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.home-featured-proof-card, .home-compact-proof-card, .home-service-card, .project-card)
+    :is(h2, h3, .home-proof-project-label) {
+    transition: color 160ms ease;
+  }
+}
+
 .project-card-link {
   display: grid;
   grid-template-columns: 1fr;
@@ -73,7 +90,7 @@
   font-size: 18px;
   line-height: 1.35;
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--color-text);
   text-wrap: balance;
 }
 

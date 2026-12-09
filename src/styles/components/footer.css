@@ -12,5 +12,5 @@
 }
 
 .site-footer-inner.contact-home-inner {
-  padding-block: clamp(58px, 9vw, 96px) clamp(100px, 18vw, 220px);
+  padding-block: var(--section-space);
 }

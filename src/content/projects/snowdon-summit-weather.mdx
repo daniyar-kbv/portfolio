@@ -2,6 +2,7 @@
 {
   "title": "Snowdon Summit Weather",
   "slug": "snowdon-summit-weather",
+  "relatedProjectSlugs": ["mountainxperience-tracking", "mentalmind"],
   "subtitle": "SwiftUI + Android · Weather Utility",
   "description": "Native iOS replacement and Android companion for a Snowdon weather and mountain-safety utility.",
   "workCardSummary": "Walkers could check summit weather, webcam views, and mountain safety information in one place. When the original weather API shut down, I rebuilt the iPhone app and delivered a native Android version for testing.",
@@ -16,6 +17,7 @@
     "Kotlin",
     "Compose"
   ],
+  "delivery": "An iPhone release and a native Android build for testing",
   "status": "iOS accepted and live; Android delivered",
   "featured": true,
   "priority": 6,
@@ -54,6 +56,8 @@
     "/assets/projects/snowdon-summit-weather/screenshots/screenshot-2.png"
   ],
   "coverAlt": "Snowdon Summit Weather app screens",
+  "highlightsHeading": "Replacing a discontinued summit weather feed",
+  "relatedCardSummary": "I rebuilt the summit weather app after its data source shut down and delivered a native Android version for testing.",
   "highlights": [
     "Replaced a broken API-dependent iOS app with a native SwiftUI/WKWebView utility",
     "Resolved App Store validation issues and supported a successful live update",
@@ -62,6 +66,12 @@
 }
 ---
 
+## Context
+
+The existing Snowdon Summit Weather app had stopped working because its original API was discontinued. The client needed a fast replacement that preserved the App Store presence and gave Snowdon/Yr Wyddfa visitors access to trusted weather, safety, webcam, rescue, and guided activity resources.
+
+The simplest technical path was not a new weather backend. It was a native app shell around curated, trusted resources, with enough native behavior to feel useful and pass App Store review.
+
 ## Quick facts
 
 - Role: Solo iOS and Android implementer, App Store submission support, UI polish owner
@@ -69,12 +79,6 @@
 - Platform: iOS and Android
 - Status: iOS accepted and live; Android delivered for client-side testing/submission
 - Team: Solo mobile developer with client-provided artwork, links, and publishing support
-
-## Context
-
-The existing Snowdon Summit Weather app had stopped working because its original API was discontinued. The client needed a fast replacement that preserved the App Store presence and gave Snowdon/Yr Wyddfa visitors access to trusted weather, safety, webcam, rescue, and guided activity resources.
-
-The simplest technical path was not a new weather backend. It was a native app shell around curated, trusted resources, with enough native behavior to feel useful and pass App Store review.
 
 ## What I built
 

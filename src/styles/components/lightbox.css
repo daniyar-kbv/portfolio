@@ -26,6 +26,34 @@ html.lightbox-open body {
   backdrop-filter: blur(10px);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .project-lightbox[open] {
+    animation: lightbox-surface-in 240ms ease-out;
+  }
+
+  .project-lightbox[open]::backdrop {
+    animation: lightbox-fade-in 240ms ease-out;
+  }
+
+  .project-lightbox[open] .project-lightbox-stage {
+    opacity: 0;
+  }
+
+  .project-lightbox[open].media-ready .project-lightbox-stage {
+    opacity: 1;
+    animation: lightbox-fade-in 400ms ease-in-out;
+  }
+
+  @keyframes lightbox-surface-in {
+    from { background-color: transparent; }
+  }
+
+  @keyframes lightbox-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
 .project-lightbox-toolbar {
   position: absolute;
   top: 20px;

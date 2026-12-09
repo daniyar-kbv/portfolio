@@ -15,27 +15,8 @@
 }
 
 @media (max-width: 640px) {
-  .project-hero {
-    height: clamp(430px, 118vw, 560px);
-  }
-
-  .project-hero-copy {
-    text-align: left;
-  }
-
-  .project-title,
-  .project-description,
-  .project-subtitle {
-    text-align: left;
-  }
-
   .project-title {
     font-size: clamp(38px, 11vw, 52px);
-  }
-
-  .project-hero-tags {
-    justify-content: flex-start;
-    margin-inline: 0;
   }
 
   .project-summary-grid,
@@ -85,10 +66,6 @@
   .project-links-grid--project {
     grid-template-columns: 1fr;
     max-width: none;
-  }
-
-  .project-link-tile {
-    min-height: 62px;
   }
 
   .project-contact-card {

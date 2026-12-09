@@ -23,7 +23,7 @@
 
 .contact-hero-link:hover,
 .contact-hero-link:focus-visible {
-  transform: translateY(var(--card-hover-lift));
+  transform: translateY(var(--control-hover-lift));
 }
 
 .contact-hero-link:active {
@@ -49,6 +49,14 @@
   line-height: 1.25;
   font-weight: 600;
   color: var(--color-text);
+}
+
+.contact-hero-link:is(:hover, :focus-visible) .contact-hero-title {
+  color: var(--color-accent-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-hero-title { transition: color 160ms ease; }
 }
 
 .contact-hero-label {
@@ -223,9 +231,10 @@
   }
 
   .contact-portrait {
-    width: 88px;
-    height: 88px;
-    border-radius: 22px;
+    width: clamp(112px, 32vw, 144px);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 25%;
   }
 
   .contact-note {

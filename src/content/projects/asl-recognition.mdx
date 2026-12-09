@@ -2,6 +2,7 @@
 {
   "title": "ASL Recognition",
   "slug": "asl-recognition",
+  "relatedProjectSlugs": ["driver-drowsiness-detection", "disaster-tweets"],
   "subtitle": "AI/ML · Computer Vision",
   "description": "Object detection pipeline for ASL hand sign localization and classification, benchmarked across SSD/YOLO/Faster R-CNN.",
   "workCardSummary": "Our demo located a hand in a photo and predicted which letter of the American Sign Language alphabet it showed. I helped compare detection models and worked on the API that returned the letter and its location.",
@@ -17,6 +18,7 @@
     "TensorFlow OD",
     "Roboflow"
   ],
+  "delivery": "Detection model comparisons and a prediction API for the team demo",
   "status": "Completed (academic project)",
   "featured": false,
   "priority": 23,
@@ -44,6 +46,8 @@
     "/assets/projects/asl-recognition/screenshots/screenshot-3.png"
   ],
   "coverAlt": "ASL Recognition Banner 1.png",
+  "highlightsHeading": "Finding the hand and predicting the letter",
+  "relatedCardSummary": "I helped compare detection models and build an API that returned a sign language letter and its location in a photo.",
   "highlights": [
     "Compared SSD-ResNet50, YOLOv5, and Faster R-CNN pipelines on the same labeled dataset",
     "Used Roboflow augmentation to scale the dataset and standardize labels",
@@ -130,14 +134,6 @@
 }
 ---
 
-## Quick facts
-
-- Role: ML Engineer (Computer Vision) + Backend Developer (demo API)
-- Timeframe: Not specified
-- Platform: Model training + REST API demo
-- Status: Completed (academic project)
-- Team: Team project
-
 ## Summary
 
 American Sign Language alphabet recognition from images. The goal was to localize the hand and classify the sign into one of 26 letters. We evaluated multiple object-detection approaches (SSD, YOLOv5, Faster R-CNN), used transfer learning, and built a simple Django API for inference demos.
@@ -145,6 +141,14 @@ Key highlights:
 - Compared SSD-ResNet50, YOLOv5, and Faster R-CNN pipelines on the same labeled dataset
 - Used Roboflow augmentation to scale the dataset and standardize labels
 - Shipped a prediction endpoint returning letter, bounding box, and confidence
+
+## Quick facts
+
+- Role: ML Engineer (Computer Vision) + Backend Developer (demo API)
+- Timeframe: Not specified
+- Platform: Model training + REST API demo
+- Status: Completed (academic project)
+- Team: Team project
 
 ## Problem
 

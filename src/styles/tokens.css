@@ -1,5 +1,6 @@
 :root {
   --site-width: 980px;
+  --section-space: clamp(32px, 4vw, 48px);
   --site-padding: clamp(20px, 5vw, 32px);
   --header-height: 52px;
   --radius-sm: 2px;
@@ -22,6 +23,7 @@
   --color-border: rgba(255, 255, 255, 0.1);
   --color-border-strong: rgba(255, 255, 255, 0.18);
   --surface-card: var(--color-elevated);
+  --surface-featured: linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 8%, transparent), transparent 46%), var(--surface-card);
   --surface-card-quiet: var(--color-elevated);
   --surface-card-strong: var(--color-elevated);
   --surface-media-well: var(--color-elevated);
@@ -32,34 +34,69 @@
   --shadow-card-soft: none;
   --shadow-card-selected: none;
   --shadow-icon: 0 12px 30px rgba(0, 0, 0, 0.2);
-  --card-hover-lift: -1px;
+  --card-hover-lift: -4px;
+  --control-hover-lift: -1px;
   --card-active-scale: 0.995;
   --font-sf-pro-display:
-    'SF Pro Display', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue',
+    'SF Pro Display', -apple-system, 'Portfolio SF Pro Display', BlinkMacSystemFont, 'Helvetica Neue',
     Arial, sans-serif;
   color-scheme: dark;
 }
 
 @font-face {
-  font-family: 'SF Pro Display';
-  src: url('/fonts/SF-Pro-Display-Regular.otf') format('opentype');
+  font-family: 'Portfolio SF Pro Display';
+  src: local('SF Pro Display Regular'), local('SFProDisplay-Regular'),
+    url('/fonts/SF-Pro-Display-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'SF Pro Display';
-  src: url('/fonts/SF-Pro-Display-Semibold.otf') format('opentype');
+  font-family: 'Portfolio SF Pro Display';
+  src: local('SF Pro Display Semibold'), local('SFProDisplay-Semibold'),
+    url('/fonts/SF-Pro-Display-Semibold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'SF Pro Display';
-  src: url('/fonts/SF-Pro-Display-Bold.otf') format('opentype');
+  font-family: 'Portfolio SF Pro Display';
+  src: local('SF Pro Display Bold'), local('SFProDisplay-Bold'),
+    url('/fonts/SF-Pro-Display-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+}
+
+/* Prefer the smaller text faces for portfolio copy. Other glyphs use the full faces above. */
+@font-face {
+  font-family: 'Portfolio SF Pro Display';
+  src: local('SF Pro Display Regular'), local('SFProDisplay-Regular'),
+    url('/fonts/SF-Pro-Display-Regular-text.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0400-052F, U+2000-206F, U+20AC, U+20B8, U+2116, U+2122, U+2190, U+2192, U+2212;
+}
+
+@font-face {
+  font-family: 'Portfolio SF Pro Display';
+  src: local('SF Pro Display Semibold'), local('SFProDisplay-Semibold'),
+    url('/fonts/SF-Pro-Display-Semibold-text.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0400-052F, U+2000-206F, U+20AC, U+20B8, U+2116, U+2122, U+2190, U+2192, U+2212;
+}
+
+@font-face {
+  font-family: 'Portfolio SF Pro Display';
+  src: local('SF Pro Display Bold'), local('SFProDisplay-Bold'),
+    url('/fonts/SF-Pro-Display-Bold-text.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0400-052F, U+2000-206F, U+20AC, U+20B8, U+2116, U+2122, U+2190, U+2192, U+2212;
 }

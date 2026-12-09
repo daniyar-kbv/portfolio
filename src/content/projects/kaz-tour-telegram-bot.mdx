@@ -2,8 +2,9 @@
 {
   "title": "Kaztour",
   "slug": "kaz-tour-telegram-bot",
+  "relatedProjectSlugs": ["uniclub", "hashtaggenerator", "istokhome"],
   "subtitle": "AI-Assisted Travel Booking Intake in Telegram",
-  "description": "Telegram bot that collects qualified travel leads and syncs them to Bitrix24 CRM.",
+  "description": "I built a Telegram bot that gathered trip details from text or voice and sent booking inquiries to Kaztour’s agents in Bitrix24.",
   "workCardSummary": "Travelers could describe a trip in a Telegram message or voice note. I built the bot that extracted trip details, asked for anything missing, and sent the booking inquiry to an agent in Bitrix24.",
   "category": "Backend",
   "typeTags": [
@@ -16,10 +17,11 @@
     "Telegram API",
     "SpeechKit"
   ],
+  "delivery": "A deployed Telegram intake bot connected to Bitrix24",
   "status": "Released",
   "featured": false,
   "priority": 17,
-  "role": "Backend Developer",
+  "role": "Sole developer, from backend development through deployment",
   "stack": [
     "Python",
     "Django",
@@ -41,7 +43,9 @@
   "thumbnail": "/assets/projects/kaz-tour-telegram-bot/thumbnail.png",
   "image": "/assets/projects/kaz-tour-telegram-bot/banner.png",
   "showMediaBanner": true,
-  "coverAlt": "Kaz Tour Banner.png",
+  "coverAlt": "Kaztour travel inquiry in Telegram",
+  "highlightsHeading": "Turning a traveler’s message into a booking inquiry",
+  "relatedCardSummary": "I built a Telegram bot that collected missing trip details before passing the booking inquiry to Bitrix24.",
   "highlights": [
     "Two intake modes: audio/text request or multi-step survey",
     "Voice-to-text with confirmation loop to prevent bad leads",
@@ -83,62 +87,12 @@
 }
 ---
 
-## Quick facts
+## AI-Assisted Travel Booking Intake in Telegram
 
-- Role: Backend Developer
-- Timeframe: Delivered MVP + deployment + initial support
-- Platform: Telegram bot + Django admin + CRM integration
-- Status: Released
-- Team: Solo
+I built and deployed a Telegram bot for Kaztour, a travel agency. Travelers could describe their trip by text or voice. The bot used AI to extract trip details or ask follow-up questions. Travelers could review the voice transcription before submitting their request. The bot then sent the details to a travel agent in Bitrix24. I built the backend in Python and Django, integrated Yandex SpeechKit for transcription, and gave the agency a Django admin panel to edit its questions.
 
-## Summary
+If your team also copies customer inquiries into a CRM, see how I approach [workflow automation](/services/workflow-automation/).
 
-Telegram chatbot for a travel agency that captures trip preferences from either free-form text/voice or a structured survey, then submits a complete lead to Bitrix24. Voice messages are transcribed with Yandex SpeechKit and confirmed by the user before submission. Bot content and survey configuration are editable via Django admin.
-Key highlights:
-- Two intake modes: audio/text request or multi-step survey
-- Voice-to-text with confirmation loop to prevent bad leads
-- Admin-controlled questions, answers, texts, and contact methods
+## Implementation
 
-## Problem
-
-- Leads were collected manually and inconsistently. Missing details caused back-and-forth with customers.
-- Needed voice support, but STT errors can corrupt intent and waste agent time.
-- Survey content had to be editable without code changes and deployable on the client’s server.
-
-## Solution
-
-I built a state-driven Telegram bot that guides users through either free-form intent capture or a controlled survey, then collects contact method + phone number with validation. Once all required fields are present, the bot assembles a single payload and pushes it to Bitrix24 via API. Voice recognition runs asynchronously and is toggleable from Django admin.
-- End-to-end flow: intake → validation → CRM submission
-
-## Architecture
-
-- Django app with webhook endpoint for Telegram updates
-- Finite-state conversation engine (step / sub-step / micro-step stored per user)
-- Survey engine driven by DB models (questions, ordered answers, “own option” branches)
-- Voice pipeline: Telegram file download → STT (short vs long) → user confirmation
-- Celery + RabbitMQ for background tasks (STT, CRM posting)
-- Django admin as CMS for bot texts, keyboards, contact types, survey content
-- Dockerized deployment with Postgres, worker, and web service
-
-## Hard problems solved
-
-- Built a reliable state machine that survives restarts and handles re-tries without losing user context
-- Implemented voice STT with a confirmation loop to protect lead quality
-- Supported long-audio transcription via object storage + long-running STT polling
-- Prevented invalid CRM payloads by enforcing strict phone validation and required-field completion
-- Designed survey data model to support ordering, grid keyboards, and “custom answer” branches
-- Made bot behavior configurable via admin (voice mode toggle, editable texts and options) without redeploys
-- Structured async CRM delivery (sync in dev, background in prod) to keep chat UX responsive
-
-## Impact / Results
-
-- Standardized lead intake and ensured each lead reaches Bitrix24 with complete, structured data
-- Reduced ambiguity by confirming STT results and enforcing validation before submission
-- Enabled non-technical staff to update survey/questions/texts through admin
-
-## Tech stack
-
-- iOS:
-- Architecture:
-- Backend/Infra: Python, Django, Celery, RabbitMQ, PostgreSQL, Bitrix24 API, Yandex SpeechKit, Yandex Object Storage (S3), Docker
-- Tooling: Django Admin, telebot, adminsortable2, gunicorn, nginx
+I stored each traveler’s place in the conversation so they could resume after an interruption. Voice transcription and CRM delivery ran as background jobs. Agents could edit the questions and available answers in Django admin without a new bot release.

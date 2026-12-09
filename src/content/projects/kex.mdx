@@ -2,9 +2,10 @@
 {
   "title": "KEX",
   "slug": "kex",
+  "relatedProjectSlugs": ["airbafresh", "uniclub", "blackville"],
   "subtitle": "iOS App · Food Delivery",
   "workCardSubtitle": "Led iOS development, then took over the Django backend",
-  "description": "Multi-brand food delivery app rebuilt mid-project to achieve production quality and stability.",
+  "description": "I led the iOS rewrite for a food delivery app where each address had its own menu, then took over the Django backend behind orders and payments.",
   "workCardSummary": "Customers entered a delivery address to see which restaurants and menu items they could order from. I led the iOS team through a rewrite and later took over the Django backend.",
   "category": "Production",
   "typeTags": [
@@ -18,11 +19,13 @@
     "Moya",
     "MVVM-C"
   ],
+  "delivery": "A released iOS ordering app and continued development of its Django backend",
   "status": "Released, then discontinued (business moved to 3rd-party delivery apps)",
   "featured": false,
   "priority": 12,
-  "role": "Lead iOS Developer",
+  "role": "iOS team lead, then Django backend developer",
   "stack": [
+    "Django",
     "UIKit",
     "RxSwift",
     "Moya",
@@ -49,10 +52,12 @@
   "image": "/assets/projects/kex/banner.png",
   "showMediaBanner": true,
   "coverAlt": "KEX Banner.png",
+  "highlightsHeading": "Rebuilding the restaurant ordering app",
+  "relatedCardSummary": "I led the iOS ordering app rewrite and later took over its Django backend.",
   "highlights": [
-    "Major iOS refactor: storyboard-heavy UI → programmatic UIKit + SnapKit",
-    "Networking refactor: ad-hoc Alamofire layer → Moya-based services with plugins",
-    "Consistent MVVM + Repository + Coordinator architecture across features"
+    "The customer's delivery address carried through restaurant selection, menu, and cart.",
+    "The iOS team reused the same menu and cart components for dishes with required or optional extras.",
+    "Card verification started in the iOS app and payment confirmation ran on the backend."
   ],
   "wix": {
     "id": "a36a6ce8-0447-43c9-9e3c-16216cb88013",
@@ -90,62 +95,14 @@
 }
 ---
 
-## Quick facts
+## Why I led the iOS rewrite
 
-- Role: Lead iOS Developer
-- Timeframe: Mid-development takeover → refactor → release
-- Platform: iOS app + Django backend
-- Status: Released, then discontinued (business moved to 3rd-party delivery apps)
-- Team: 3 iOS devs (after takeover)
+At KEX, the delivery address determined which restaurants a customer could order from and which dishes were on the menu. When I joined midway through development, each new ordering feature meant changing several screens and the requests behind them. A change of address had to carry through the menu and cart all the way to payment.
 
-## Summary
+I led a team of three iOS developers through a rewrite of those flows. We built reusable UIKit screens and gave menu, order, and payment requests their own services. That gave the team one place to change how a request used the selected address. The rewrite pushed the release back, but we could then build on the same ordering flow as we added features. We shipped the app.
 
-KEX is a multi-brand food delivery app where brand availability and menu assortment depend on the selected delivery address. I joined mid-project to take over from a single developer producing low-quality code. My team and I rewrote large parts of the app to raise reliability and maintainability, which delayed delivery but made the codebase sustainable.
-Key highlights:
-- Major iOS refactor: storyboard-heavy UI → programmatic UIKit + SnapKit
-- Networking refactor: ad-hoc Alamofire layer → Moya-based services with plugins
-- Consistent MVVM + Repository + Coordinator architecture across features
+## Taking over the Django backend
 
-## Problem
+I later took over development of the Django backend. When a bank asked a customer to verify a card payment, the iPhone app opened the bank's verification screen. The Django service handled payment confirmation through CloudPayments. I also maintained the scheduled jobs that synced data with iiko, the restaurant system, and the push notifications customers received about their orders.
 
-- Existing codebase was unstable and hard to extend. Features were being added faster than quality.
-- Core flows are state-heavy: address → brand selection → menu → modifiers → cart → payment → orders.
-- Integrations had strict constraints: 3DS payments, push routing, geocoding, and localization.
-
-## Solution
-
-We rebuilt the iOS client around a modular, reactive architecture with clear boundaries: services and repositories for domain orchestration, MVVM for presentation, and coordinators for navigation. We also standardized networking, localization, assets, and dependency injection so new features could be added without compounding tech debt.
-- Prioritized correctness and long-term maintenance over short-term speed
-
-## Architecture
-
-- MVVM + Repository pattern with Coordinators for feature flows and routing
-- Programmatic UIKit + SnapKit; reusable components for menu, cart, modifiers, and states
-- RxSwift/RxCocoa for state and side effects (relays, Singles, typed outputs)
-- Moya target/services split by domain (auth, menu, orders, payments, profile, docs, support)
-- Networking plugins injecting auth, locale, headers, and dynamic URL context (lead UUID)
-- Local storage split by responsibility: tokens, flags, cached domain objects, payment state
-- Backend “pipeline” layer with audited service calls and scheduled sync tasks (iiko, CloudPayments, FCM)
-
-## Hard problems solved
-
-- Executed a mid-flight takeover: stabilized delivery by refactoring most of the codebase without breaking critical flows
-- Rebuilt networking into typed Moya services with consistent error mapping, retries, and auth renewal handling
-- Implemented address→lead/brand context propagation so all downstream menu/cart requests stayed coherent
-- Integrated 3DS payment flows end-to-end (iOS web view controller + backend confirmation pipeline)
-- Built modifier-heavy cart item modeling (required counts, max additions, per-item comments) with deterministic UI summaries
-- Standardized localization/assets/DI to stop regressions and reduce merge conflicts across a growing team
-- Implemented push routing based on payload types (promo, rating, order status) without scattering deep link logic
-
-## Impact / Results
-
-- Shipped a maintainable v1 after a major refactor and architecture reset
-- Improved stability and developer velocity by removing storyboard sprawl and inconsistent networking
-- Project was later discontinued for business reasons, not technical blockers
-
-## Tech stack
-
-- iOS: Swift, UIKit, SnapKit, RxSwift/RxCocoa, Moya, StoreKit/Apple Pay, Lottie, Yandex MapKit
-- Architecture: MVVM, Repository, Coordinator, DI, plugin-based networking
-- Backend/Infra: Django, PostgreSQL, Redis, RabbitMQ/Celery, Firebase Cloud Messaging, IIKO, CloudPayments (3DS), NGINX
-- Tooling: CocoaPods, swiftformat, xunique, Swagger (drf-yasg), Docker
+KEX later moved to third-party delivery apps and discontinued its own app.

@@ -1,26 +1,30 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { cardImage } from '../lib/responsive-images';
 import { selectProjectCardImage } from '../lib/projects';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  related?: boolean;
+  summary?: string;
 }
 
-const { project } = Astro.props;
+const { project, related = false } = Astro.props;
 const { title, subtitle, workCardSubtitle, workCardSummary, category, techTags } = project.data;
 const image = category !== 'AI' && selectProjectCardImage(project);
-if (!workCardSummary) throw new Error(`Missing Work card summary for ${project.slug}`);
+const summary = Astro.props.summary ?? (related ? project.data.relatedCardSummary : workCardSummary);
+if (!summary) throw new Error(`Missing card summary for ${project.slug}`);
 ---
 
 <article class="project-card">
-  <a class="work-card" href={`/projects/${project.slug}`} aria-label={`Open ${title} project`}>
+  <a class="work-card" href={`/projects/${project.slug}/`} aria-label={`Open ${title} project`}>
     <header>
       <h3 class="project-card-title">{title}</h3>
-      <p class="project-card-kicker">{workCardSubtitle ?? subtitle}</p>
+      {!related && <p class="project-card-kicker">{workCardSubtitle ?? subtitle}</p>}
     </header>
-    {image && <img class="work-image" src={image} alt="" loading="lazy" decoding="async" />}
-    <p class="project-card-description work-card-summary">{workCardSummary}</p>
-    {techTags.length > 0 && <p class="project-card-tech">{techTags.join(' · ')}</p>}
+    {image && <img class="work-image" {...await cardImage(image)} alt="" loading="lazy" decoding="async" />}
+    <p class="project-card-description work-card-summary">{summary}</p>
+    {!related && techTags.length > 0 && <p class="project-card-tech">{techTags.join(' · ')}</p>}
     <span class="project-card-button">View project</span>
   </a>
 </article>

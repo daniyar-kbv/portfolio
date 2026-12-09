@@ -99,5 +99,19 @@ const homepageStructuredData = buildHomepageStructuredData({
     </SectionShell>
 
     <ContactSection />
+    <script is:inline>
+      // Bookmarks from the former homepage archive now open the matching Work group.
+      function openLegacyWorkGroup() {
+        const groups = new Map([
+          ['#flagship', 'uniclub'], ['#production', 'uniclub'],
+          ['#backend', 'blackville'], ['#legacy', 'blackville'],
+          ['#ai', 'apprevshare-ios-sdk'],
+        ]);
+        const group = groups.get(location.hash);
+        if (group) location.replace('/work/#' + group);
+      }
+      openLegacyWorkGroup();
+      window.addEventListener('hashchange', openLegacyWorkGroup);
+    </script>
   </main>
 </BaseLayout>

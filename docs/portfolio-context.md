@@ -62,23 +62,32 @@ This file captures project knowledge and decisions that should survive across ch
 - Group Work cards by responsibility. Use `workCardSubtitle` when a specific responsibility is more useful on Work than the general project subtitle. In each project's `workCardSummary`, describe what someone could do with the product and what Dan personally built or contributed. Show the full summary at every width. For team projects, distinguish Dan's part from the team's result. Header Contact jumps to the contact section on Work.
 - About & Experience uses the compact Work hero to introduce how Dan works with founders and product teams. Center the leadership story and experience entries. Lead with AirbaFresh as the iOS leadership example. For each experience entry, show the role, then company and dates, then one concrete contribution. Header Contact jumps to the shared responsive contact card on this page.
 - In both homepage Selected work rows, put the project name and outcome or contribution headline above the phone image. Keep one concrete detail and a project link below. Use 8px between name and headline and 16px between content groups. The second row uses smaller phone images.
-- Align project links along the bottom of each desktop row. Homepage project, Explore my work, and Services cards use full-card links without chevrons. Explore and Services titles are white at rest and turn orange on hover or keyboard focus. Keep the card focus outline and omit title underlines.
+- Align project links along the bottom of each desktop row. Clickable content cards use white titles at rest and orange titles on hover or keyboard focus, including featured and related projects. Ease the lift and title change together, retain the focus outline, and disable motion with Reduce Motion.
+- Standalone text actions brighten and slide their trailing chevron 2px right over 160ms on hover or keyboard focus. With Reduce Motion enabled, the color changes instantly and the chevron stays still. Underline links within sentences and omit their chevrons. Full-card actions also omit chevrons.
 - Homepage project cards should show visuals for every non-AI project, including compact selected proof cards. AI/ML experiment cards remain text-only in the archive unless the user explicitly changes that direction.
 - Archive cards are intentionally quieter than selected proof cards, but their visuals should still feel product-like and intentional: media should be large enough to read, bottom padding inside media wells should stay tight, and copy should start soon after the visual rather than leaving a large blank stage.
-- The generated portrait is approved only as a restrained trust cue near conversion points. Use it in the homepage contact card and project-page final CTA, not in the hero. Runtime portrait asset: `public/assets/profile/portrait.png`.
+- Use the generated portrait near conversion points in the homepage contact card and project-page final CTA. The runtime portrait is `public/assets/profile/portrait.jpg`. Keep the old PNG URL available to existing links.
 - Lead contact with “Email me about your project”, welcome employment inquiries, and keep LinkedIn secondary.
 - Project detail case-study sections should feel like grouped inset surfaces: softer fill, lower border contrast, readable width, and less aggressive orange headings.
 - The homepage hero keeps `/assets/hero/banner-apps.png`.
 - Hero overlays should use black/elevated-color vignette gradients that fade into the `#000000` page background. Avoid bringing back the older blue-gray overlay tint because it clashes with the current Apple-like dark palette.
 - The hero parallax relies on `src/scripts/parallax-hero.ts` and CSS in `src/styles/layout.css`.
-- Reduced motion must continue disabling parallax transforms.
-- Project detail pages should match the homepage system: editorial dark hero, compact tag chips, a compact summary/proof band, named media sections, bottom project links, and a compact contact CTA.
+- Keep SF Pro for site typography. Daniyar confirmed on December 9, 2026 that Apple granted permission to use SF Pro on this website. Prefer installed SF Pro Display or the Apple system font. The site uses compact Latin/Cyrillic WOFF2 files for Regular, Semibold and Bold, with full SF Pro faces for other glyphs. Original OTFs live in `design-assets/fonts/`.
+- The homepage email button uses a white label on a deeper orange and has no chevron. On phones its label shares a left inset with About & Experience. Keep keyboard focus visible.
+- Reduced motion disables parallax transforms and makes section jumps instant.
+- A video hero starts on its poster when Reduce Motion is enabled. Enabling it during playback freezes the current frame. Visitors can still play the separate walkthrough.
+  Only one project video autoplays. The visible hero or active walkthrough yields to the fullscreen viewer, and a background tab pauses playback.
+- In the MountainXperience map comparison, keep the iPhone bezel stationary. The selected segment slides and the screen crossfades over 160ms. Both switch instantly with Reduce Motion.
+- Supporting projects on service detail pages use the same cards as related case studies, with the service-specific contribution as the summary.
+- Project detail pages lead with the project name, a first-person product and contribution introduction, and the existing project visual. Put the case narrative immediately after the hero. Follow it with available walkthroughs and concise facts covering role, delivery, and technology. Distinguish later availability or company closure from what Dan delivered.
 - Project detail heroes should use the first renderable project media item as the background when available, then fall back to the global hero image. Case-study bodies should read as editorial sections, with only `Quick facts` and `Hard problems solved` treated as elevated cards.
-- Project detail hero media should be darkened enough to protect the centered title from busy screenshots. Project pages include a small sticky `Back to projects` affordance that still reserves breathing room before the summary cards, center single/two project link buttons, and use broad final CTA copy (`app work`) rather than iOS-only wording.
+- Darken project hero media to keep the centered introduction legible. All main page heroes share the homepage's full-width bottom rule. Use content-width dividers between sections. Keep the sticky return link, place project resources before related work, and point header Contact to the local project contact card.
+- Tell the project story in delivery order. Give the highlights card a heading that names a concrete part of the work. Related projects reuse the Work card with the project name, its website thumbnail when available, and one sentence about the contribution readers can explore.
 - Project detail link sections should use the labels `Resources` and `Project links`, not the more utilitarian `Open the project`.
 - Project links support App Store and Google Play store icons. Google Play links should use `type: "Google Play"` and the runtime icon at `public/assets/icons/google-play-icon.png`.
 - Project screenshot/banner lightbox behavior enters through `src/scripts/project-lightbox.ts`, which delegates to focused modules in `src/scripts/project-media/`, and must stay keyboard accessible.
-- Project pages can render a multi-banner carousel from top-level MDX `banners`; it auto-swipes, supports pointer swipe/dots/arrows, and still opens the active banner in the fullscreen lightbox. Banners can be still images or video demo slides. Reduced motion disables auto-swipe and autoplay video.
+  In a zoomed still image, arrow keys pan toward the corresponding edge. Reset zoom recenters the image.
+- Project walkthrough galleries stay on the selected slide until the visitor swipes or uses the arrows or dots. Opening a slide loads its fullscreen media. Reduced motion disables automatic video playback.
 - The `Case study` label is a normal-case section heading, not the old uppercase eyebrow.
 
 ## Content Architecture
@@ -95,12 +104,13 @@ This file captures project knowledge and decisions that should survive across ch
 - Homepage positioning, proof points, selected-proof slugs, and project-outcome copy live in `src/data/homepage.ts`. Its service cards derive from `src/data/services.ts`.
 - `src/data/services.ts` owns the service records: card copy, metadata, short introduction, service-specific scope, featured and supporting project proof, related-service slugs, and contact prompt. `src/pages/services/[slug].astro` is the shared static route/template with component-local styling and existing semantic tokens; do not duplicate it into separate implementations.
 - Service detail pages use the compact landing hero, a single featured case with its website thumbnail directly below, and service-specific sections. Lead with UniClub for mobile, AirbaFresh for native iOS, Blackville's release for rescue and checkout for backend, Kalyan Studio for payments, HashtagGenerator for mobile AI, and Kaztour for automation. Include supporting cases only when directly relevant. Use quiet related links and the shared local contact card with a service-specific invitation. Keep existing service URLs and contact anchors.
-- Use the shared divider below the service detail hero. When the featured phone sits beside the story, size it to the text from the project name through the case-study link. Let supporting project cards take their height from their copy.
+- When the featured phone sits beside the story, size it to the text from the project name through the case-study link. Let supporting project cards take their height from their copy.
+- Use the subtle accent gradient from the project highlights card for featured case studies on Home and service detail pages and the four main Services directory cards. Keep other cards on their regular surfaces. Project resource links use a centered, wrapping row. Service detail pages use the same sticky return link as projects, pointing to the Services directory.
 - Service routes use trailing slashes: `/services/mobile-app-development/`, `/services/ios-app-development/`, `/services/app-rescue-modernization/`, `/services/storekit-payments-monetization/`, `/services/mobile-backend-api-integration/`, `/services/ai-mobile-app-integration/`, `/services/workflow-automation/`.
 - Link relevant evidence on each service. Workflow automation uses Kaztour. HashtagGenerator integrated OpenAI directly into iOS and was handed over as an Xcode project. Use the App Store names for the two journals.
 - Archive sections and category taxonomy live in `src/data/project-taxonomy.ts`.
 - Owner/contact/meta data live in `src/data/identity.ts`.
-- Runtime asset paths live in `src/data/assets.ts`.
+- Runtime asset paths live in `src/data/assets.ts`. Serve hero, gallery preview and project card images as responsive, fingerprinted WebP files. The fullscreen viewer requests the original image on demand. Unversioned public assets revalidate; fingerprinted build assets can be cached immutably.
 - Header navigation lives in `src/data/navigation.ts`.
 - Current archive taxonomy is:
   - `Flagship Engineering`
@@ -138,11 +148,13 @@ This file captures project knowledge and decisions that should survive across ch
 ## SEO Conventions
 
 - Keep SEO platform-neutral for Upwork, LinkedIn, resume, search, and direct client traffic. Do not add keyword stuffing, fake ratings, fake testimonials, fake service pricing, or claims that are not backed by the portfolio content.
-- `astro.config.mjs` reads `SITE_URL` for canonical, Open Graph, sitemap, and JSON-LD URLs. Production deployment must set `SITE_URL` to the deployed domain.
+- The production origin defaults to `https://dankurman.com`, with `SITE_URL` available for other public builds. Project canonical URLs use a trailing slash to match their sitemap entries. The release build checks every indexable page, the sitemap and robots.txt.
+  Use the same trailing-slash paths in project cards and in-text case-study links.
 - Homepage title and description are maintained in src/data/homepage.ts and cover product delivery and employment.
 - Service pages have unique descriptive titles, descriptions, and H1s, inherited Open Graph/Twitter metadata, canonical URLs from `Astro.site`/`SITE_URL`, and generated sitemap entries. Keep each page useful for a distinct buyer intent; no artificial word-count targets, filler FAQs, near-duplicate landing pages, or location pages.
 - Project page title template: `{Project Title} Case Study | {Project Subtitle} | Dan Kurman`.
 - Project meta descriptions should continue to come from each project’s existing `description` field.
+- Give Work, Services and About descriptive search titles while keeping their navigation labels short. Link a case study to a service when the work just described gives the reader a concrete reason to follow it.
 - Base metadata should include author, canonical URL, Open Graph locale, Open Graph image dimensions/type when known, Twitter card metadata, and the favicon set.
 - JSON-LD is built in `src/lib/seo.ts`:
   - homepage emits `Person`, `ProfilePage`, and `WebSite`;
@@ -151,7 +163,8 @@ This file captures project knowledge and decisions that should survive across ch
   - `Daniyar Kurmanbayev` is the full/legal person name and `Dan Kurman` is the public/alternate name;
   - LinkedIn is the stable `sameAs` URL;
   - project `typeTags` and `techTags` are used as JSON-LD keywords.
-- Related project links on case-study pages are crawlable internal links. Selection is deterministic: same category is strongest, then shared `typeTags`, then shared `techTags`, with priority as the tie-breaker. Related sections must exclude the current project and point only to valid `/projects/<slug>` routes.
+- Old homepage category fragments forward to the corresponding Work group. Preserve the current homepage section anchors as on-page destinations.
+- Set `relatedProjectSlugs` in each case study to one to three other projects in reading order. Lead with work that addresses a similar buyer problem or demonstrates a similar responsibility. Each entry must be unique and point to an existing project.
 - Favicon/search asset set should include `32x32`, `96x96`, and `180x180` Apple touch icon PNG files. Runtime `.DS_Store` files should not exist under `public/`.
 - Technical SEO and structured data do not prove ranking improvements or guarantee a rich result. Use [Google's people-first SEO guidance](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [title guidance](https://developers.google.com/search/docs/appearance/title-link), [crawlable link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), and [Schema.org Service](https://schema.org/Service) when extending this architecture.
 
@@ -172,8 +185,8 @@ This file captures project knowledge and decisions that should survive across ch
   - `contact.css`
   - `misc.css`
 - Keep those imports grouped in `src/styles/global.css`; visual refactors should preserve import order unless snapshots are intentionally reviewed.
-- `ProfilePortrait.astro` and `ContactActions.astro` are shared contact UI primitives used by the homepage contact card and project-page CTA. Keep homepage/project wrappers distinct so each layout can evolve independently.
-- Wherever the contact portrait sits beside text, align its top and bottom edges with the text block. In stacked mobile cards, center the square portrait above the text.
+- All pages with a contact card use `ContactSection.astro`. Project pages retain their existing identity wording without a location line suffix. Ordinary section dividers use the shared `--section-space` inset (32px on phones, 48px on desktop). Hero layouts, card interiors and Work heading-to-grid spacing have their own rules.
+- Wherever the contact portrait sits beside text, align its top and bottom edges with the text block. In stacked mobile cards, center a 112–144px square portrait above the text.
 - `ArchiveProjectCard.astro` owns compact archive card rendering. `ProjectCard.astro` is the default/general project card and should not regain archive-only variant branches.
 - `ProjectCardMedia.astro` and `ProjectCardContent.astro` are shared internals for default and archive project cards. Keep wrapper components separate and move shared card anatomy into these internals when it applies to both variants.
 - Archive-specific card CSS lives with homepage/archive styling, while general project-card CSS remains in `src/styles/components/project-card.css`.
@@ -187,6 +200,8 @@ This file captures project knowledge and decisions that should survive across ch
 
 ## Asset Conventions
 
+- Use the project's iPhone bezel artwork when showing iPhone screens on the website. For comparisons, keep both phones at the same size and preserve map attribution.
+
 - Asset folders and files under `public/assets` should stay snake case or already-established slug case where project slugs use hyphens.
 - Runtime project assets live under `public/assets/projects/<project-slug>/`.
 - Common runtime names:
@@ -199,7 +214,7 @@ This file captures project knowledge and decisions that should survive across ch
   - `public/assets/favicon/favicon-32.png`
   - `public/assets/favicon/favicon-96.png`
   - `public/assets/favicon/apple-touch-icon.png`
-  - `public/assets/profile/portrait.png`
+  - `public/assets/profile/portrait.jpg`
   - `public/assets/logo/logo-horizontal.png`
   - `public/assets/icons/*.png`
   - `public/assets/seo/seo-image.png`
@@ -216,7 +231,7 @@ Current MDX projects:
 
 - `blackville`: Recent. Black-owned marketplace iOS app plus PHP/CodeIgniter backend launch stabilization. Swift/UIKit, Stripe PaymentSheet, Apple Pay, Firebase Crashlytics, PHP, MySQL.
 - `mountainxperience-tracking`: Recent. Cross-platform mountain safety tracking app with Firebase backend automation, background location, late-back alerts, and OS map layers. SwiftUI, Kotlin/Compose, Firebase, Google Maps, Ordnance Survey tiles.
-- `kalyan-studio-apps`: Recent. Multi-target iOS music app suite modernization. StoreKit 2 migration, legacy paid-user restoration, Objective-C/Objective-C++ cleanup, Firebase Analytics, audio/catalog workflow support.
+- `kalyan-studio-apps`: Recent. Restored original Lehra Studio Pro buyers’ access on iOS. The client brought Dan back for the Heritage Collection paywall on iOS and Android. Google Play purchases were tested across four Android apps. Production rollout on Android remains unverified.
 - `end-of-day`: Recent. Minimal SwiftUI journaling app built from Figma to App Store. StoreKit 2 one-time unlock, local-only persistence, Lottie, TestFlight/App Store release support.
 - `stop-overthinking`: Recent. SwiftUI guided journaling app with SwiftData, private CloudKit sync, StoreKit 2, prompt rotation, writing history, and App Store release support.
 - `snowdon-summit-weather`: Recent. SwiftUI/WKWebView replacement for a broken production weather app plus native Android version. SwiftUI, WKWebView, Kotlin, Jetpack Compose.
@@ -225,7 +240,7 @@ Current MDX projects:
 - `devicecluster`: Flagship. iOS + Rust proximity/P2P PoC. SwiftUI, Nearby Interaction, MPC, Rust, H3.
 - `airbafresh`: Flagship. Production grocery delivery iOS app. UIKit, RxSwift, Moya, Firebase.
 - `hashtaggenerator`: Production. SwiftUI creator tool using text/image AI API hashtag generation, StoreKit 2 credit packs, SwiftData history, and Keychain-backed credits. This is the main public proof for AI API integration in native iOS without claiming custom ML/model training.
-- `kex`: Production. Multi-brand food delivery iOS app rebuilt mid-project. UIKit, RxSwift, Moya, MVVM-C.
+- `kex`: Production. Led the three-person iOS team through the address-dependent ordering rewrite, then took over the Django backend. The app shipped and was later discontinued when KEX moved to third-party delivery apps.
 - `24goals`: Production. Goal tracking app that reached Top-8 Productivity and Top-100 overall on launch. UIKit, RxSwift, StoreKit, Firebase.
 - `mentalmind`: Production. Meditation/self-development iOS app rebuilt from scratch. UIKit, StoreKit, AVFoundation, RxSwift.
 - `istokhome`: Backend. Django/DRF marketplace backend for interior designers and home services. Celery, CloudPayments.
@@ -340,6 +355,8 @@ Important checks already covered:
 - visual snapshots for homepage and representative project pages.
 
 ## Commit And Workflow Rules
+
+Follow the implementation and decision workflow in `AGENTS.md`. For an exact thumbnail replacement, verify the project references the intended asset and compare the served bytes with the supplied PNG.
 
 - Use commit prefixes from `AGENTS.md`:
   - `feat: `

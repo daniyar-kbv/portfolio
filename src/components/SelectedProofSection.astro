@@ -1,5 +1,6 @@
 ---
 import SectionShell from './SectionShell.astro';
+import { cardImage } from '../lib/responsive-images';
 import { homepageThumbnailAlt } from '../data/homepage';
 import type { ProjectEntry } from '../lib/projects';
 import { selectProjectCardImage } from '../lib/projects';
@@ -12,6 +13,9 @@ interface Props {
 }
 
 const { featuredProjects, compactProjects, outcomes, outcomeHeadlines = {} } = Astro.props as Props;
+const [lead, ...supporting] = featuredProjects;
+const leadImage = lead && selectProjectCardImage(lead);
+const desktopScreens = await cardImage('/assets/projects/uniclub/class-search-and-booking.png');
 
 function getOutcome(project: ProjectEntry) {
   return outcomes[project.slug] ?? project.data.description;
@@ -29,12 +33,30 @@ function getOutcomeHeadline(project: ProjectEntry) {
   class="home-selected-work-section"
 >
   <div class="home-featured-proof-grid">
-    {featuredProjects.map((project) => {
+    {lead && (
+      <article class="home-featured-proof-card home-lead-project">
+        <a href={`/projects/${lead.slug}/`} class="home-lead-link">
+          <div class="home-lead-story">
+            <p class="home-proof-project-label">{lead.data.title}</p>
+            <h3>{getOutcomeHeadline(lead)}</h3>
+            <p class="home-featured-proof-outcome">{getOutcome(lead)}</p>
+            <span class="home-text-cta">View case study</span>
+          </div>
+          {leadImage && (
+            <picture>
+              {lead.slug === 'uniclub' && <source media="(min-width: 641px)" srcset={desktopScreens.srcset} sizes="(min-width: 1024px) 360px, 38vw" />}
+              <img {...await cardImage(leadImage)} alt="" loading="lazy" decoding="async" />
+            </picture>
+          )}
+        </a>
+      </article>
+    )}
+    {supporting.map(async (project) => {
       const image = selectProjectCardImage(project);
 
       return (
         <article class="home-featured-proof-card">
-          <a href={`/projects/${project.slug}`} class="home-featured-proof-link" aria-label={`Open ${project.data.title} project`}>
+          <a href={`/projects/${project.slug}/`} class="home-featured-proof-link" aria-label={`Open ${project.data.title} project`}>
             <header class="home-featured-proof-heading">
               <p class="home-proof-project-label">{project.data.title}</p>
               <h3>{getOutcomeHeadline(project)}</h3>
@@ -42,7 +64,7 @@ function getOutcomeHeadline(project: ProjectEntry) {
             {image && (
               <div class="home-featured-proof-media">
                 <img
-                  src={image}
+                  {...await cardImage(image)}
                   alt={homepageThumbnailAlt[project.slug] ?? ''}
                   loading="lazy"
                   decoding="async"
@@ -60,11 +82,11 @@ function getOutcomeHeadline(project: ProjectEntry) {
   </div>
 
   <div class="home-compact-proof-grid" aria-label="Additional recent proof">
-    {compactProjects.map((project) => {
+    {compactProjects.map(async (project) => {
       const image = selectProjectCardImage(project);
 
       return (
-        <a href={`/projects/${project.slug}`} class="home-compact-proof-card">
+        <a href={`/projects/${project.slug}/`} class="home-compact-proof-card">
           <header class="home-compact-proof-heading">
             <span class="home-proof-project-label">{project.data.title}</span>
             <h3>{getOutcomeHeadline(project)}</h3>
@@ -72,7 +94,7 @@ function getOutcomeHeadline(project: ProjectEntry) {
           {image && (
             <div class="home-compact-proof-media">
               <img
-                src={image}
+                {...await cardImage(image)}
                 alt={homepageThumbnailAlt[project.slug] ?? ''}
                 loading="lazy"
                 decoding="async"

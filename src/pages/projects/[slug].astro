@@ -6,9 +6,11 @@ import ProjectSummary from '../../components/ProjectSummary.astro';
 import ProjectMedia from '../../components/ProjectMedia.astro';
 import ProjectLinks from '../../components/ProjectLinks.astro';
 import CaseStudySection from '../../components/CaseStudySection.astro';
-import ProjectContactCTA from '../../components/ProjectContactCTA.astro';
+import ContactSection from '../../components/ContactSection.astro';
 import RelatedProjects from '../../components/RelatedProjects.astro';
 import { siteAssets } from '../../data/assets';
+import { getRenderableMediaType } from '../../lib/media';
+import { originalImageMetadata } from '../../lib/responsive-images';
 import { homepageHero } from '../../data/homepage';
 import {
   selectRelatedProjects,
@@ -35,10 +37,12 @@ const mediaBanners = selectProjectMediaBanners(project);
 const hasMediaSection = shouldRenderProjectMedia(project);
 const hasLinksSection = shouldRenderProjectLinks(project);
 const seoImage = data.thumbnail || siteAssets.seoImage;
+const thumbnail = data.thumbnail ? await originalImageMetadata(data.thumbnail) : undefined;
 const heroMedia = mediaBanners[0] ?? siteAssets.heroImage;
 const heroMediaAlt = mediaBanners[0] ? `${data.title} product visual` : homepageHero.bannerAlt;
 const projectSeoTitle = formatProjectSeoTitle(project);
-const canonicalUrl = absoluteUrl(`/projects/${project.slug}`, Astro.site);
+const canonicalPath = `/projects/${project.slug}/`;
+const canonicalUrl = absoluteUrl(canonicalPath, Astro.site);
 const siteUrl = absoluteUrl('/', Astro.site);
 const projectStructuredData = buildProjectStructuredData({
   project,
@@ -52,8 +56,10 @@ const relatedProjects = selectRelatedProjects(project, projects);
 <BaseLayout
   title={projectSeoTitle}
   description={data.description}
-  canonicalPath={`/projects/${project.slug}`}
+  canonicalPath={canonicalPath}
   ogImage={seoImage}
+  ogImageWidth={thumbnail?.width ?? (seoImage === siteAssets.seoImage ? siteAssets.seoImageWidth : undefined)}
+  ogImageHeight={thumbnail?.height ?? (seoImage === siteAssets.seoImage ? siteAssets.seoImageHeight : undefined)}
   ogImageAlt={`${data.title} thumbnail`}
   ogTitle={projectSeoTitle}
   ogDescription={data.description}
@@ -61,39 +67,30 @@ const relatedProjects = selectRelatedProjects(project, projects);
   ogImageType={siteAssets.seoImageType}
   structuredData={projectStructuredData}
 >
-  <main id="content">
+  <main id="content" class="project-detail">
     <ProjectHero
       title={data.title}
-      subtitle={data.subtitle}
-      description={data.description}
-      category={data.category}
-      typeTags={data.typeTags}
-      techTags={data.techTags}
+      description={data.heroIntroduction ?? data.workCardSummary ?? data.description}
       banner={heroMedia}
+      poster={mediaBanners.find(media => getRenderableMediaType(media) === 'image')}
       bannerAlt={heroMediaAlt}
     />
 
     <nav class="project-back-affordance" aria-label="Project navigation">
-      <a href="/#projects" class="project-back-link">Back to projects</a>
+      <a href="/work/" class="project-back-link">Back to projects</a>
     </nav>
-
-    <ProjectSummary
-      role={data.role}
-      status={data.status}
-      stack={data.stack}
-      highlights={data.highlights}
-    />
-
-    {hasMediaSection && <ProjectMedia title={data.title} banners={mediaBanners} />}
 
     <CaseStudySection>
       <Content />
     </CaseStudySection>
 
+    {hasMediaSection && <ProjectMedia title={data.title} banners={mediaBanners} captions={data.bannerCaptions} />}
+
+    <ProjectSummary role={data.role} delivery={data.delivery} stack={data.stack} highlightsHeading={data.highlightsHeading} highlights={data.highlights} />
+    {hasLinksSection && <ProjectLinks links={data.links} />}
     <RelatedProjects currentTitle={data.title} projects={relatedProjects} />
 
-    {hasLinksSection && <ProjectLinks links={data.links} />}
-
-    <ProjectContactCTA />
+    <ContactSection showLocation={false} />
   </main>
+  <script src="../../scripts/project-lightbox.ts"></script>
 </BaseLayout>

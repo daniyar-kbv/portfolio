@@ -40,13 +40,12 @@ const specialties = [
   ['App rescue and modernization', 'app-rescue-modernization'],
 ] as const;
 ---
-<Landing heading="Services" canonicalPath="/services/" description="I can own a mobile product or join your team to deliver a particular feature or integration.">
+<Landing heading="Services" title="Mobile App, Backend & Automation Services | Dan Kurman" canonicalPath="/services/" description="I can own a mobile product or join your team to deliver a particular feature or integration.">
   <LandingHero
     slot="intro"
     heading="Services"
     introduction="I build mobile apps for iOS and Android, with native iOS as my deepest specialty. I can take a product from design through release or join your team to build a feature, connect a backend, or automate a workflow."
   />
-  <div class="section-divider"></div>
   <div class="section-inner service-panels">
     {cards.map(({ title, slug, icon, description, project }) => (
       <section id={slug} class="home-service-card service-panel">
@@ -56,7 +55,7 @@ const specialties = [
         <h2><a href={servicePath(slug)}>{title}</a></h2>
         <p>{description}</p>
         <div class="project-example">
-          <a href={`/projects/${project.slug}`}>{project.name}</a>
+          <a class="text-link" href={`/projects/${project.slug}/`}>{project.name}</a>
           <span>{project.detail}</span>
         </div>
       </section>
@@ -65,7 +64,7 @@ const specialties = [
       <h2>Specialties</h2>
       <p>I can help with native iOS work, payment problems, or an app you’ve inherited.</p>
       <div class="service-links">
-        {specialties.map(([label, slug]) => <a href={servicePath(slug)}>{label}</a>)}
+        {specialties.map(([label, slug]) => <a class="text-link" href={servicePath(slug)}>{label}</a>)}
       </div>
     </section>
   </div>
@@ -76,10 +75,11 @@ const specialties = [
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
-    padding-block: clamp(24px, 4vw, 44px);
+    padding-block: var(--section-space);
     text-align: center;
   }
-  .service-panel {
+  .service-panels .service-panel {
+    background: var(--surface-featured);
     position: relative;
     display: grid;
     grid-row: span 4;
@@ -95,7 +95,6 @@ const specialties = [
     border-radius: var(--radius-card);
   }
   h2 { font-size: clamp(18px, 2vw, 22px); font-weight: 600; line-height: 1.18; text-wrap: balance; }
-  .project-example a, .service-links a { color: var(--color-accent); }
   .service-panel p { margin: 0; text-wrap: pretty; }
   .project-example {
     display: grid;
@@ -108,8 +107,7 @@ const specialties = [
   }
   .project-example a { position: relative; z-index: 1; font-weight: 600; }
   .project-example span { color: var(--color-text-muted); text-wrap: balance; }
-  a:is(:hover, :focus-visible) { color: var(--color-accent-hover); }
-  .specialties { grid-column: 1 / -1; display: grid; gap: 6px; padding-block: 18px; }
+  .specialties { grid-column: 1 / -1; display: grid; gap: 6px; padding-top: 18px; }
   .specialties h2 { font-size: 18px; }
   .specialties p { color: var(--color-text-muted); font-size: 15px; line-height: 1.55; text-wrap: pretty; }
   .service-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; }

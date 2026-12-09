@@ -2,6 +2,7 @@
 {
   "title": "Revenue Sharing iOS SDK",
   "slug": "apprevshare-ios-sdk",
+  "relatedProjectSlugs": ["kalyan-studio-apps", "hashtaggenerator"],
   "subtitle": "iOS SDK · StoreKit 2",
   "description": "Passive StoreKit 2 monitoring SDK for reliable revenue attribution and fraud prevention.",
   "workCardSummary": "The SDK reported in-app purchases so revenue could be shared with referral partners. I improved StoreKit purchase detection, filtered duplicate reports, and limited retries when the server was unavailable.",
@@ -16,6 +17,7 @@
     "Swift Package",
     "Networking"
   ],
+  "delivery": "StoreKit monitoring with duplicate detection and bounded retries",
   "status": "Paused (client postponed further SDK work)",
   "featured": true,
   "priority": 8,
@@ -31,6 +33,8 @@
   "image": "/assets/projects/apprevshare-ios-sdk/banner.png",
   "showMediaBanner": true,
   "coverAlt": "AppRevShare iOS SDK Banner.png",
+  "highlightsHeading": "Detecting purchases and filtering duplicate reports",
+  "relatedCardSummary": "I improved a StoreKit SDK so host apps could report purchases without adding their own reporting calls.",
   "highlights": [
     "Passive StoreKit 2 listener with automatic reporting (no “report purchase” calls from host app)",
     "Stronger deduplication and bounded retries to prevent backend spam",
@@ -72,14 +76,6 @@
 }
 ---
 
-## Quick facts
-
-- Role: iOS SDK engineer (hired to harden StoreKit monitoring + reporting)
-- Timeframe: Short engagement + follow-up scope planned, then paused by client
-- Platform: iOS 15+ (Swift Package), plus a SwiftUI example app
-- Status: Paused (client postponed further SDK work)
-- Team: Small founder-led team (me + founder)
-
 ## Summary
 
 An iOS SDK for referral revenue attribution. Apps integrate it once, and it monitors StoreKit purchases to report transactions to a backend for verification and commission splitting. I joined to improve reliability, reduce duplicate reporting, and align expectations with real StoreKit behavior.
@@ -87,6 +83,14 @@ Key highlights:
 - Passive StoreKit 2 listener with automatic reporting (no “report purchase” calls from host app)
 - Stronger deduplication and bounded retries to prevent backend spam
 - Clear documentation of unavoidable platform limits (especially for consumables)
+
+## Quick facts
+
+- Role: iOS SDK engineer (hired to harden StoreKit monitoring + reporting)
+- Timeframe: Short engagement + follow-up scope planned, then paused by client
+- Platform: iOS 15+ (Swift Package), plus a SwiftUI example app
+- Status: Paused (client postponed further SDK work)
+- Team: Small founder-led team (me + founder)
 
 ## Problem
 

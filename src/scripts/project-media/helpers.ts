@@ -9,7 +9,6 @@ export interface ProjectMediaSlide {
 }
 
 export interface ProjectMediaElements {
-  lightbox: HTMLElement;
   openButtons: HTMLButtonElement[];
   dialog: HTMLDialogElement;
   closeButton: HTMLButtonElement;
@@ -20,7 +19,6 @@ export interface ProjectMediaElements {
   stage: HTMLElement;
   image: HTMLImageElement;
   video: HTMLVideoElement;
-  carousel: HTMLElement | null;
   viewport: HTMLElement | null;
   track: HTMLElement | null;
   previousButton: HTMLButtonElement | null;
@@ -31,8 +29,6 @@ export interface ProjectMediaElements {
 export interface ProjectMediaState {
   activeIndex: number;
 }
-
-export const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 export function collectProjectMediaElements(lightbox: HTMLElement): ProjectMediaElements | null {
   const openButtons = Array.from(lightbox.querySelectorAll<HTMLButtonElement>('[data-lightbox-open]'));
@@ -45,7 +41,6 @@ export function collectProjectMediaElements(lightbox: HTMLElement): ProjectMedia
   const stage = lightbox.querySelector<HTMLElement>('[data-lightbox-stage]');
   const image = lightbox.querySelector<HTMLImageElement>('[data-lightbox-image]');
   const video = lightbox.querySelector<HTMLVideoElement>('[data-lightbox-video]');
-  const carousel = lightbox.querySelector<HTMLElement>('[data-banner-carousel]');
   const viewport = lightbox.querySelector<HTMLElement>('[data-banner-viewport]');
   const track = lightbox.querySelector<HTMLElement>('[data-banner-track]');
   const previousButton = lightbox.querySelector<HTMLButtonElement>('[data-banner-prev]');
@@ -67,7 +62,6 @@ export function collectProjectMediaElements(lightbox: HTMLElement): ProjectMedia
   }
 
   return {
-    lightbox,
     openButtons,
     dialog,
     closeButton,
@@ -78,7 +72,6 @@ export function collectProjectMediaElements(lightbox: HTMLElement): ProjectMedia
     stage,
     image,
     video,
-    carousel,
     viewport,
     track,
     previousButton,
@@ -94,7 +87,7 @@ export function collectProjectMediaSlides(openButtons: HTMLButtonElement[]): Pro
     return {
       button,
       media: slideMedia,
-      src: slideMedia?.getAttribute('src') ?? '',
+      src: slideMedia?.dataset.originalSrc ?? slideMedia?.getAttribute('src') ?? '',
       alt:
         slideMedia instanceof HTMLImageElement
           ? (slideMedia.getAttribute('alt') ?? '')
@@ -102,13 +95,4 @@ export function collectProjectMediaSlides(openButtons: HTMLButtonElement[]): Pro
       type: button.dataset.bannerType === 'video' ? 'video' : 'image',
     };
   });
-}
-
-export function shouldPlayMotion() {
-  return !reducedMotionQuery.matches;
-}
-
-export function playVideo(target: HTMLVideoElement) {
-  if (!shouldPlayMotion()) return;
-  target.play().catch(() => undefined);
 }

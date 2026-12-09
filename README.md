@@ -141,7 +141,7 @@ Legacy Wix contact-link exports are archival only. If the importer is run, it wr
 - Build command: `npm run build`
 - Output directory: `dist`
 - Node version: use the current project runtime, Node 20+ is recommended
-- Site URL: set `SITE_URL` in the Cloudflare Pages environment to the deployed domain so canonical and Open Graph URLs resolve correctly
+- The default public origin is `https://dankurman.com`. Set `SITE_URL` for an alternate public origin. `npm run build` verifies built canonicals, Open Graph URLs, sitemap entries and robots.txt, and rejects localhost metadata.
 
 ## Notes
 

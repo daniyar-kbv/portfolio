@@ -2,8 +2,9 @@
 {
   "title": "Blackville",
   "slug": "blackville",
+  "relatedProjectSlugs": ["kalyan-studio-apps", "airbafresh", "mentalmind"],
   "subtitle": "iOS Marketplace Launch and Checkout Rebuild",
-  "description": "Launch stabilization and checkout rebuild for a Black-owned brand marketplace.",
+  "description": "I took a marketplace for Black-owned brands through App Store release, then rebuilt its checkout after the first customer orders.",
   "workCardSummary": "Shoppers could buy from Black-owned brands. I stabilized the inherited iOS app and took it through TestFlight and App Store release. After the first orders, I rebuilt checkout across iOS and PHP with Stripe and Apple Pay.",
   "category": "Recent",
   "typeTags": [
@@ -16,10 +17,11 @@
     "Stripe",
     "PHP"
   ],
+  "delivery": "App Store release, followed by a verified Stripe and Apple Pay checkout flow",
   "status": "Shipped to the App Store with real orders flowing",
   "featured": true,
   "priority": 1,
-  "role": "Launch-readiness reviewer, iOS/backend engineer, Stripe and Apple Pay implementer",
+  "role": "iOS and Backend Developer",
   "stack": [
     "Swift",
     "UIKit",
@@ -50,6 +52,8 @@
     "/assets/projects/blackville/screenshots/screenshot-6.png"
   ],
   "coverAlt": "Blackville marketplace app screens",
+  "highlightsHeading": "Getting shoppers from browsing to a confirmed order",
+  "relatedCardSummary": "After taking an inherited marketplace through release, I rebuilt checkout across iOS and PHP.",
   "highlights": [
     "Fixed launch blockers across an inherited iOS app and PHP backend",
     "Rebuilt checkout around server-side Stripe PaymentIntents, PaymentSheet, and Apple Pay",
@@ -58,46 +62,16 @@
 }
 ---
 
-## Quick facts
+## Getting Blackville through its first release
 
-- Role: Launch-readiness reviewer, iOS/backend engineer, Stripe and Apple Pay implementer
-- Timeframe: February-April 2026
-- Platform: Native iOS app plus PHP/CodeIgniter backend
-- Status: Public App Store launch completed
-- Team: Solo launch engineer working directly with the founder
+I took over a marketplace where shoppers could discover and buy from Black-owned brands. Opening a category could crash the iOS app, and a failed lookup could leave “Product not found” on screen even after a shopper picked another item. I fixed both issues and made product photos fall back to the main image when a variant had none of its own.
 
-## Context
+I added Sign in with Apple and Crashlytics, then worked directly with the founder through TestFlight and App Store release. During release preparation I also removed an unauthorized Xcode build step, revoked older test builds, and advised the founder to rotate project secrets.
 
-Blackville is a marketplace for discovering and shopping from Black-owned brands. The product already had an iOS app and backend, but it was not quite ready for real users: category navigation could crash, empty states stayed stuck, unfinished features were still visible, product images were unreliable, and checkout needed a stronger foundation.
+## Rebuilding checkout after the first orders
 
-I started with a launch-readiness review, then moved into implementation support so the app could go through TestFlight, App Store review, and early customer orders with less risk.
+Once customers started placing orders, I rebuilt checkout across the iOS app and its PHP backend. Shoppers chose a delivery address and paid with Stripe PaymentSheet or Apple Pay. On the server, I calculated the amount due, created the Stripe PaymentIntent, and verified payment before confirming the order.
 
-## What I changed
+That last step mattered when a shopper paid and closed the app. A Stripe webhook let the backend recover the order without waiting for the phone. The buyer received a confirmation email, and the seller had the shipping details needed to fulfill it. We confirmed Apple Pay worked with the new checkout.
 
-- Fixed category and state issues that were causing crashes and stale "Product not found" behavior.
-- Hid not-ready beta features so testers saw a focused shopping experience.
-- Integrated Firebase Crashlytics for post-launch crash visibility.
-- Improved product and store image handling, including products with variants but missing variant-level images.
-- Added Sign in with Apple in a tightly coupled legacy auth flow.
-- Rebuilt checkout around backend-created Stripe PaymentIntents, Stripe PaymentSheet, Apple Pay, and server-side payment verification.
-- Added delivery address selection, order confirmation, order emails, and fulfillment-ready shipping data.
-- Improved My Orders and order detail navigation.
-- Documented local schema and deployment workflows so backend changes became more reproducible.
-
-## Security response
-
-During active development, I discovered a malicious Xcode build phase that had been injected before I joined the project. I removed the injected build phase and settings, explained the risk to the client, recommended rotating project secrets, revoked older TestFlight builds as a precaution, and continued release work from a clean build process.
-
-Specific private indicators and payload details are intentionally excluded here.
-
-## Outcome
-
-Blackville reached public App Store release, real orders started coming through the platform, Apple Pay was confirmed working, and the order flow became much more reliable for both customers and fulfillment.
-
-The work turned a fragile inherited marketplace into a safer launchable product with monitoring, a stronger checkout architecture, cleaner order data, and a better path for future iteration.
-
-## Technical notes
-
-The iOS app mixed older storyboard MVC with newer programmatic UIKit and MVVM. The backend was a CodeIgniter/PHP application with buyer APIs, vendor/admin panels, MySQL data models, Stripe integration, and email delivery through PHPMailer.
-
-The most important architecture change was moving payment authority to the server. The backend now creates and verifies PaymentIntents instead of trusting client-submitted totals, which reduces payment/order mismatch risk and gives webhook recovery a path if the app fails after payment succeeds.
+If you need help with checkout in your own app, see my [payments and monetization services](/services/storekit-payments-monetization/).

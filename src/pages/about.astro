@@ -3,7 +3,7 @@ import Landing from '../layouts/Landing.astro';
 import LandingHero from '../components/LandingHero.astro';
 import SectionShell from '../components/SectionShell.astro';
 ---
-<Landing centered heading="About & Experience" description="I’m Daniyar Kurmanbayev. I’m a senior mobile developer with a background in iOS engineering and technical product management. I work directly with clients and as part of product teams." canonicalPath="/about/">
+<Landing centered heading="About & Experience" title="Dan Kurman (Daniyar Kurmanbayev) | Senior Mobile Developer" description="I’m Daniyar Kurmanbayev. I’m a senior mobile developer with a background in iOS engineering and technical product management. I work directly with clients and as part of product teams." canonicalPath="/about/">
   <LandingHero
     slot="intro"
     heading="About & Experience"
@@ -12,7 +12,7 @@ import SectionShell from '../components/SectionShell.astro';
   <SectionShell id="team" title="Leading iOS development at AirbaFresh">
     <div class="leadership-story">
       <p>I led iOS development for AirbaFresh’s grocery delivery app from the initial architecture through its first release. I built the catalog and checkout around the warehouse serving each shopper’s address, so shoppers could order the groceries available for delivery to them.</p>
-      <a href="/projects/airbafresh">Read the AirbaFresh case study</a>
+      <a class="text-link" href="/projects/airbafresh/">Read the AirbaFresh case study</a>
     </div>
   </SectionShell>
   <SectionShell id="experience" title="Experience">
@@ -20,7 +20,7 @@ import SectionShell from '../components/SectionShell.astro';
       <article>
         <h3>Founder and senior mobile developer</h3>
         <p class="role-details">InnoProducts Inc. · <span>July 2025 to present</span></p>
-        <p>I took over <a href="/projects/blackville">Blackville</a>’s iOS marketplace, fixed crashes that interrupted shopping, and worked with the founder to get it through TestFlight and onto the App Store.</p>
+        <p>I took over the iOS marketplace for <a class="prose-link" href="/projects/blackville/">Blackville</a>, fixed crashes that interrupted shopping, and worked with the founder to get it through TestFlight and onto the App Store.</p>
       </article>
       <article>
         <h3>Technical Product Manager</h3>
@@ -30,18 +30,16 @@ import SectionShell from '../components/SectionShell.astro';
       <article>
         <h3>Lead Full Stack Mobile Developer</h3>
         <p class="role-details">MTI.kz · <span>April 2019 to April 2022</span></p>
-        <p>I led the iOS team through a rewrite of <a href="/projects/kex">KEX</a>, a food delivery app, and later took responsibility for its Django backend.</p>
+        <p>I led the iOS team through a rewrite of <a class="prose-link" href="/projects/kex/">KEX</a>, a food delivery app, and later took responsibility for its Django backend.</p>
       </article>
     </div>
   </SectionShell>
 </Landing>
 <style>
   .leadership-story { max-width: 62ch; margin-inline: auto; line-height: 1.65; }
-  .leadership-story a { display: inline-block; margin-top: .75rem; color: var(--color-accent); font-weight: 600; }
-  .leadership-story a:is(:hover, :focus-visible) { color: var(--color-accent-hover); }
+  .leadership-story a { display: inline-block; margin-top: .75rem; font-weight: 600; }
   article h3 { font-size: 1.25rem; font-weight: 600; text-wrap: balance; }
   .role-details { margin-block: 4px 10px; color: var(--color-text-muted); font-size: .875rem; text-wrap: balance; }
   .role-details span { white-space: nowrap; }
   article p { max-width: 62ch; margin-inline: auto; line-height: 1.65; }
-  p a { color: var(--color-accent-hover); text-decoration: underline; }
 </style>

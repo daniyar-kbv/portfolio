@@ -2,13 +2,15 @@
 {
   "title": "Kalyan Studio Apps",
   "slug": "kalyan-studio-apps",
+  "relatedProjectSlugs": ["apprevshare-ios-sdk", "mentalmind", "blackville"],
   "subtitle": "iOS & Android Paywalls and Music Library",
-  "description": "StoreKit 2 modernization and legacy paid-user restoration for a multi-target iOS music app suite.",
+  "heroIntroduction": "I restored access for musicians who had bought Lehra Studio Pro before it became free. The client later brought me back to build a paywall for the Heritage Collection across its iOS and Android music practice apps.",
+  "description": "I rebuilt the paywall and added the Heritage Collection, a paid library of Indian classical music recordings, to Kalyan Studio's iOS and Android music practice apps.",
   "workCardSummary": "Musicians could preview and buy the Heritage Collection while keeping their existing library. The client brought me back to rebuild the paywall across iOS and Android. I restored legacy purchases on iOS and tested purchases across four Android apps.",
   "category": "Recent",
   "typeTags": [
-    "iOS Apps",
-    "StoreKit 2"
+    "Music practice",
+    "iOS and Android"
   ],
   "techTags": [
     "Objective-C",
@@ -17,10 +19,11 @@
     "Audio",
     "Google Play Billing"
   ],
+  "delivery": "The iOS purchase migration and a new music collection with purchases tested across four Android apps",
   "status": "Production StoreKit 2 migration shipped",
   "featured": true,
   "priority": 3,
-  "role": "StoreKit 2 migration owner, Objective-C project cleanup, analytics implementer",
+  "role": "iOS and Android Developer",
   "stack": [
     "Objective-C",
     "Objective-C++",
@@ -65,52 +68,26 @@
     "/assets/projects/kalyan-studio-apps/screenshots/screenshot-3.png"
   ],
   "coverAlt": "Kalyan Studio Apps screens",
+  "highlightsHeading": "Selling new recordings while preserving paid access",
+  "relatedCardSummary": "I rebuilt a music paywall so listeners could preview the Heritage Collection and keep the recordings they already owned.",
   "highlights": [
-    "Migrated a legacy multi-target app suite to StoreKit 2",
-    "Restored lifetime access for paid-app legacy users after a freemium migration",
-    "Added Firebase Analytics and plist-driven catalog color metadata"
+    "I restored lifetime access for people who bought Lehra Studio Pro before it became free.",
+    "The rebuilt paywall let musicians preview the Heritage Collection before deciding whether to buy it.",
+    "I tested purchases across four Android apps."
   ]
 }
 ---
 
-## Quick facts
+## Restoring access for people who bought Lehra Studio Pro
 
-- Role: StoreKit 2 migration owner, entitlement/debugging owner, project cleanup support
-- Timeframe: February-April 2026
-- Platform: Multi-target native iOS app suite
-- Status: Production StoreKit 2 migration shipped
-- Team: Solo modernization engineer working with client testing feedback
+When Lehra Studio Pro went from a paid iOS app to a free download with a lifetime unlock, some musicians opened the app and were asked to pay again. They had bought the app itself. The Restore Purchases button looked for an in-app purchase they had never needed to make.
 
-## Context
+I connected StoreKit 2 to the existing Objective-C purchase code. For original buyers, I used the App Store's record of when they bought the app to recognize their lifetime access. For people who bought the unlock later, the app checked their in-app purchase. After the update shipped, musicians who had reported the problem confirmed they could use their library again.
 
-Kalyan Studio Apps is a native iOS music practice suite for Indian classical music and dance accompaniment. One shared Objective-C/Objective-C++ project powers multiple app variants, each with its own bundle ID, catalog, audio library, product ID, resources, and App Store identity.
+## Returning to build the Heritage Collection
 
-The main issue was a paid-app-to-freemium migration. Lehra Studio Pro had previously been a paid app, then moved to a free app with a lifetime non-consumable IAP. Around 2,500 legacy paid-app users still deserved lifetime access, but normal Restore Purchases could not restore an app purchase because it only restores IAP transactions.
+The client brought me back to add a paid collection of Indian classical recordings to the iOS and Android practice apps. A musician who already owned the original library needed to be able to keep practicing with it, listen to a preview of a new recording, and decide whether to buy the collection.
 
-## What I changed
+I rebuilt the paywall and connected the Heritage recordings to the catalog. Buying the collection unlocked the new recordings separately. Musicians could keep using everything they already owned either way.
 
-- Added a Swift StoreKit 2 bridge and exposed it to the existing Objective-C IAP manager.
-- Centralized product loading, purchase, restore, entitlement checks, transaction updates, and error handling.
-- Implemented legacy paid-app ownership detection using StoreKit 2 app transaction data and original purchase dates.
-- Preserved normal non-consumable IAP behavior for new users.
-- Added entitlement caching, explicit states, duplicate-operation prevention, and safer alert timing.
-- Improved retry/error mapping for transient App Store, Apple Media Services, and network failures.
-- Reorganized a large Xcode project into clearer source, audio, target, config, third-party, and test areas.
-- Added Firebase Analytics for instrument, taal, raag, playback start/stop, BPM, duration, and stop reason.
-- Added plist-driven color metadata so catalog entries can be highlighted without hardcoded UI changes.
-
-## Audio and catalog work
-
-The apps generate lehra/accompaniment playback. The audio engine combines WAV playback, tanpura looping, tempo control, pitch shifting, BPM-specific slices, beat/cycle synchronization, metronome accents, and level analysis.
-
-The catalog is data-driven: instrument to taal to raag to file metadata. I helped make audio-library replacement and catalog expansion more repeatable by documenting how file names, Xcode references, and plist values need to stay aligned.
-
-## Outcome
-
-The StoreKit 2 migration shipped, legacy paid-user restoration worked for contacted production users, and the purchase/restore layer became more reliable and maintainable.
-
-The client also gained clearer project organization, safer audio update guidance, catalog color support, and analytics visibility into which musical content users actually practice with.
-
-## Technical notes
-
-The key product nuance was that legacy app ownership and IAP ownership are not the same entitlement source. The implementation keeps those paths separate: StoreKit 2 current entitlements cover the non-consumable IAP, while AppTransaction original purchase data covers users who bought the paid app before the freemium switch.
+I tested purchases through Google Play across four Android apps. I haven't verified a production rollout on Android.

@@ -1,5 +1,6 @@
 ---
 import ButtonLink from './ButtonLink.astro';
+import { bannerImage as optimizeBanner } from '../lib/responsive-images';
 
 interface Props {
   roleLabel: string;
@@ -33,7 +34,7 @@ const {
 <section class="home-hero" data-parallax-hero data-parallax-travel="72">
   <div class="parallax-frame">
     <img
-      src={bannerImage}
+      {...await optimizeBanner(bannerImage)}
       alt={bannerAlt}
       width="1512"
       height="222"
@@ -52,8 +53,10 @@ const {
         <p class="home-banner-role">{supporting}</p>
         <p class="home-banner-availability">{availability}</p>
         <div class="home-hero-actions" aria-label="Primary actions">
-          {ctas.map((cta) => (
-            <ButtonLink href={cta.href} variant={cta.variant} class={`home-hero-action home-hero-action--${cta.variant}`}>
+          {ctas.map((cta) => cta.variant === 'secondary' ? (
+            <a class="home-hero-action home-hero-action--secondary text-link" href={cta.href}>{cta.label}</a>
+          ) : (
+            <ButtonLink href={cta.href} variant={cta.variant} showIcon={cta.variant !== 'primary'} class={`home-hero-action home-hero-action--${cta.variant}`}>
               {cta.label}
             </ButtonLink>
           ))}

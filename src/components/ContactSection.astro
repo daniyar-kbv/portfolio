@@ -9,12 +9,14 @@ interface Props {
   linkedinUrl?: string;
   compact?: boolean;
   note?: string;
+  showLocation?: boolean;
 }
 
 const {
   email = siteContact.email,
   linkedinUrl = siteContact.linkedin.url,
   compact = false,
+  showLocation = true,
   note = "I’m open to contract work and employment. Tell me about your project or the role you’re hiring for.",
 } = Astro.props as Props;
 const links = [
@@ -44,7 +46,7 @@ const links = [
             <p class="contact-kicker">Contact</p>
             <h2 class="contact-heading">Get in touch</h2>
             <p class="contact-name">{siteOwner.publicName}</p>
-            <p class="contact-location">{siteOwner.legalName} · {siteOwner.location}</p>
+            <p class="contact-location">{siteOwner.legalName}{showLocation && ` · ${siteOwner.location}`}</p>
           </div>
         </div>
         {!compact && (
@@ -54,7 +56,6 @@ const links = [
           actions={links}
           variant="home"
           showChevron={!compact}
-          iconLoading="eager"
         />
       </div>
     </div>

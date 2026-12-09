@@ -148,18 +148,25 @@
     border-radius: var(--radius-card);
     background: var(--color-elevated-alt);
     box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+    visibility: hidden;
     opacity: 0;
     pointer-events: none;
     transform: translateY(-8px);
+  }
+
+  .site-nav.has-opened {
     transition:
-      opacity 180ms ease,
-      transform 180ms ease;
+      opacity 140ms ease,
+      transform 140ms ease,
+      visibility 0s linear 140ms;
   }
 
   .site-nav.is-open {
+    visibility: visible;
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);
+    transition: opacity 180ms ease, transform 180ms ease;
   }
 
   .site-nav-link {
@@ -169,5 +176,13 @@
     min-height: 44px;
     padding-inline: 14px;
     font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav.has-opened,
+  .site-nav.is-open,
+  .site-nav-toggle-line {
+    transition: none;
   }
 }

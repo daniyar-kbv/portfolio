@@ -2,13 +2,15 @@
 {
   "title": "UniClub",
   "slug": "uniclub",
+  "relatedProjectSlugs": ["24goals", "istokhome", "kaz-tour-telegram-bot"],
   "subtitle": "Class Booking App for iOS and Android",
-  "description": "Marketplace for booking children’s classes with iOS app and Django backend.",
+  "description": "I built a class-booking app for parents on iOS and Android and the Django backend that handled their booking requests.",
+  "heroIntroduction": "I built the iOS and Android app parents used to find classes and request a place, along with the Django backend that recorded each request.",
   "workCardSummary": "Parents could find classes by age and schedule and send a booking request. I built the iOS and Android app and the Django backend that recorded each request.",
   "category": "Backend",
   "typeTags": [
-    "iOS App + Backend",
-    "Booking Platform"
+    "Mobile app",
+    "Class booking"
   ],
   "techTags": [
     "React Native",
@@ -17,14 +19,17 @@
     "Django",
     "PostgreSQL"
   ],
-  "status": "Discontinued (app removed from the App Store)",
+  "delivery": "Class discovery and booking requests across iOS, Android and the Django backend",
+  "status": "The schools still operate and have retired the app.",
   "featured": false,
   "priority": 16,
-  "role": "iOS Developer + Backend Developer (mobile stack). Also supported the main website booking flow.",
+  "role": "Mobile and Backend Developer",
   "stack": [
-    "UIKit",
-    "Alamofire",
-    "Django",
+    "React Native",
+    "Expo",
+    "TypeScript",
+    "Django REST Framework",
+    "PostgreSQL",
     "Celery"
   ],
   "links": [
@@ -51,6 +56,11 @@
   ],
   "thumbnail": "/assets/projects/uniclub/thumbnail.png",
   "image": "/assets/projects/uniclub/banner.png",
+  "bannerCaptions": {
+    "/assets/projects/uniclub/banners/mobile.png": "In the app, parents could filter classes by age and schedule, pick a session, and send a booking request.",
+    "/assets/projects/uniclub/banners/web.png": "I took over the existing website and worked on its booking flow so parents could also request a place on the web.",
+    "/assets/projects/uniclub/banners/telegram-bot.png": "I built the Telegram bot that collected course reviews for the schools."
+  },
   "banners": [
     "/assets/projects/uniclub/banners/mobile.png",
     "/assets/projects/uniclub/banners/web.png",
@@ -62,10 +72,12 @@
     "/assets/projects/uniclub/screenshots/screenshot-2.png"
   ],
   "coverAlt": "UniClub Banner.png",
+  "highlightsHeading": "Connecting class discovery, booking, and reviews",
+  "relatedCardSummary": "I built the mobile apps and backend that took parents from finding a class to sending a booking request.",
   "highlights": [
-    "iOS app: filter-first discovery, schedule picker, cart, and booking request forms",
-    "Mobile backend: DRF + Celery, plus Telegram bot for collecting course reviews",
-    "Web backend: phone auth, subscriptions, lesson generation, booking, and partner workflows"
+    "Class discovery by age and schedule",
+    "Booking requests across mobile and web",
+    "Course reviews collected through Telegram"
   ],
   "wix": {
     "id": "8902ba83-a4f2-4a2f-8148-fcd4fea118bf",
@@ -137,60 +149,10 @@
 }
 ---
 
-## Quick facts
+## From class search to booking request
 
-- Role: iOS Developer + Backend Developer (mobile stack). Also supported the main website booking flow.
-- Timeframe: Not specified
-- Platform: iOS + Web + Backend APIs
-- Status: Discontinued (app removed from the App Store)
-- Team: Solo for iOS + mobile backend (supported a separate web team/product)
+Parents could compare classes by age and schedule, choose a session, and send their details to the school. I built the app with React Native and Expo and the API with Django and PostgreSQL. The same backend supplied the class schedules and recorded requests for staff to follow up.
 
-## Summary
+For a product that needs both mobile apps and a backend, here’s how I approach [mobile app development](/services/mobile-app-development/).
 
-Two-sided marketplace for kids’ study and sports activities in Nur-Sultan: discovery, filtering, class details, schedule selection, and request-based booking. I built the iOS app and mobile backend from scratch and supported the website booking experience. The product covered both parent-facing browsing/booking and partner onboarding and operations through admin tooling.
-Key highlights:
-- iOS app: filter-first discovery, schedule picker, cart, and booking request forms
-- Mobile backend: DRF + Celery, plus Telegram bot for collecting course reviews
-- Web backend: phone auth, subscriptions, lesson generation, booking, and partner workflows
-
-## Problem
-
-- Needed a complete marketplace flow: discovery → schedule → booking request, plus partner acquisition.
-- Required strong filter dimensions (age, activity type, location, time of day) with fast UX on mobile.
-- Had to support operational constraints: capacity, schedules, verified reviews, and async notifications.
-
-## Solution
-
-I delivered an end-to-end mobile stack: a UIKit iOS client with reactive bindings and a Django REST backend for filters, courses, and application submissions. The backend also integrated a Telegram bot for collecting reviews and shipped Swagger/Redoc docs for API consumers. The broader platform included a separate web backend with partner dashboards, scheduling, subscriptions, and attendance tracking, which I supported for booking-related needs.
-- Focused on a predictable booking pipeline and clean admin-driven content management
-
-## Architecture
-
-- iOS: UIKit + SnapKit UI, RxSwift bindings, shared cart/filters state propagated via subjects
-- iOS networking: router-based API layer with Codable decoding and paginated lists
-- Mobile backend: Django REST Framework apps (filters, courses, applications), Celery + RabbitMQ jobs
-- Telegram bot: webhook endpoint → TeleBot flow → persisted reviews in DB
-- Web backend: modular Django apps for clubs/courses/lessons/subscriptions/bookings with JWT auth
-- API docs: Swagger + Redoc for backend endpoints and partner/client workflows
-
-## Hard problems solved
-
-- Designed a filter model that supports many dimensions without breaking list pagination and UX
-- Built schedule selection that maps weekday/time picks into stable booking payloads
-- Implemented request-based checkout (not instant payment) with reliable success states and tracking IDs
-- Kept cross-screen state consistent (filters, cart, selected lesson times) via reactive streams
-- Shipped a Telegram bot review flow that enforces structure and persists results via webhook processing
-- Orchestrated async tasks (emails/notifications) safely with Celery and transaction boundaries
-
-## Impact / Results
-
-- Delivered iOS app + mobile backend from scratch with a complete discovery-to-request flow
-- Enabled lead capture and partner onboarding via dedicated forms and admin-managed content
-- Provided backend documentation and operational tooling to support iteration and support workflows
-
-## Tech stack
-
-- iOS: Swift, UIKit, RxSwift, SnapKit
-- Architecture: MVVM-lite with shared state, Router-based networking, Codable models
-- Backend/Infra: Django, DRF, Celery, RabbitMQ, PostgreSQL
-- Tooling: Docker, Swagger/Redoc (drf-yasg), Firebase, Kingfisher, Lottie
+I also took over the existing website, worked on its booking flow, and built a Telegram bot for course reviews. The schools still operate and have since retired the app.

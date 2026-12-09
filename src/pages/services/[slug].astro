@@ -1,8 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import { cardImage } from '../../lib/responsive-images';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LandingHero from '../../components/LandingHero.astro';
 import SectionShell from '../../components/SectionShell.astro';
+import WorkProjectCard from '../../components/WorkProjectCard.astro';
 import ContactSection from '../../components/ContactSection.astro';
 import { selectProjectCardImage } from '../../lib/projects';
 import { siteAssets } from '../../data/assets';
@@ -42,20 +44,19 @@ const related = service.related.map((slug) => {
 >
   <main id="content">
     <LandingHero heading={service.heading} introduction={service.introduction}>
-      <a class="detail-link hero-email" href={`mailto:${siteContact.email}`}>Email me about your project</a>
+      <a class="detail-link text-link hero-email" href={`mailto:${siteContact.email}`}>Email me about your project</a>
     </LandingHero>
 
-    <div class="section-divider" aria-hidden="true"></div>
     <nav class="project-back-affordance" aria-label="Service navigation">
       <a href="/services/" class="project-back-link">Back to services</a>
     </nav>
     <section id="service-proof" class="section-inner feature-wrap" aria-labelledby="featured-title">
-      <a class="home-featured-proof-card service-feature" href={`/projects/${featured.slug}`}>
+      <a class="home-featured-proof-card service-feature" href={`/projects/${featured.slug}/`}>
         <header class="feature-header">
           <p class="home-proof-project-label">{featured.project.data.title}</p>
           <h2 id="featured-title" class="section-title">{featured.label}</h2>
         </header>
-        {thumbnail && <img class="feature-image" src={thumbnail} alt="" decoding="async" />}
+        {thumbnail && <img class="feature-image" {...await cardImage(thumbnail)} alt="" decoding="async" />}
         <div class="feature-story">
           <p>{featured.text}</p>
           <span class="detail-link">Read the {featured.project.data.title} case study</span>
@@ -76,30 +77,28 @@ const related = service.related.map((slug) => {
 
     {supporting.length > 0 && (
       <SectionShell id="more-work" title="More project work">
-        <div class="detail-columns">
-          {supporting.map(({ project, slug, text }) => (
-            <a class="home-service-card supporting-case" href={`/projects/${slug}`}>
-              <h3>{project.data.title}</h3>
-              <p>{text}</p>
-            </a>
+        <div class="project-related-grid">
+          {supporting.map(({ project, text }) => (
+            <WorkProjectCard project={project} related summary={text} />
           ))}
         </div>
       </SectionShell>
     )}
 
+    <div class="section-divider"></div>
     <nav class="section-inner related" aria-label="Related services">
       <h2>Related services</h2>
-      <div>{related.map(entry => <a class="detail-link" href={servicePath(entry.slug)}>{entry.heading}</a>)}</div>
+      <div>{related.map(entry => <a class="detail-link text-link" href={servicePath(entry.slug)}>{entry.heading}</a>)}</div>
     </nav>
     <div id="service-contact"><ContactSection note={`${service.contact} Employment inquiries are welcome too.`} /></div>
   </main>
 </BaseLayout>
 
 <style>
-  .detail-link { color: var(--color-accent); font-size: 14px; font-weight: 600; }
-  a.detail-link:is(:hover, :focus-visible) { color: var(--color-accent-hover); }
+  .detail-link { font-size: 14px; font-weight: 600; }
+  .feature-story .detail-link { color: var(--color-accent); }
   .hero-email { display: inline-flex; align-items: center; min-height: 40px; }
-  .feature-wrap { padding-block: clamp(24px, 4vw, 44px); }
+  .feature-wrap { padding-block: var(--section-space); }
   .service-feature {
     display: grid;
     grid-template-columns: 116px minmax(0, 64ch);
@@ -108,7 +107,6 @@ const related = service.related.map((slug) => {
     gap: 12px clamp(18px, 2.5vw, 28px);
     padding: clamp(22px, 3.5vw, 42px);
     text-align: left;
-    background: var(--surface-card);
   }
   .feature-header { grid-area: heading; align-self: end; }
   .feature-header p { margin-bottom: 8px; }
@@ -122,10 +120,7 @@ const related = service.related.map((slug) => {
   .detail-columns { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: clamp(18px, 3vw, 32px); text-align: center; }
   .detail-columns h3, .related h2 { font-size: 18px; line-height: 1.25; font-weight: 600; text-wrap: balance; }
   .detail-columns p { margin-top: 8px; }
-  .supporting-case { min-height: 0; justify-content: center; gap: 8px; padding: 18px 24px; }
-  .supporting-case p { margin-top: 0; }
-  .supporting-case:is(:hover, :focus-visible) h3 { color: var(--color-accent-hover); }
-  .related { text-align: center; padding-block: 20px 32px; }
+  .related { text-align: center; padding-block: var(--section-space); }
   .related div { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 24px; margin-top: 8px; }
   .related a { display: inline-flex; align-items: center; min-height: 44px; }
   @media (max-width: 700px) {

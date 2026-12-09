@@ -5,7 +5,7 @@
   "scripts": {
     "astro": "astro",
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/validate-release.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test:content": "tsx tests/content/content-integrity.test.ts",

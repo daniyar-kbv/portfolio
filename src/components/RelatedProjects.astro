@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import WorkProjectCard from './WorkProjectCard.astro';
 
 type ProjectEntry = CollectionEntry<'projects'>;
 
@@ -20,14 +21,7 @@ const { currentTitle, projects } = Astro.props as Props;
       </div>
 
       <div class="project-related-grid" aria-label={`Related case studies for ${currentTitle}`}>
-        {projects.map((project) => (
-          <a href={`/projects/${project.slug}`} class="project-related-card">
-            <span class="project-related-meta">{project.data.subtitle}</span>
-            <span class="project-related-title">{project.data.title}</span>
-            <span class="project-related-description">{project.data.description}</span>
-            <span class="project-related-link">View case study ›</span>
-          </a>
-        ))}
+        {projects.map((project) => <WorkProjectCard project={project} related />)}
       </div>
     </div>
   </section>

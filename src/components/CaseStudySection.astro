@@ -9,10 +9,6 @@ const { class: className = '' } = Astro.props as Props;
 <section class:list={['section-shell case-study-section', className]}>
   <div class="section-inner">
     <div class="case-study">
-      <h2 class="case-study-heading">Case study</h2>
-      <p class="case-study-description">
-        A closer look at the problem, implementation choices, and outcome.
-      </p>
       <div class="case-study-content">
         <slot />
       </div>

@@ -23,10 +23,21 @@
 }
 
 .section-inner--homepage {
-  padding-block: clamp(28px, 5vw, 48px) clamp(40px, 6vw, 64px);
+  padding-block: var(--section-space);
 }
 
-.section-divider {
+.project-detail > .section-shell ~ .section-shell {
+  position: relative;
+}
+
+.project-detail > .section-shell ~ .section-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.section-divider,
+.project-detail > .section-shell ~ .section-shell::before {
   width: min(var(--site-width), calc(100% - (var(--site-padding) * 2)));
   height: 1px;
   margin-inline: auto;
@@ -203,7 +214,4 @@
     text-align: center;
   }
 
-  .section-inner--homepage {
-    padding-block: 30px 46px;
-  }
 }

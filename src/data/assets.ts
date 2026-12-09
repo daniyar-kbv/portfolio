@@ -8,10 +8,10 @@ export const siteAssets = {
   seoImageHeight: 1986,
   seoImageType: 'image/png',
   logo: '/assets/logo/logo-horizontal.png',
-  profilePortrait: '/assets/profile/portrait.png',
+  profilePortrait: '/assets/profile/portrait.jpg',
   profilePortraitAlt: 'Portrait of Dan Kurman',
   icons: {
-    contact: '/assets/icons/contact-icon.png',
-    linkedin: '/assets/icons/linkedin-icon.png',
+    contact: '/assets/icons/contact-icon.webp',
+    linkedin: '/assets/icons/linkedin-icon.webp',
   },
 };

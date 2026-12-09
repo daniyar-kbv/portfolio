@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { navItems = headerNavItems } = Astro.props as Props;
-const useLocalContact = /^\/(services(?:\/[^/]+)?|work|about)\/?$/.test(Astro.url.pathname);
+const useLocalContact = /^\/(services(?:\/[^/]+)?|projects\/[^/]+|work|about)\/?$/.test(Astro.url.pathname);
 ---
 
 <header class="site-header-shell">
@@ -59,13 +59,15 @@ const useLocalContact = /^\/(services(?:\/[^/]+)?|work|about)\/?$/.test(Astro.ur
 <script>
   const navToggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
   const navMenu = document.querySelector<HTMLElement>('[data-nav-menu]');
-  const desktopQuery = window.matchMedia('(min-width: 901px)');
+  const mobileQuery = window.matchMedia('(max-width: 900px)');
 
   const setNavOpen = (isOpen: boolean) => {
     if (!navToggle || !navMenu) return;
 
     navToggle.setAttribute('aria-expanded', String(isOpen));
     navToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    navMenu.inert = !isOpen && mobileQuery.matches;
+    if (isOpen) navMenu.classList.add('has-opened');
     navMenu.classList.toggle('is-open', isOpen);
     document.documentElement.classList.toggle('site-nav-open', isOpen);
   };
@@ -87,9 +89,9 @@ const useLocalContact = /^\/(services(?:\/[^/]+)?|work|about)\/?$/.test(Astro.ur
     }
   });
 
-  desktopQuery.addEventListener('change', (event) => {
-    if (event.matches) {
-      setNavOpen(false);
-    }
+  setNavOpen(false);
+  mobileQuery.addEventListener('change', () => {
+    navMenu?.classList.remove('has-opened');
+    setNavOpen(false);
   });
 </script>

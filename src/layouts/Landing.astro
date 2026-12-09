@@ -1,9 +1,16 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import ContactSection from '../components/ContactSection.astro';
-const { heading, description, canonicalPath, centered = false } = Astro.props;
+interface Props {
+  heading: string;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  centered?: boolean;
+}
+const { heading, title, description, canonicalPath, centered = false } = Astro.props;
 ---
-<BaseLayout title={heading + ' | Dan Kurman'} description={description} canonicalPath={canonicalPath}>
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath}>
   <main id="content" class:list={[{ 'landing-centered': centered }]}>
     <slot name="intro">
       <header class="section-inner section-inner--homepage landing-intro"><p class="section-kicker">Dan Kurman</p><h1 class="section-title">{heading}</h1><p class="section-description">{description}</p></header>

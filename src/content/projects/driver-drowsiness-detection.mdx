@@ -2,6 +2,7 @@
 {
   "title": "Driver Drowsiness Detection",
   "slug": "driver-drowsiness-detection",
+  "relatedProjectSlugs": ["asl-recognition", "disaster-tweets"],
   "subtitle": "AI/ML · Computer Vision",
   "description": "YOLOv5-based detection of yawning and closed eyes with a deployed video-processing web demo.",
   "workCardSummary": "Our demo flagged yawns and prolonged eye closure in uploaded driving videos. I worked on the eye and mouth detection models and deployed the web app that returned the annotated video.",
@@ -18,6 +19,7 @@
     "Flask",
     "Docker"
   ],
+  "delivery": "Eye and mouth detection models and a deployed video-processing demo",
   "status": "Completed (academic project + demo)",
   "featured": false,
   "priority": 21,
@@ -42,6 +44,8 @@
     "/assets/projects/driver-drowsiness-detection/media-1.mov"
   ],
   "coverAlt": "Driver Drowsiness Detection banner",
+  "highlightsHeading": "Detecting closed eyes and yawns in video",
+  "relatedCardSummary": "I worked on the detection models and deployed a web app that marked possible signs of drowsiness in driving footage.",
   "highlights": [
     "Re-annotated face images to make eye detection work in full-face frames",
     "Chose YOLOv5 after recall/precision tradeoffs with Faster R-CNN",
@@ -100,14 +104,6 @@
 }
 ---
 
-## Quick facts
-
-- Role: ML Engineer (Computer Vision) + Backend/Deployment (demo web app)
-- Timeframe: Not specified
-- Platform: Web demo (video upload → processed output) + CV model inference
-- Status: Completed (academic project + demo)
-- Team: Team project
-
 ## Summary
 
 Built a driver drowsiness detection demo that localizes eyes and mouth cues on video, then triggers a warning after yawning and an alert after ~1 second of closed eyes. We iterated on dataset quality (re-annotation + augmentation), compared Faster R-CNN (Detectron2) vs YOLOv5, and shipped the best-performing pipeline behind a simple web UI.
@@ -115,6 +111,14 @@ Key highlights:
 - Re-annotated face images to make eye detection work in full-face frames
 - Chose YOLOv5 after recall/precision tradeoffs with Faster R-CNN
 - Deployed a Dockerized Flask app behind NGINX on GCP
+
+## Quick facts
+
+- Role: ML Engineer (Computer Vision) + Backend/Deployment (demo web app)
+- Timeframe: Not specified
+- Platform: Web demo (video upload → processed output) + CV model inference
+- Status: Completed (academic project + demo)
+- Team: Team project
 
 ## Problem
 

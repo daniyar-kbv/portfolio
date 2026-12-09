@@ -29,6 +29,11 @@
 .home-featured-proof-card,
 .home-compact-proof-card {
   overflow: hidden;
+}
+
+.home-service-card,
+.home-featured-proof-card,
+.home-compact-proof-card {
   transition:
     transform 160ms ease;
 }
