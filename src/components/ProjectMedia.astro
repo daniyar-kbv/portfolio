@@ -47,14 +47,15 @@ const firstBannerType = firstBanner ? getRenderableMediaType(firstBanner) : 'ima
             {renderBanners.map(async (renderBanner, index) => {
               const bannerLabel = hasMultipleBanners ? getBannerLabel(renderBanner, index) : 'banner';
               const alt = `${title} ${bannerLabel}`;
+              const caption = captions[renderBanner];
+              const openLabel = `Open ${alt} fullscreen`;
               const mediaType = getRenderableMediaType(renderBanner);
 
               return (
                 <button
                   type="button"
-                  class:list={['project-banner-button', captions[renderBanner] && 'project-banner-button--captioned']}
-                  aria-label={`Open ${alt} fullscreen`}
-                  aria-describedby={captions[renderBanner] ? `banner-caption-${index}` : undefined}
+                  class:list={['project-banner-button', caption && 'project-banner-button--captioned']}
+                  aria-label={caption ? `${caption} ${openLabel}` : openLabel}
                   aria-hidden={index === 0 ? undefined : 'true'}
                   tabindex={index === 0 ? undefined : '-1'}
                   data-lightbox-open
@@ -83,7 +84,7 @@ const firstBannerType = firstBanner ? getRenderableMediaType(firstBanner) : 'ima
                       data-banner-media
                     />
                   )}
-                  {captions[renderBanner] && <span class="project-banner-caption" id={`banner-caption-${index}`}>{captions[renderBanner]}</span>}
+                  {caption && <span class="project-banner-caption">{caption}</span>}
                   <span class="project-banner-expand-icon" aria-hidden="true">
                     <Maximize2 class="h-5 w-5" />
                   </span>

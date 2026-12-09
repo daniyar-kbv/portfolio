@@ -56,7 +56,7 @@ function getOutcomeHeadline(project: ProjectEntry) {
 
       return (
         <article class="home-featured-proof-card">
-          <a href={`/projects/${project.slug}/`} class="home-featured-proof-link" aria-label={`Open ${project.data.title} project`}>
+          <a href={`/projects/${project.slug}/`} class="home-featured-proof-link">
             <header class="home-featured-proof-heading">
               <p class="home-proof-project-label">{project.data.title}</p>
               <h3>{getOutcomeHeadline(project)}</h3>

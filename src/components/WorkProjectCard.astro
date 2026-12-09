@@ -17,7 +17,7 @@ if (!summary) throw new Error(`Missing card summary for ${project.slug}`);
 ---
 
 <article class="project-card">
-  <a class="work-card" href={`/projects/${project.slug}/`} aria-label={`Open ${title} project`}>
+  <a class="work-card" href={`/projects/${project.slug}/`}>
     <header>
       <h3 class="project-card-title">{title}</h3>
       {!related && <p class="project-card-kicker">{workCardSubtitle ?? subtitle}</p>}
