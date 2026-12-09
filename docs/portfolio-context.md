@@ -88,6 +88,7 @@ This file captures project knowledge and decisions that should survive across ch
 - Project screenshot/banner lightbox behavior enters through `src/scripts/project-lightbox.ts`, which delegates to focused modules in `src/scripts/project-media/`, and must stay keyboard accessible.
   In a zoomed still image, arrow keys pan toward the corresponding edge. Reset zoom recenters the image.
 - Project walkthrough galleries stay on the selected slide until the visitor swipes or uses the arrows or dots. Opening a slide loads its fullscreen media. Reduced motion disables automatic video playback.
+- `resolveProjectGallery` in `src/lib/projects.ts` selects the hero, video poster and ordered walkthrough slides together. When a project omits the gallery or supplies an empty list, its image or thumbnail supplies a single slide. Opting out hides the walkthrough and uses the site hero.
 - The `Case study` label is a normal-case section heading, not the old uppercase eyebrow.
 
 ## Content Architecture

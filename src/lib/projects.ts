@@ -1,6 +1,7 @@
 import type { CollectionEntry } from 'astro:content';
 import type { ProjectCategory } from '../data/project-taxonomy';
-import { isRenderableMediaRef } from './media';
+import { siteAssets } from '../data/assets';
+import { getRenderableMediaType, isRenderableMediaRef } from './media';
 
 export type ProjectEntry = CollectionEntry<'projects'>;
 
@@ -68,25 +69,40 @@ export function selectProjectCardImage(project: ProjectEntry): string | null {
   return isRenderableMediaRef(candidate) ? candidate : null;
 }
 
-export function selectProjectMediaBanner(project: ProjectEntry): string | null {
-  return selectProjectMediaBanners(project)[0] ?? null;
+export interface GallerySlide {
+  src: string;
+  type: 'image' | 'video';
+  caption?: string;
+  label: string;
 }
 
-export function selectProjectMediaBanners(project: ProjectEntry): string[] {
-  if (!project.data.showMediaBanner) {
-    return [];
-  }
+function getBannerLabel(src: string, index: number) {
+  const lowerSrc = src.toLowerCase();
 
-  const candidates =
-    project.data.banners && project.data.banners.length > 0
-      ? project.data.banners
-      : [project.data.image || project.data.thumbnail];
+  if (lowerSrc.includes('demo')) return 'demo video';
+  if (lowerSrc.includes('mobile')) return 'mobile banner';
+  if (lowerSrc.includes('web')) return 'web banner';
+  if (lowerSrc.includes('telegram') || lowerSrc.includes('bot')) return 'Telegram bot banner';
 
-  return candidates.filter((candidate): candidate is string => isRenderableMediaRef(candidate));
+  return `banner ${index + 1}`;
 }
 
-export function shouldRenderProjectMedia(project: ProjectEntry): boolean {
-  return selectProjectMediaBanners(project).length > 0;
+export function resolveProjectGallery({ data }: ProjectEntry) {
+  const candidates = data.banners?.length ? data.banners : [data.image || data.thumbnail];
+  const sources = data.showMediaBanner
+    ? candidates.filter((src): src is string => isRenderableMediaRef(src))
+    : [];
+  const slides: GallerySlide[] = sources.map((src, index) => ({
+    src,
+    type: getRenderableMediaType(src),
+    caption: data.bannerCaptions?.[src],
+    label: sources.length > 1 ? getBannerLabel(src, index) : 'banner',
+  }));
+  const hero = slides[0] ?? { type: 'image' as const, src: siteAssets.heroImage };
+  const poster = hero.type === 'video'
+    ? slides.find(slide => slide.type === 'image')?.src ?? siteAssets.heroImage
+    : undefined;
+  return { slides, hero, poster };
 }
 
 export function shouldRenderProjectLinks(project: ProjectEntry): boolean {

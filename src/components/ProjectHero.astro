@@ -1,12 +1,11 @@
 ---
-import { getRenderableMediaType } from '../lib/media';
+import type { GallerySlide } from '../lib/projects';
 import { bannerImage } from '../lib/responsive-images';
-import { siteAssets } from '../data/assets';
 
 interface Props {
   title: string;
   description: string;
-  banner?: string | null;
+  banner: Pick<GallerySlide, 'src' | 'type'>;
   poster?: string | null;
   bannerAlt?: string;
 }
@@ -19,15 +18,14 @@ const {
   bannerAlt = `${title} banner`,
 } = Astro.props as Props;
 
-const bannerType = getRenderableMediaType(banner);
-const still = bannerType === 'video' ? await bannerImage(poster || siteAssets.heroImage) : undefined;
+const still = poster ? await bannerImage(poster) : undefined;
 ---
 
 <section class="project-hero" data-parallax-hero data-parallax-travel="56">
   <div class="parallax-frame">
-    {banner && bannerType === 'video' && (
+    {banner.type === 'video' && (
       <video
-        src={banner}
+        src={banner.src}
         aria-label={bannerAlt}
         muted
         loop
@@ -38,9 +36,9 @@ const still = bannerType === 'video' ? await bannerImage(poster || siteAssets.he
         data-parallax-image
       />
     )}
-    {banner && bannerType === 'image' && (
+    {banner.type === 'image' && (
       <img
-        {...await bannerImage(banner)}
+        {...await bannerImage(banner.src)}
         alt={bannerAlt}
         width="1512"
         height="156"

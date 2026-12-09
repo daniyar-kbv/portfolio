@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   createProjectLookup,
-  selectProjectCardImage, selectProjectMediaBanner, selectProjectMediaBanners, selectRelatedProjects,
-  shouldRenderProjectLinks, shouldRenderProjectMedia, type ProjectEntry,
+  selectProjectCardImage, resolveProjectGallery, selectRelatedProjects,
+  shouldRenderProjectLinks, type ProjectEntry,
 } from '../../src/lib/projects';
 import { isRenderableMediaRef, getRenderableMediaType } from '../../src/lib/media';
+import { siteAssets } from '../../src/data/assets';
 import { absoluteUrl } from '../../src/lib/seo';
 
 function project(slug: string, overrides: Partial<ProjectEntry['data']> = {}): ProjectEntry {
@@ -51,13 +52,24 @@ test('project cards prefer thumbnails, then banners, then the first screenshot',
 
 test('walkthroughs honor opt-out, alternate media, explicit order and legacy-only records', () => {
   const fallback = { showMediaBanner: true, thumbnail: '/assets/thumb.png' };
-  const p = project('p', { ...fallback, banners: ['wix:image://old', '/assets/one.png', '/assets/two.mp4'] });
-  assert.deepEqual(selectProjectMediaBanners(p), ['/assets/one.png', '/assets/two.mp4']);
-  assert.equal(selectProjectMediaBanner(p), '/assets/one.png');
-  assert.equal(selectProjectMediaBanner(project('p', fallback)), '/assets/thumb.png');
-  assert.equal(selectProjectMediaBanner(project('p', { ...fallback, image: '/assets/image.png' })), '/assets/image.png');
-  assert.equal(shouldRenderProjectMedia(project('p', { ...fallback, showMediaBanner: false })), false);
-  assert.equal(shouldRenderProjectMedia(project('p', { ...fallback, banners: ['wix:image://old'] })), false);
+  const video = '/assets/demo.mp4';
+  const image = '/assets/one.png';
+  const p = project('p', { ...fallback, banners: ['wix:image://old', video, image], bannerCaptions: { [image]: 'Still frame' } });
+  const gallery = resolveProjectGallery(p);
+  assert.deepEqual(gallery.slides.map(({ src, type, caption }) => [src, type, caption]), [
+    [video, 'video', undefined], [image, 'image', 'Still frame'],
+  ]);
+  assert.equal(gallery.hero, gallery.slides[0]);
+  assert.equal(gallery.poster, image);
+  const resolve = (data: Partial<ProjectEntry['data']>) => resolveProjectGallery(project('p', { ...fallback, ...data }));
+  assert.equal(resolve({ banners: [] }).hero.src, '/assets/thumb.png');
+  assert.equal(resolve({ image }).hero.src, image);
+  for (const data of [{ showMediaBanner: false }, { banners: ['wix:image://old'] }]) {
+    const empty = resolve(data);
+    assert.deepEqual(empty.slides, []);
+    assert.equal(empty.hero.src, siteAssets.heroImage);
+  }
+  assert.equal(resolve({ banners: [video] }).poster, siteAssets.heroImage);
   assert.equal(shouldRenderProjectLinks(p), false);
   assert.equal(shouldRenderProjectLinks(project('p', { links: [{ type: 'Website', label: 'Demo', url: 'https://example.org' }] })), true);
 });

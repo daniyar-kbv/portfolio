@@ -1,36 +1,18 @@
 ---
 import { ChevronLeft, ChevronRight, Maximize2, RotateCcw, X, ZoomIn, ZoomOut } from '@lucide/astro';
-import { getRenderableMediaType, isRenderableMediaRef } from '../lib/media';
+import type { GallerySlide } from '../lib/projects';
 import { bannerImage } from '../lib/responsive-images';
 
 interface Props {
   title: string;
-  banner?: string | null;
-  banners?: string[];
-  captions?: Record<string, string>;
+  slides: GallerySlide[];
 }
 
-const { title, banner = null, banners = [], captions = {} } = Astro.props as Props;
-const bannerCandidates = banners.length > 0 ? banners : [banner];
-const renderBanners = bannerCandidates.filter((candidate): candidate is string => isRenderableMediaRef(candidate));
-const hasMultipleBanners = renderBanners.length > 1;
-
-function getBannerLabel(src: string, index: number) {
-  const lowerSrc = src.toLowerCase();
-
-  if (lowerSrc.includes('demo')) return 'demo video';
-  if (lowerSrc.includes('mobile')) return 'mobile banner';
-  if (lowerSrc.includes('web')) return 'web banner';
-  if (lowerSrc.includes('telegram') || lowerSrc.includes('bot')) return 'Telegram bot banner';
-
-  return `banner ${index + 1}`;
-}
-
-const firstBanner = renderBanners[0];
-const firstBannerType = firstBanner ? getRenderableMediaType(firstBanner) : 'image';
+const { title, slides } = Astro.props;
+const hasMultipleBanners = slides.length > 1;
 ---
 
-{renderBanners.length > 0 && (
+{slides.length > 0 && (
   <section class="section-shell project-media-section">
     <div class="section-inner" data-project-lightbox>
       <div class="project-section-heading">
@@ -44,12 +26,9 @@ const firstBannerType = firstBanner ? getRenderableMediaType(firstBanner) : 'ima
       >
         <div class="project-banner-viewport" data-banner-viewport>
           <div class="project-banner-track" data-banner-track>
-            {renderBanners.map(async (renderBanner, index) => {
-              const bannerLabel = hasMultipleBanners ? getBannerLabel(renderBanner, index) : 'banner';
-              const alt = `${title} ${bannerLabel}`;
-              const caption = captions[renderBanner];
+            {slides.map(async ({ src, type, caption, label }, index) => {
+              const alt = `${title} ${label}`;
               const openLabel = `Open ${alt} fullscreen`;
-              const mediaType = getRenderableMediaType(renderBanner);
 
               return (
                 <button
@@ -61,11 +40,11 @@ const firstBannerType = firstBanner ? getRenderableMediaType(firstBanner) : 'ima
                   data-lightbox-open
                   data-banner-slide
                   data-banner-index={index}
-                  data-banner-type={mediaType}
+                  data-banner-type={type}
                 >
-                  {mediaType === 'video' ? (
+                  {type === 'video' ? (
                     <video
-                      src={renderBanner}
+                      src={src}
                       muted
                       loop
                       playsinline
@@ -75,8 +54,8 @@ const firstBannerType = firstBanner ? getRenderableMediaType(firstBanner) : 'ima
                     />
                   ) : (
                     <img
-                      {...await bannerImage(renderBanner)}
-                      data-original-src={renderBanner}
+                      {...await bannerImage(src)}
+                      data-original-src={src}
                       alt={alt}
                       loading={index === 0 ? 'eager' : 'lazy'}
                       decoding="async"
@@ -113,14 +92,12 @@ const firstBannerType = firstBanner ? getRenderableMediaType(firstBanner) : 'ima
               <ChevronRight class="h-5 w-5" aria-hidden="true" />
             </button>
             <div class="project-banner-dots" aria-label={`${title} banner slides`}>
-              {renderBanners.map((renderBanner, index) => {
-                const bannerLabel = getBannerLabel(renderBanner, index);
-
+              {slides.map(({ label }, index) => {
                 return (
                   <button
                     type="button"
                     class="project-banner-dot"
-                    aria-label={`Show ${title} ${bannerLabel}`}
+                    aria-label={`Show ${title} ${label}`}
                     aria-current={index === 0 ? 'true' : 'false'}
                     data-banner-dot
                     data-banner-index={index}
@@ -168,12 +145,12 @@ const firstBannerType = firstBanner ? getRenderableMediaType(firstBanner) : 'ima
         </div>
         <div class="project-lightbox-stage" data-lightbox-stage>
           <img
-            alt={`${title} ${hasMultipleBanners ? getBannerLabel(renderBanners[0], 0) : 'banner'}`}
+            alt={`${title} ${slides[0].label}`}
             decoding="async"
             class="project-lightbox-image"
             draggable="false"
             data-lightbox-image
-            hidden={firstBannerType === 'video'}
+            hidden={slides[0].type === 'video'}
           />
           <video
             class="project-lightbox-video"
@@ -181,7 +158,7 @@ const firstBannerType = firstBanner ? getRenderableMediaType(firstBanner) : 'ima
             playsinline
             preload="metadata"
             data-lightbox-video
-            hidden={firstBannerType !== 'video'}
+            hidden={slides[0].type !== 'video'}
           />
         </div>
       </dialog>

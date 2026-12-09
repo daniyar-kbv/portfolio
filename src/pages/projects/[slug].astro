@@ -9,14 +9,12 @@ import CaseStudySection from '../../components/CaseStudySection.astro';
 import ContactSection from '../../components/ContactSection.astro';
 import RelatedProjects from '../../components/RelatedProjects.astro';
 import { siteAssets } from '../../data/assets';
-import { getRenderableMediaType } from '../../lib/media';
 import { originalImageMetadata } from '../../lib/responsive-images';
 import { homepageHero } from '../../data/homepage';
 import {
   selectRelatedProjects,
-  selectProjectMediaBanners,
+  resolveProjectGallery,
   shouldRenderProjectLinks,
-  shouldRenderProjectMedia,
   sortProjectsByPriority,
 } from '../../lib/projects';
 import { absoluteUrl, buildProjectStructuredData, formatProjectSeoTitle } from '../../lib/seo';
@@ -33,13 +31,11 @@ const { project, projects } = Astro.props;
 const { data } = project;
 const { Content } = await project.render();
 
-const mediaBanners = selectProjectMediaBanners(project);
-const hasMediaSection = shouldRenderProjectMedia(project);
+const { slides, hero, poster } = resolveProjectGallery(project);
 const hasLinksSection = shouldRenderProjectLinks(project);
 const seoImage = data.thumbnail || siteAssets.seoImage;
 const thumbnail = data.thumbnail ? await originalImageMetadata(data.thumbnail) : undefined;
-const heroMedia = mediaBanners[0] ?? siteAssets.heroImage;
-const heroMediaAlt = mediaBanners[0] ? `${data.title} product visual` : homepageHero.bannerAlt;
+const heroMediaAlt = slides.length ? `${data.title} product visual` : homepageHero.bannerAlt;
 const projectSeoTitle = formatProjectSeoTitle(project);
 const canonicalPath = `/projects/${project.slug}/`;
 const canonicalUrl = absoluteUrl(canonicalPath, Astro.site);
@@ -71,8 +67,8 @@ const relatedProjects = selectRelatedProjects(project, projects);
     <ProjectHero
       title={data.title}
       description={data.heroIntroduction ?? data.workCardSummary ?? data.description}
-      banner={heroMedia}
-      poster={mediaBanners.find(media => getRenderableMediaType(media) === 'image')}
+      banner={hero}
+      poster={poster}
       bannerAlt={heroMediaAlt}
     />
 
@@ -84,7 +80,7 @@ const relatedProjects = selectRelatedProjects(project, projects);
       <Content />
     </CaseStudySection>
 
-    {hasMediaSection && <ProjectMedia title={data.title} banners={mediaBanners} captions={data.bannerCaptions} />}
+    <ProjectMedia title={data.title} slides={slides} />
 
     <ProjectSummary role={data.role} delivery={data.delivery} stack={data.stack} highlightsHeading={data.highlightsHeading} highlights={data.highlights} />
     {hasLinksSection && <ProjectLinks links={data.links} />}
