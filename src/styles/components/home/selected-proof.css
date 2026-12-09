@@ -144,7 +144,7 @@
   filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.16));
 }
 
-.home-explore-grid {
+.home-two-column-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -161,10 +161,6 @@
   .home-featured-proof-copy {
     gap: 0;
   }
-}
-
-:is(.home-explore-grid a, a.home-service-card) h3 {
-  color: var(--color-accent);
 }
 
 :is(.home-explore-grid a, a.home-service-card):is(:hover, :focus-visible) h3 {

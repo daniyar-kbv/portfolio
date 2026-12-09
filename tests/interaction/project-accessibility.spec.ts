@@ -17,13 +17,13 @@ test('service pages remain readable and reachable across screen sizes', async ({
   }
 });
 
-test('homepage service cards link to the three directory sections', async ({ page }) => {
+test('homepage service cards link directly to four service pages', async ({ page }) => {
   await page.goto('/#services');
   const links = page.locator('#services a');
-  const sections = ['mobile-app-development', 'mobile-backend-api-integration', 'ai-mobile-app-integration'];
-  await expect(links).toHaveCount(sections.length);
-  for (const [index, section] of sections.entries()) {
-    await expect(links.nth(index)).toHaveAttribute('href', `/services/#${section}`);
+  const slugs = ['mobile-app-development', 'mobile-backend-api-integration', 'ai-mobile-app-integration', 'workflow-automation'];
+  await expect(links).toHaveCount(slugs.length);
+  for (const [index, slug] of slugs.entries()) {
+    await expect(links.nth(index)).toHaveAttribute('href', servicePath(slug));
   }
 });
 

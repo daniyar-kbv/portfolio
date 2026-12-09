@@ -27,8 +27,8 @@ export const homepageHero = {
       variant: 'primary' as const,
     },
     {
-      label: 'View selected work',
-      href: '#selected-work',
+      label: 'About & Experience',
+      href: '/about/',
       variant: 'secondary' as const,
     },
   ],
@@ -71,6 +71,15 @@ export type ServiceArea = (typeof serviceAreas)[number];
 
 export const featuredProofSlugs = ['uniclub', 'blackville', 'mountainxperience-tracking'] as const;
 export const compactProofSlugs = ['kalyan-studio-apps', 'airbafresh', 'slackless'] as const;
+// Describe only details the thumbnail adds to the adjacent project story.
+export const homepageThumbnailAlt: Record<string, string> = {
+  uniclub: '',
+  blackville: 'Product grid with furniture and clothing, category filters, and a shopping cart.',
+  'mountainxperience-tracking': 'A satellite map shows a recorded route and three labeled positions.',
+  'kalyan-studio-apps': 'Music player with tempo controls and a metronome.',
+  airbafresh: 'Grocery catalog with bread prices and a quantity selector for each item.',
+  slackless: 'Screen time summary showing time spent in each app against a daily limit.',
+};
 export const projectOutcomeCopy: Record<string,string> = {
   'kalyan-studio-apps': 'Musicians could preview the Heritage Collection recordings before buying them and keep access to the music they already owned.',
   airbafresh: "A shopper's delivery address determined which warehouse supplied the groceries they could order.",

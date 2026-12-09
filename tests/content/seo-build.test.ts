@@ -81,8 +81,15 @@ function assertHomepageSeo(html: string) {
   expectIncludes(scope, html, 'Open to contract work and employment.</p>', 'hero availability line is missing');
   expectIncludes(scope, html, 'Native iOS is my deepest specialty.', 'native specialization is missing');
   const serviceCards = html.match(/<section id="services"[\s\S]*?<\/section>/)?.[0] || '';
-  for (const slug of ['mobile-app-development', 'mobile-backend-api-integration', 'ai-mobile-app-integration']) {
-    expectIncludes(scope, serviceCards, `href="/services/#${slug}"`, 'missing homepage service directory link');
+  for (const slug of ['mobile-app-development', 'mobile-backend-api-integration', 'ai-mobile-app-integration', 'workflow-automation']) {
+    expectIncludes(scope, serviceCards, `href="${servicePath(slug)}"`, `missing homepage link to ${slug}`);
+  }
+  const hero = html.match(/<section class="home-hero"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+  expectIncludes(scope, hero, 'href="/about/"', 'missing hero link to About & Experience');
+  const selectedWork = html.match(/<section id="selected-work"[\s\S]*?<\/section>/)?.[0] || '';
+  for (const [image] of selectedWork.matchAll(/<img\b[^>]*>/g)) {
+    const alt = image.match(/\salt(?:="([^"]*)")?(?=[\s>])/);
+    if (!alt || /\.(png|jpe?g|webp)\b/i.test(alt[1] ?? '')) addFailure(scope, 'selected-work thumbnail has missing or filename alt text');
   }
   expectIncludes(scope, html, 'href="/assets/favicon/favicon-32.png" type="image/png" sizes="32x32"', '32px favicon link is missing');
   expectIncludes(scope, html, 'href="/assets/favicon/favicon-96.png" type="image/png" sizes="96x96"', '96px favicon link is missing');
