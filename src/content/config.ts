@@ -18,6 +18,7 @@ const projects = defineCollection({
     subtitle: z.string(),
     description: z.string(),
     workCardSummary: z.string().optional(),
+    workCardSubtitle: z.string().optional(),
     category: z.enum(projectCategories),
     typeTags: z.array(z.string()),
     techTags: z.array(z.string()),

@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, subtitle, workCardSummary, category, techTags } = project.data;
+const { title, subtitle, workCardSubtitle, workCardSummary, category, techTags } = project.data;
 const image = category !== 'AI' && selectProjectCardImage(project);
 if (!workCardSummary) throw new Error(`Missing Work card summary for ${project.slug}`);
 ---
@@ -16,7 +16,7 @@ if (!workCardSummary) throw new Error(`Missing Work card summary for ${project.s
   <a class="work-card" href={`/projects/${project.slug}`} aria-label={`Open ${title} project`}>
     <header>
       <h3 class="project-card-title">{title}</h3>
-      <p class="project-card-kicker">{subtitle}</p>
+      <p class="project-card-kicker">{workCardSubtitle ?? subtitle}</p>
     </header>
     {image && <img class="work-image" src={image} alt="" loading="lazy" decoding="async" />}
     <p class="project-card-description work-card-summary">{workCardSummary}</p>

@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { navItems = headerNavItems } = Astro.props as Props;
-const isServicesDirectory = /^\/services\/?$/.test(Astro.url.pathname);
+const useLocalContact = /^\/(services|work)\/?$/.test(Astro.url.pathname);
 ---
 
 <header class="site-header-shell">
@@ -45,7 +45,7 @@ const isServicesDirectory = /^\/services\/?$/.test(Astro.url.pathname);
     <nav id="site-primary-navigation" aria-label="Primary" class="site-nav" data-nav-menu>
       {navItems.map((item) => (
         <a
-          href={isServicesDirectory && item.href === '/#contact' ? '#contact' : item.href}
+          href={useLocalContact && item.href === '/#contact' ? '#contact' : item.href}
           class="site-nav-link"
         >
           {item.label}
