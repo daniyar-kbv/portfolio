@@ -6,7 +6,7 @@ import SectionShell from '../components/SectionShell.astro';
 import SelectedProofSection from '../components/SelectedProofSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { siteAssets } from '../data/assets';
-import { servicePath } from '../data/services';
+import { serviceListings, servicePath } from '../data/services';
 import {
   compactProofSlugs,
   featuredProofSlugs,
@@ -84,15 +84,10 @@ const homepageStructuredData = buildHomepageStructuredData({
     </SectionShell>
     <SectionShell id="services" title="Services">
       <div class="home-compact-proof-grid home-two-column-grid">
-        {[
-          ['Mobile product development', 'Build an iOS or Android app from the first design through store submission.', 'iphone.gen3', 'mobile-app-development'],
-          ['Backend & API integration', 'Connect your app to the accounts, data, and payments it depends on.', 'server.rack', 'mobile-backend-api-integration'],
-          ['Mobile AI features', 'Turn a keyword or photo into a result people can use inside your app.', 'wand.and.sparkles', 'ai-mobile-app-integration'],
-          ['Standalone workflow automation', 'Collect missing details and send customer inquiries to your team’s CRM.', 'wrench.and.screwdriver', 'workflow-automation'],
-        ].map(([title, description, icon, slug]) => (
+        {serviceListings.map(({ title, homeDescription, icon, slug }) => (
           <a class="home-compact-proof-card home-service-card" href={servicePath(slug)}>
             <span class="home-service-glyph" aria-hidden="true"><span class="home-service-glyph-symbol" style={`--service-symbol-url:url('/assets/sf-symbols/${icon}.svg')`}></span></span>
-            <div class="home-service-copy"><h3>{title}</h3><p>{description}</p></div>
+            <div class="home-service-copy"><h3>{title}</h3><p>{homeDescription}</p></div>
           </a>
         ))}
       </div>

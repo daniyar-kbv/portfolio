@@ -4,10 +4,19 @@ export const serviceIconNames = [
 ] as const;
 
 export type ServiceIcon = (typeof serviceIconNames)[number];
+type ServiceListing = {
+  title: string;
+  directoryTitle?: string;
+  homeDescription: string;
+  directoryDescription: string;
+  project: { name: string; slug: string; detail: string };
+};
+
 export type Service = {
   slug: string;
   title: string;
   icon: ServiceIcon;
+  listing?: ServiceListing;
   featured?: boolean;
   summary: string;
   seoTitle: string;
@@ -27,7 +36,14 @@ export const services: Service[] = [
   {
     slug: 'mobile-app-development',
     title: 'Mobile app development for iOS and Android',
-    icon: 'checkmark.seal',
+    icon: 'iphone.gen3',
+    listing: {
+      title: 'Mobile product development',
+      directoryTitle: 'Mobile product development for iOS and Android',
+      homeDescription: 'Build an iOS or Android app from the first design through store submission.',
+      directoryDescription: 'I can take a product from requirements and UX/UI design through implementation, testing, and submission to the App Store and Google Play.',
+      project: { name: 'UniClub', slug: 'uniclub', detail: 'I built the iOS and Android app parents used to find classes and request a booking.' },
+    },
     featured: true,
     summary: 'Build and maintain the whole mobile product, from app UI and backend APIs to payments, release, and production support.',
     seoTitle: 'Mobile App Development & Product Delivery | Dan Kurman',
@@ -121,6 +137,13 @@ export const services: Service[] = [
     slug: 'mobile-backend-api-integration',
     title: 'Mobile backend & API integration',
     icon: 'server.rack',
+    listing: {
+      title: 'Backend & API integration',
+      directoryTitle: 'Backend development and API integration',
+      homeDescription: 'Connect your app to the accounts, data, and payments it depends on.',
+      directoryDescription: 'I build the services behind mobile products and connect existing APIs to the screens that depend on them.',
+      project: { name: 'Blackville', slug: 'blackville', detail: 'I rebuilt checkout in the iOS app and moved Stripe payment verification to the PHP backend.' },
+    },
     summary: 'Connect mobile apps to backend services, REST APIs, notifications, analytics, and cloud workflows, with reliable state across the system.',
     seoTitle: 'Mobile Backend & API Integration | Dan Kurman',
     description: 'Connect mobile apps with Firebase, REST APIs, and backend workflows. Dan Kurman handles app/server integration, notifications, payments, and data consistency.',
@@ -144,6 +167,12 @@ export const services: Service[] = [
     slug: 'ai-mobile-app-integration',
     title: 'AI feature integration',
     icon: 'wand.and.sparkles',
+    listing: {
+      title: 'Mobile AI features',
+      homeDescription: 'Turn a keyword or photo into a result people can use inside your app.',
+      directoryDescription: 'I connect AI models to mobile apps and build the screens where people enter a prompt, review a result, and use it.',
+      project: { name: 'HashtagGenerator', slug: 'hashtaggenerator', detail: 'I built the iPhone app that turned a keyword or photo into hashtags and let users buy more credits.' },
+    },
     summary: 'Turn AI APIs into useful mobile features with native UX, backend integration, saved results, usage limits, payments, and clear failure handling.',
     seoTitle: 'AI Feature Integration for Mobile Apps | Dan Kurman',
     description: 'Add API-powered AI features to a mobile app with native UX, saved results, usage limits, and monetization. See Dan Kurman’s integration and supporting app work.',
@@ -161,7 +190,15 @@ export const services: Service[] = [
     contact: "Tell me what people will give the feature and what they should be able to do with the result.",
   },
   {
-    slug: 'workflow-automation', title: 'Workflow automation', icon: 'server.rack',
+    slug: 'workflow-automation',
+    title: 'Workflow automation',
+    icon: 'wrench.and.screwdriver',
+    listing: {
+      title: 'Standalone workflow automation',
+      homeDescription: 'Collect missing details and send customer inquiries to your team’s CRM.',
+      directoryDescription: 'I automate the steps between a customer’s message and the software your team uses to follow up.',
+      project: { name: 'Kaztour', slug: 'kaz-tour-telegram-bot', detail: 'I built a Telegram bot that asked travelers for missing trip details and sent booking inquiries to Bitrix24.' },
+    },
     summary: 'Connect conversations, business rules, and CRM records.',
     seoTitle: 'Workflow Automation and CRM Integration | Dan Kurman',
     description: 'Turn customer messages into structured inquiries for your team. See how I connected Telegram intake, voice transcription, and Bitrix24 for Kaztour.',
@@ -180,3 +217,7 @@ export const services: Service[] = [
     contact: "Tell me which manual handoff takes time and what the person receiving it needs.",
   },
 ];
+
+export const serviceListings = services.flatMap(({ slug, icon, listing }) =>
+  listing ? [{ slug, icon, ...listing }] : []
+);

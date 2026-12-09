@@ -1,38 +1,7 @@
 ---
 import Landing from '../../layouts/Landing.astro';
 import LandingHero from '../../components/LandingHero.astro';
-import { servicePath } from '../../data/services';
-
-const cards = [
-  {
-    title: 'Mobile product development for iOS and Android',
-    slug: 'mobile-app-development',
-    icon: 'iphone.gen3',
-    description: 'I can take a product from requirements and UX/UI design through implementation, testing, and submission to the App Store and Google Play.',
-    project: { name: 'UniClub', slug: 'uniclub', detail: 'I built the iOS and Android app parents used to find classes and request a booking.' },
-  },
-  {
-    title: 'Backend development and API integration',
-    slug: 'mobile-backend-api-integration',
-    icon: 'server.rack',
-    description: 'I build the services behind mobile products and connect existing APIs to the screens that depend on them.',
-    project: { name: 'Blackville', slug: 'blackville', detail: 'I rebuilt checkout in the iOS app and moved Stripe payment verification to the PHP backend.' },
-  },
-  {
-    title: 'Mobile AI features',
-    slug: 'ai-mobile-app-integration',
-    icon: 'wand.and.sparkles',
-    description: 'I connect AI models to mobile apps and build the screens where people enter a prompt, review a result, and use it.',
-    project: { name: 'HashtagGenerator', slug: 'hashtaggenerator', detail: 'I built the iPhone app that turned a keyword or photo into hashtags and let users buy more credits.' },
-  },
-  {
-    title: 'Standalone workflow automation',
-    slug: 'workflow-automation',
-    icon: 'wrench.and.screwdriver',
-    description: 'I automate the steps between a customer’s message and the software your team uses to follow up.',
-    project: { name: 'Kaztour', slug: 'kaz-tour-telegram-bot', detail: 'I built a Telegram bot that asked travelers for missing trip details and sent booking inquiries to Bitrix24.' },
-  },
-];
+import { serviceListings, servicePath } from '../../data/services';
 
 const specialties = [
   ['Native iOS development', 'ios-app-development'],
@@ -47,13 +16,13 @@ const specialties = [
     introduction="I build mobile apps for iOS and Android, with native iOS as my deepest specialty. I can take a product from design through release or join your team to build a feature, connect a backend, or automate a workflow."
   />
   <div class="section-inner service-panels">
-    {cards.map(({ title, slug, icon, description, project }) => (
+    {serviceListings.map(({ title, directoryTitle, slug, icon, directoryDescription, project }) => (
       <section id={slug} class="home-service-card service-panel">
         <span class="home-service-glyph" aria-hidden="true">
           <span class="home-service-glyph-symbol" style={`--service-symbol-url: url('/assets/sf-symbols/${icon}.svg')`}></span>
         </span>
-        <h2><a href={servicePath(slug)}>{title}</a></h2>
-        <p>{description}</p>
+        <h2><a href={servicePath(slug)}>{directoryTitle ?? title}</a></h2>
+        <p>{directoryDescription}</p>
         <div class="project-example">
           <a class="text-link" href={`/projects/${project.slug}/`}>{project.name}</a>
           <span>{project.detail}</span>
