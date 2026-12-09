@@ -68,13 +68,13 @@ const homepageStructuredData = buildHomepageStructuredData({
     />
     <SectionShell id="projects" title="Explore my work">
       <div class="home-compact-proof-grid home-two-column-grid home-explore-grid">
-        <a class="home-compact-proof-card" href="/work/">
+        <a class="home-compact-proof-card interactive-card interactive-card--keyboard-lift" href="/work/">
           <div class="home-compact-proof-copy">
             <h3>All projects</h3>
             <p>Browse mobile products, integrations, and tools by the work involved.</p>
           </div>
         </a>
-        <a class="home-compact-proof-card" href="/about/">
+        <a class="home-compact-proof-card interactive-card interactive-card--keyboard-lift" href="/about/">
           <div class="home-compact-proof-copy">
             <h3>About &amp; Experience</h3>
             <p>I led iOS development at AirbaFresh and owned workflow improvements as a technical product manager at RBC.</p>
@@ -85,7 +85,7 @@ const homepageStructuredData = buildHomepageStructuredData({
     <SectionShell id="services" title="Services">
       <div class="home-compact-proof-grid home-two-column-grid">
         {serviceListings.map(({ title, homeDescription, icon, slug }) => (
-          <a class="home-compact-proof-card home-service-card" href={servicePath(slug)}>
+          <a class="home-compact-proof-card home-service-card interactive-card" href={servicePath(slug)}>
             <span class="home-service-glyph" aria-hidden="true"><span class="home-service-glyph-symbol" style={`--service-symbol-url:url('/assets/sf-symbols/${icon}.svg')`}></span></span>
             <div class="home-service-copy"><h3>{title}</h3><p>{homeDescription}</p></div>
           </a>

@@ -4,25 +4,6 @@
   border-radius: var(--radius-card);
   background: var(--surface-card-quiet);
   box-shadow: none;
-  transition:
-    transform 160ms ease;
-}
-
-/* Card links share one title treatment across Home, Work and both detail templates. */
-:is(.home-featured-proof-card, .home-compact-proof-card, .home-service-card, .project-card):is(:hover, :focus-within) {
-  --card-title-color: var(--color-accent-hover);
-}
-
-:is(.home-featured-proof-card, .home-compact-proof-card, .home-service-card, .project-card)
-  :is(h2, h3, .home-proof-project-label) {
-  color: var(--card-title-color, var(--color-text));
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :is(.home-featured-proof-card, .home-compact-proof-card, .home-service-card, .project-card)
-    :is(h2, h3, .home-proof-project-label) {
-    transition: color 160ms ease;
-  }
 }
 
 .project-card-link {
@@ -164,15 +145,6 @@
   padding-top: 12px;
 }
 
-.project-card:hover,
-.project-card:focus-within {
-  transform: translateY(var(--card-hover-lift));
-}
-
-.project-card:active {
-  transform: scale(var(--card-active-scale));
-}
-
 .project-card-link--text-only:hover,
 .project-card-link--text-only:focus-visible {
   background: transparent;
@@ -202,16 +174,5 @@
 
   .project-card-button {
     min-height: 30px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-card {
-    transition: none;
-  }
-
-  .project-card:hover,
-  .project-card:focus-within {
-    transform: none;
   }
 }

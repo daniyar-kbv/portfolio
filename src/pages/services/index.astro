@@ -17,7 +17,7 @@ const specialties = [
   />
   <div class="section-inner service-panels">
     {serviceListings.map(({ title, directoryTitle, slug, icon, directoryDescription, project }) => (
-      <section id={slug} class="home-service-card service-panel">
+      <section id={slug} class="home-service-card service-panel interactive-card">
         <span class="home-service-glyph" aria-hidden="true">
           <span class="home-service-glyph-symbol" style={`--service-symbol-url: url('/assets/sf-symbols/${icon}.svg')`}></span>
         </span>
@@ -84,9 +84,5 @@ const specialties = [
   @media (max-width: 760px) {
     .service-panels { grid-template-columns: minmax(0, 1fr); }
     .service-links { flex-direction: column; align-items: center; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .service-panel { transition: none; }
-    .service-panel:is(:hover, :focus-within, :active) { transform: none; }
   }
 </style>

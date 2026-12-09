@@ -29,7 +29,7 @@ const serviceSymbols: Record<ServiceIcon, string> = {
       const symbol = serviceSymbols[service.icon];
 
       return (
-        <article class:list={['home-service-card', service.featured && 'home-service-card--featured']}>
+        <article class:list={['home-service-card', 'interactive-card', service.featured && 'home-service-card--featured']}>
           <span class="home-service-glyph" aria-hidden="true">
             <span
               class="home-service-glyph-symbol"

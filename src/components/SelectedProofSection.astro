@@ -34,7 +34,7 @@ function getOutcomeHeadline(project: ProjectEntry) {
 >
   <div class="home-featured-proof-grid">
     {lead && (
-      <article class="home-featured-proof-card home-lead-project">
+      <article class="home-featured-proof-card home-lead-project interactive-card">
         <a href={`/projects/${lead.slug}/`} class="home-lead-link">
           <div class="home-lead-story">
             <p class="home-proof-project-label">{lead.data.title}</p>
@@ -55,7 +55,7 @@ function getOutcomeHeadline(project: ProjectEntry) {
       const image = selectProjectCardImage(project);
 
       return (
-        <article class="home-featured-proof-card">
+        <article class="home-featured-proof-card interactive-card">
           <a href={`/projects/${project.slug}/`} class="home-featured-proof-link">
             <header class="home-featured-proof-heading">
               <p class="home-proof-project-label">{project.data.title}</p>
@@ -86,7 +86,7 @@ function getOutcomeHeadline(project: ProjectEntry) {
       const image = selectProjectCardImage(project);
 
       return (
-        <a href={`/projects/${project.slug}/`} class="home-compact-proof-card">
+        <a href={`/projects/${project.slug}/`} class="home-compact-proof-card interactive-card interactive-card--keyboard-lift">
           <header class="home-compact-proof-heading">
             <span class="home-proof-project-label">{project.data.title}</span>
             <h3>{getOutcomeHeadline(project)}</h3>

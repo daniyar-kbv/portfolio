@@ -31,48 +31,9 @@
   overflow: hidden;
 }
 
-.home-service-card,
-.home-featured-proof-card,
-.home-compact-proof-card {
-  transition:
-    transform 160ms ease;
-}
-
-.home-service-card:hover,
-.home-service-card:focus-within,
-.home-featured-proof-card:hover,
-.home-featured-proof-card:focus-within,
-.home-compact-proof-card:hover,
-.home-compact-proof-card:focus-visible {
-  transform: translateY(var(--card-hover-lift));
-}
-
-.home-service-card:active,
-.home-featured-proof-card:active,
-.home-compact-proof-card:active {
-  transform: scale(var(--card-active-scale));
-}
-
 .home-featured-proof-link,
 .home-compact-proof-card {
   display: flex;
   height: 100%;
   flex-direction: column;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-featured-proof-card,
-  .home-service-card,
-  .home-compact-proof-card {
-    transition: none;
-  }
-
-  .home-featured-proof-card:hover,
-  .home-featured-proof-card:focus-within,
-  .home-service-card:hover,
-  .home-service-card:focus-within,
-  .home-compact-proof-card:hover,
-  .home-compact-proof-card:focus-visible {
-    transform: none;
-  }
 }

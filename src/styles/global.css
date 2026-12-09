@@ -8,6 +8,7 @@
 @import './components/home/selected-proof.css';
 @import './components/home/archive.css';
 @import './components/project-card.css';
+@import './components/interactive-card.css';
 @import './components/project/hero.css';
 @import './components/project/summary.css';
 @import './components/project/media.css';

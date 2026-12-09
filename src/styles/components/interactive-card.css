@@ -1,0 +1,29 @@
+.interactive-card:is(:hover, :focus-within) {
+  --card-title-color: var(--color-accent-hover);
+}
+
+.interactive-card :is(h2, h3, .home-proof-project-label) {
+  color: var(--card-title-color, var(--color-text));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .interactive-card {
+    transition: transform 160ms ease;
+  }
+
+  .interactive-card :is(h2, h3, .home-proof-project-label) {
+    transition: color 160ms ease;
+  }
+
+  /* Compact project and Explore links lift on keyboard focus. Other cards
+     also lift when a descendant link receives focus. */
+  .interactive-card:hover,
+  .interactive-card:focus-visible,
+  .interactive-card:where(:not(.interactive-card--keyboard-lift)):focus-within {
+    transform: translateY(var(--card-hover-lift));
+  }
+
+  .interactive-card:active {
+    transform: scale(var(--card-active-scale));
+  }
+}

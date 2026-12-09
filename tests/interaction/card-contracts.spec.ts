@@ -29,6 +29,7 @@ test('the homepage and Services directory agree on service order, icons and dest
 
 for (const [route, selector] of [
   ['/', '#selected-work .home-lead-project'],
+  ['/', '#selected-work .home-featured-proof-card:not(.home-lead-project)'],
   ['/', '#selected-work .home-compact-proof-card'],
   ['/', '.home-explore-grid a'],
   ['/', '#services .home-service-card'],
@@ -45,6 +46,8 @@ for (const [route, selector] of [
     const link = await card.evaluate(node => node.matches('a')) ? card : card.getByRole('link').first();
     await expect(title).toBeVisible();
     await expect(title).toHaveCSS('color', 'rgb(255, 255, 255)');
+    await expect(card).toHaveCSS('transition-duration', '0.16s');
+    await expect(title).toHaveCSS('transition-duration', '0.16s');
     await card.hover();
     await expect(title).toHaveCSS('color', 'rgb(255, 122, 26)');
     await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -4)');
@@ -53,8 +56,24 @@ for (const [route, selector] of [
     await page.keyboard.press('Tab');
     await link.focus();
     await expect(title).toHaveCSS('color', 'rgb(255, 122, 26)');
+    await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -4)');
+    await expect(link).toHaveCSS('outline-style', 'solid');
+    if (route === '/services/') {
+      const example = card.getByRole('link').last();
+      await example.focus();
+      await expect(example).toHaveCSS('outline-style', 'solid');
+      await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -4)');
+      await expect(title).toHaveCSS('color', 'rgb(255, 122, 26)');
+    }
+    await card.hover();
+    await page.mouse.down();
+    await expect(card).toHaveCSS('transform', 'matrix(0.995, 0, 0, 0.995, 0, 0)');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await expect(card).toHaveCSS('transform', 'none');
+    await expect(card).toHaveCSS('transition-duration', '0s');
     await expect(title).toHaveCSS('transition-duration', '0s');
+    await expect(title).toHaveCSS('color', 'rgb(255, 122, 26)');
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
   });
 }

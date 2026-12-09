@@ -16,7 +16,7 @@ const summary = Astro.props.summary ?? (related ? project.data.relatedCardSummar
 if (!summary) throw new Error(`Missing card summary for ${project.slug}`);
 ---
 
-<article class="project-card">
+<article class="project-card interactive-card">
   <a class="work-card" href={`/projects/${project.slug}/`}>
     <header>
       <h3 class="project-card-title">{title}</h3>
