@@ -11,6 +11,9 @@ dist/
 coverage/
 *.tsbuildinfo
 
+# Original design fonts belong in the private workspace.
+/design-assets/fonts/*.otf
+
 # Environment files
 .env
 .env.*

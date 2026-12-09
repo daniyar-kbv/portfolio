@@ -72,7 +72,7 @@ This file captures project knowledge and decisions that should survive across ch
 - The homepage hero keeps `/assets/hero/banner-apps.png`.
 - Hero overlays should use black/elevated-color vignette gradients that fade into the `#000000` page background. Avoid bringing back the older blue-gray overlay tint because it clashes with the current Apple-like dark palette.
 - The hero parallax relies on `src/scripts/parallax-hero.ts` and CSS in `src/styles/layout.css`.
-- Keep SF Pro for site typography. Daniyar confirmed on December 9, 2026 that Apple granted permission to use SF Pro on this website. Prefer installed SF Pro Display or the Apple system font. The site uses compact Latin/Cyrillic WOFF2 files for Regular, Semibold and Bold, with full SF Pro faces for other glyphs. Original OTFs live in `design-assets/fonts/`.
+- Keep SF Pro for site typography. Daniyar confirmed on December 9, 2026 that Apple granted permission to use SF Pro on this website. Prefer installed SF Pro Display or the Apple system font. The site uses compact Latin/Cyrillic WOFF2 files for Regular, Semibold and Bold, with full SF Pro faces for other glyphs. The private workspace keeps the original OTFs in its `assets/fonts/` library. This repository tracks the web fonts in `public/fonts/`.
 - The homepage email button uses a white label on a deeper orange and has no chevron. On phones its label shares a left inset with About & Experience. Keep keyboard focus visible.
 - Reduced motion disables parallax transforms and makes section jumps instant.
 - A video hero starts on its poster when Reduce Motion is enabled. Enabling it during playback freezes the current frame. Visitors can still play the separate walkthrough.
