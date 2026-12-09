@@ -151,6 +151,7 @@ This file captures project knowledge and decisions that should survive across ch
 
 - Keep SEO platform-neutral for Upwork, LinkedIn, resume, search, and direct client traffic. Do not add keyword stuffing, fake ratings, fake testimonials, fake service pricing, or claims that are not backed by the portfolio content.
 - The production origin defaults to `https://dankurman.com`, with `SITE_URL` available for other public builds. Project canonical URLs use a trailing slash to match their sitemap entries. The release build checks every indexable page, the sitemap and robots.txt.
+- Canonical links, social image metadata and structured data share the `absoluteUrl` resolver in `src/lib/seo.ts`. Built-page SEO checks derive expected URLs independently.
   Use the same trailing-slash paths in project cards and in-text case-study links.
 - Homepage title and description are maintained in src/data/homepage.ts and cover product delivery and employment.
 - Service pages have unique descriptive titles, descriptions, and H1s, inherited Open Graph/Twitter metadata, canonical URLs from `Astro.site`/`SITE_URL`, and generated sitemap entries. Keep each page useful for a distinct buyer intent; no artificial word-count targets, filler FAQs, near-duplicate landing pages, or location pages.
