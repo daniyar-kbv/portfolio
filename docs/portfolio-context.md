@@ -332,6 +332,8 @@ These projects were supplied in detailed notes/conversation summaries and may be
 
 Use these routinely:
 
+- `npm run check`
+- `npm run test:unit`
 - `npm run test:content`
 - `npm run test:seo`
 - `npm run build`
@@ -345,14 +347,18 @@ Update visual baselines only when intentional:
 
 Important checks already covered:
 
-- no horizontal overflow at mobile/tablet widths,
+- every project, service and main page has working visitor entry points and fits mobile, navigation-breakpoint and desktop widths in Chromium, WebKit and Firefox,
 - non-AI project content must define at least one renderable visual path,
 - mobile nav open/close/link-close/keyboard behavior,
 - project banner lightbox keyboard behavior,
 - reduced motion disables parallax,
 - built HTML contains homepage/project SEO metadata, JSON-LD, canonical links, favicon links, and valid related case-study links,
 - all service routes have unique metadata, canonical/social URLs, Service/provider data, homepage links, valid proof links, related services, contact, and sitemap coverage; SEO tests honor `SITE_URL` so an alternate-origin build can verify portability,
-- visual snapshots for homepage and representative project pages.
+- project walkthroughs expose the original media in the authored order, with keyboard-accessible fullscreen controls,
+- the Services directory and homepage retain the agreed service order, icons and destinations,
+- client and hiring journeys, legacy bookmarks, 404 recovery and local fragment/asset integrity,
+- automated axe accessibility checks on every main, service and project page and the 404 response,
+- Chromium visual snapshots for Home, Work, About, Services and representative service and project detail pages at their configured viewport sizes.
 
 ## Commit And Workflow Rules
 

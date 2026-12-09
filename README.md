@@ -57,17 +57,25 @@ Build for production:
 npm run build
 ```
 
-Run visual regression checks against the production preview:
+Install the matching test browsers after installing dependencies or upgrading Playwright:
+
+```bash
+npx playwright install chromium webkit firefox
+```
+
+Run visual regression checks against the production preview in Chromium:
 
 ```bash
 npm run test:visual
 ```
 
-Run keyboard, dialog, and reduced-motion checks:
+Run visitor journeys, responsive layout, card interactions, gallery, keyboard and reduced-motion checks in Chromium, WebKit and Firefox:
 
 ```bash
 npm run test:interaction
 ```
+
+The interaction suite also crawls local links, fragments and assets, and runs axe accessibility checks in Chromium. To reproduce one engine's result, append `-- --project=webkit` (or `chromium` or `firefox`). Run Playwright suites sequentially because each builds and serves the same directory.
 
 Run golden-source content integrity checks:
 
@@ -84,13 +92,13 @@ npm run test:seo
 
 `test:seo` uses `SITE_URL` when supplied, matching the build configuration. Service copy and routes derive from `src/data/services.ts`; proof links must resolve to checked-in project pages. Preserve distinct buyer intent and verified project context when editing them.
 
-Run the full Playwright suite:
+Run the full local test suite:
 
 ```bash
 npm test
 ```
 
-This runs the content checks first, then the screenshot suite, then the interaction suite.
+This runs Astro checks, unit tests for project and media selection, content checks, built-page SEO tests, visual snapshots and browser interactions, in order.
 
 Update committed visual baselines only when the current rendered site is intentionally becoming the new source of truth:
 

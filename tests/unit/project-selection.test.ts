@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  selectProjectCardImage, selectProjectMediaBanner, selectProjectMediaBanners, selectRelatedProjects,
+  shouldRenderProjectLinks, shouldRenderProjectMedia, type ProjectEntry,
+} from '../../src/lib/projects';
+import { isRenderableMediaRef, getRenderableMediaType } from '../../src/lib/media';
+import { absoluteUrl } from '../../src/lib/seo';
+
+function project(slug: string, overrides: Partial<ProjectEntry['data']> = {}): ProjectEntry {
+  // Selection only consumes frontmatter. MDX rendering is covered in the built site.
+  return { slug, data: { links: [], relatedProjectSlugs: [], ...overrides } } as ProjectEntry;
+}
+
+test('curated related work keeps its order and rejects missing, repeated and self references', () => {
+  const one = project('one');
+  const two = project('two');
+  const select = (slugs: string[]) => {
+    const current = project('current', { relatedProjectSlugs: slugs });
+    return selectRelatedProjects(current, [current, one, two]);
+  };
+  assert.deepEqual(select(['two', 'one']), [two, one]);
+  assert.deepEqual(select([]), []);
+  for (const invalid of [['missing'], ['one', 'one'], ['current']]) {
+    assert.throws(() => select(invalid), /Invalid related projects for current/);
+  }
+});
+
+test('project cards prefer thumbnails, then banners, then the first screenshot', () => {
+  const screenshot = { screenshots: ['/assets/screen.webp'] };
+  const image = { ...screenshot, image: '/assets/banner.png' };
+  assert.equal(selectProjectCardImage(project('p', { ...image, thumbnail: '/assets/card.png' })), '/assets/card.png');
+  assert.equal(selectProjectCardImage(project('p', image)), '/assets/banner.png');
+  assert.equal(selectProjectCardImage(project('p', screenshot)), '/assets/screen.webp');
+  assert.equal(selectProjectCardImage(project('p')), null);
+});
+
+test('walkthroughs honor opt-out, alternate media, explicit order and legacy-only records', () => {
+  const fallback = { showMediaBanner: true, thumbnail: '/assets/thumb.png' };
+  const p = project('p', { ...fallback, banners: ['wix:image://old', '/assets/one.png', '/assets/two.mp4'] });
+  assert.deepEqual(selectProjectMediaBanners(p), ['/assets/one.png', '/assets/two.mp4']);
+  assert.equal(selectProjectMediaBanner(p), '/assets/one.png');
+  assert.equal(selectProjectMediaBanner(project('p', fallback)), '/assets/thumb.png');
+  assert.equal(selectProjectMediaBanner(project('p', { ...fallback, image: '/assets/image.png' })), '/assets/image.png');
+  assert.equal(shouldRenderProjectMedia(project('p', { ...fallback, showMediaBanner: false })), false);
+  assert.equal(shouldRenderProjectMedia(project('p', { ...fallback, banners: ['wix:image://old'] })), false);
+  assert.equal(shouldRenderProjectLinks(p), false);
+  assert.equal(shouldRenderProjectLinks(project('p', { links: [{ type: 'Website', label: 'Demo', url: 'https://example.org' }] })), true);
+});
+
+test('media references distinguish portable images, video URLs and unrenderable legacy values', () => {
+  for (const value of [undefined, null, '', '   ', 'wix:image://old', 'wix:video://old']) {
+    assert.equal(isRenderableMediaRef(value), false);
+  }
+  for (const value of ['/assets/a.png', './a.png', '../a.png', 'demo.png', 'https://example.org/a.png']) {
+    assert.equal(isRenderableMediaRef(value), true);
+    assert.equal(getRenderableMediaType(value), 'image');
+  }
+  for (const suffix of ['.MP4?v=1', '.mov#clip', '.webm', '.m4v']) {
+    assert.equal(getRenderableMediaType('/assets/demo' + suffix), 'video');
+  }
+});
+
+test('absolute SEO URLs use the configured origin for local paths and preserve external URLs', () => {
+  const origin = new URL('https://preview.example.org');
+  assert.equal(absoluteUrl('/projects/uniclub/', origin), 'https://preview.example.org/projects/uniclub/');
+  assert.equal(absoluteUrl('https://media.example.org/image.png', origin), 'https://media.example.org/image.png');
+  assert.equal(absoluteUrl(undefined, origin), undefined);
+});

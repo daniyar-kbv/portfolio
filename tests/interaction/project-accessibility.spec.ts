@@ -1,7 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { services, servicePath } from '../../src/data/services';
 
-test('a keyboard user can switch between all three guide maps', async ({ page }) => {
+function tabThroughControls(page: Page, backwards = false) {
+  // With default macOS WebKit preferences, Option+Tab visits all links and controls.
+  const option = process.platform === 'darwin' && page.context().browser()?.browserType().name() === 'webkit';
+  return page.keyboard.press((option ? 'Alt+' : '') + (backwards ? 'Shift+Tab' : 'Tab'));
+}
+
+test('a keyboard user can switch between all three guide maps', async ({ page, browserName }) => {
   await page.goto('/projects/mountainxperience-tracking');
   const standard = page.getByRole('radio', { name: 'Google Maps', exact: true });
   const satellite = page.getByRole('radio', { name: 'Google Satellite', exact: true });
@@ -11,7 +17,13 @@ test('a keyboard user can switch between all three guide maps', async ({ page })
   await page.keyboard.press('ArrowRight');
   await expect(leisure).toBeChecked();
   await expect(page.getByAltText(/orange contour lines/)).toBeVisible();
-  await page.keyboard.press('ArrowRight');
+  if (browserName === 'webkit') {
+    await page.keyboard.press('ArrowLeft');
+    await expect(satellite).toBeChecked();
+    await page.keyboard.press('ArrowLeft');
+  } else {
+    await page.keyboard.press('ArrowRight');
+  }
   await expect(standard).toBeChecked();
   await expect(page.getByAltText(/Alex, Morgan and Sam/)).toBeVisible();
   await page.keyboard.press('ArrowRight');
@@ -133,7 +145,7 @@ test('service card padding opens the service and the project link is a separate 
   await expect(page).toHaveURL(/\/services\/mobile-app-development\/$/);
   await page.goBack();
   await links.first().focus();
-  await page.keyboard.press('Tab');
+  await tabThroughControls(page);
   await expect(links.last()).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/projects\/uniclub\/?$/);
@@ -162,7 +174,7 @@ async function focusBannerOpenButton(page: Page) {
       return openButton;
     }
 
-    await page.keyboard.press('Tab');
+    await tabThroughControls(page);
   }
 
   await expect(openButton).toBeFocused();
@@ -391,11 +403,11 @@ test('a collapsed mobile menu skips its links during keyboard navigation', async
   await page.goto('/');
   const toggle = page.getByRole('button', { name: 'Open navigation menu' });
   await toggle.focus();
-  await page.keyboard.press('Tab');
+  await tabThroughControls(page);
   await expect(page.locator('#site-primary-navigation :focus')).toHaveCount(0);
   await toggle.focus();
   await page.keyboard.press('Enter');
-  await page.keyboard.press('Tab');
+  await tabThroughControls(page);
   await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Home' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(toggle).toBeFocused();
@@ -412,7 +424,7 @@ test('mobile navigation can be opened from the keyboard', async ({ page }) => {
       break;
     }
 
-    await page.keyboard.press('Tab');
+    await tabThroughControls(page);
   }
 
   await expect(toggle).toBeFocused();
@@ -455,14 +467,16 @@ test('project banner opens with Space and exposes zoom controls to keyboard user
 
   await expect(closeButton).toBeFocused();
 
-  await page.keyboard.press('Shift+Tab');
+  await tabThroughControls(page, true);
   await expect(resetButton).toBeFocused();
 
-  await page.keyboard.press('Shift+Tab');
+  await tabThroughControls(page, true);
   await expect(zoomInButton).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(image).toHaveAttribute('style', /scale\(1\.25\)/);
 
+  // Panning is bounded by the dimensions of the on-demand fullscreen image.
+  await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowDown');
   await expect(image).toHaveAttribute('style', /translate3d\(-[\d.]+px, -[\d.]+px,/);
@@ -470,13 +484,13 @@ test('project banner opens with Space and exposes zoom controls to keyboard user
   await page.keyboard.press('ArrowUp');
   await expect(image).toHaveAttribute('style', /translate3d\(0px, 0px,/);
 
-  await page.keyboard.press('Shift+Tab');
+  await tabThroughControls(page, true);
   await expect(zoomOutButton).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(image).toHaveAttribute('style', /scale\(1\)/);
 
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
+  await tabThroughControls(page);
+  await tabThroughControls(page);
   await expect(resetButton).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(image).toHaveAttribute('style', /scale\(1\)/);

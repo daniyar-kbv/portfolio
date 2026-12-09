@@ -10,6 +10,10 @@ type VisualPage = {
 };
 
 const pages: VisualPage[] = [
+  ...['work', 'about', 'services'].flatMap(section => [
+    { name: section + '-desktop', path: '/' + section + '/', viewport: { width: 1512, height: 900 } },
+    { name: section + '-mobile', path: '/' + section + '/', viewport: { width: 390, height: 844 } },
+  ]),
   {
     name: 'homepage-desktop',
     path: '/',

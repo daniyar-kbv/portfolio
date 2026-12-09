@@ -8,6 +8,11 @@ export default defineConfig({
   timeout: 60_000,
   fullyParallel: false,
   workers: 1,
+  projects: [
+    { name: 'chromium', use: { browserName: 'chromium' } },
+    { name: 'webkit', testIgnore: ['**/visual/**', '**/build-integrity.spec.ts'], use: { browserName: 'webkit' } },
+    { name: 'firefox', testIgnore: ['**/visual/**', '**/build-integrity.spec.ts'], use: { browserName: 'firefox' } },
+  ],
   reporter: 'list',
   outputDir: 'qa/playwright-results',
   snapshotPathTemplate: 'tests/visual/__screenshots__/{arg}{ext}',
@@ -23,7 +28,6 @@ export default defineConfig({
   },
   use: {
     baseURL: previewHost,
-    browserName: 'chromium',
     colorScheme: 'light',
     deviceScaleFactor: 1,
     locale: 'en-US',
