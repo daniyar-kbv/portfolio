@@ -180,29 +180,33 @@ async function assertServiceSeo(homepageHtml: string) {
         provider?.['@id'] !== `${url('/')}#person` || provider?.name !== 'Daniyar Kurmanbayev' || provider?.alternateName !== 'Dan Kurman') {
       addFailure(scope, 'Service schema or provider identity is incorrect');
     }
-    const breadcrumb = nodes.find((node) => node['@type'] === 'BreadcrumbList');
-    const items = breadcrumb?.itemListElement as Array<Record<string, unknown>> | undefined;
-    if (items?.length !== 3 || items[0]?.item !== url('/') || items[1]?.item !== url('/services/') || items[2]?.item !== canonical) {
-      addFailure(scope, 'service breadcrumb URLs are incorrect');
-    }
+    if (hasJsonLdType(nodes, 'BreadcrumbList') || html.includes('aria-label="Breadcrumb"')) addFailure(scope, 'service breadcrumb is still present');
     if (/"(?:aggregateRating|review|offers|price|areaServed|address)"/.test(JSON.stringify(nodes))) {
       addFailure(scope, 'service schema must not add ratings, prices, or geography');
     }
-    const proofSection = html.match(/<section id="service-proof"[\s\S]*?<\/section>/)?.[0] || '';
-    const projectLinks = Array.from(proofSection.matchAll(/<a\b[^>]*href="\/projects\/([^"/]+)"/g), (match) => match[1]);
-    if (projectLinks.length < (service.slug === 'workflow-automation' ? 1 : 2) || projectLinks.length > 4 || new Set(projectLinks).size !== projectLinks.length) {
-      addFailure(scope, 'expected distinct, crawlable proof links');
+    const leadProjects: Record<string, string> = {
+      'mobile-app-development': 'uniclub', 'mobile-backend-api-integration': 'blackville',
+      'ios-app-development': 'airbafresh', 'app-rescue-modernization': 'blackville',
+      'storekit-payments-monetization': 'kalyan-studio-apps', 'workflow-automation': 'kaz-tour-telegram-bot',
+      'ai-mobile-app-integration': 'hashtaggenerator',
+    };
+    const body = html.split('</h1>')[1] || '';
+    const projectLinks = Array.from(body.matchAll(/href="\/projects\/([^"/]+)"/g), match => match[1]);
+    const expected = service.proof.map(item => item.slug);
+    if (projectLinks[0] !== leadProjects[service.slug] || projectLinks.join() !== expected.join() || new Set(expected).size !== expected.length) {
+      addFailure(scope, 'wrong featured project or supporting case studies');
     }
+    if (body.indexOf('id="service-proof"') < 0 || body.indexOf('id="service-proof"') > body.indexOf('id="service-scope"')) addFailure(scope, 'featured work must precede service scope');
     for (const item of service.proof) {
-      if (!projectLinks.includes(item.slug)) addFailure(scope, `missing proof link: ${item.slug}`);
       await readBuiltHtml(scope, `projects/${item.slug}/index.html`);
-      expectIncludes(scope, proofSection, escapeHtml(item.text), `missing evidence context for ${item.slug}`);
+      expectIncludes(scope, body, escapeHtml(item.text), `missing evidence context for ${item.slug}`);
     }
     for (const relatedSlug of service.related) {
       if (!actualSlugs.includes(relatedSlug) || relatedSlug === service.slug) addFailure(scope, `invalid related service: ${relatedSlug}`);
       expectIncludes(scope, html, `href="${servicePath(relatedSlug)}"`, 'missing related service link');
     }
-    expectIncludes(scope, html, 'href="#service-contact"', 'missing contact CTA');
+    expectIncludes(scope, html, 'href="#contact"', 'missing local Contact navigation');
+    expectIncludes(scope, html, 'id="contact"', 'missing shared contact destination');
     expectIncludes(scope, html, 'href="mailto:', 'missing direct email contact');
     if (html.includes('/projects/meta-purchase-attribution')) addFailure(scope, 'private attribution project is linked');
   }

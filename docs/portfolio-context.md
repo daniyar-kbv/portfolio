@@ -93,7 +93,9 @@ This file captures project knowledge and decisions that should survive across ch
   - `Legacy`
   - `AI`
 - Homepage positioning, proof points, selected-proof slugs, and project-outcome copy live in `src/data/homepage.ts`. Its service cards derive from `src/data/services.ts`.
-- `src/data/services.ts` owns the service records: card copy, metadata, buyer problem, technical scope, approach, contextual project proof, related-service slugs, and contact prompt. `src/pages/services/[slug].astro` is the shared static route/template with component-local styling and existing semantic tokens; do not duplicate it into separate implementations.
+- `src/data/services.ts` owns the service records: card copy, metadata, short introduction, service-specific scope, featured and supporting project proof, related-service slugs, and contact prompt. `src/pages/services/[slug].astro` is the shared static route/template with component-local styling and existing semantic tokens; do not duplicate it into separate implementations.
+- Service detail pages use the compact landing hero, a single featured case with its website thumbnail directly below, and service-specific sections. Lead with UniClub for mobile, AirbaFresh for native iOS, Blackville's release for rescue and checkout for backend, Kalyan Studio for payments, HashtagGenerator for mobile AI, and Kaztour for automation. Include supporting cases only when directly relevant. Use quiet related links and the shared local contact card with a service-specific invitation. Keep existing service URLs and contact anchors.
+- Use the shared divider below the service detail hero. When the featured phone sits beside the story, size it to the text from the project name through the case-study link. Let supporting project cards take their height from their copy.
 - Service routes use trailing slashes: `/services/mobile-app-development/`, `/services/ios-app-development/`, `/services/app-rescue-modernization/`, `/services/storekit-payments-monetization/`, `/services/mobile-backend-api-integration/`, `/services/ai-mobile-app-integration/`, `/services/workflow-automation/`.
 - Link relevant evidence on each service. Workflow automation uses Kaztour. HashtagGenerator integrated OpenAI directly into iOS and was handed over as an Xcode project. Use the App Store names for the two journals.
 - Archive sections and category taxonomy live in `src/data/project-taxonomy.ts`.
@@ -145,7 +147,7 @@ This file captures project knowledge and decisions that should survive across ch
 - JSON-LD is built in `src/lib/seo.ts`:
   - homepage emits `Person`, `ProfilePage`, and `WebSite`;
   - project pages emit `CreativeWork` and `BreadcrumbList`;
-  - service pages emit `Service` and `BreadcrumbList`, with a Person provider referencing the same homepage person ID; no added geography, prices, ratings, or reviews;
+  - service pages omit breadcrumbs and emit `Service`, with a Person provider referencing the same homepage person ID; no added geography, prices, ratings, or reviews;
   - `Daniyar Kurmanbayev` is the full/legal person name and `Dan Kurman` is the public/alternate name;
   - LinkedIn is the stable `sameAs` URL;
   - project `typeTags` and `techTags` are used as JSON-LD keywords.
@@ -334,7 +336,7 @@ Important checks already covered:
 - project banner lightbox keyboard behavior,
 - reduced motion disables parallax,
 - built HTML contains homepage/project SEO metadata, JSON-LD, canonical links, favicon links, and valid related case-study links,
-- all service routes have unique metadata, canonical/social URLs, Service/provider/breadcrumb data, homepage links, valid proof links, related services, contact, and sitemap coverage; SEO tests honor `SITE_URL` so an alternate-origin build can verify portability,
+- all service routes have unique metadata, canonical/social URLs, Service/provider data, homepage links, valid proof links, related services, contact, and sitemap coverage; SEO tests honor `SITE_URL` so an alternate-origin build can verify portability,
 - visual snapshots for homepage and representative project pages.
 
 ## Commit And Workflow Rules

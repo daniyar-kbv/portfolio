@@ -8,12 +8,14 @@ interface Props {
   email?: string;
   linkedinUrl?: string;
   compact?: boolean;
+  note?: string;
 }
 
 const {
   email = siteContact.email,
   linkedinUrl = siteContact.linkedin.url,
   compact = false,
+  note = "I’m open to contract work and employment. Tell me about your project or the role you’re hiring for.",
 } = Astro.props as Props;
 const links = [
   {
@@ -46,7 +48,7 @@ const links = [
           </div>
         </div>
         {!compact && (
-          <p class="contact-note">I’m open to contract work and employment. Tell me about your project or the role you’re hiring for.</p>
+          <p class="contact-note">{note}</p>
         )}
         <ContactActions
           actions={links}

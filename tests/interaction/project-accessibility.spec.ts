@@ -8,11 +8,14 @@ test('service pages remain readable and reachable across screen sizes', async ({
       await page.goto(servicePath(service.slug), { waitUntil: 'domcontentloaded' });
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(service.heading);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-      const contactLink = page.getByRole('link', { name: 'Discuss your app' });
+      await expect(page.locator('#service-proof img')).toBeVisible();
+      await expect(page.locator('.landing-hero a')).toHaveAttribute('href', /^mailto:/);
+      if (width <= 900) await page.getByRole('button', { name: 'Open navigation menu' }).click();
+      const contactLink = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Contact', exact: true });
       await contactLink.focus();
       await page.keyboard.press('Enter');
-      await expect(page).toHaveURL(/#service-contact$/);
-      await expect(page.getByRole('link', { name: 'Email Dan Kurman' })).toBeInViewport();
+      await expect(page).toHaveURL(/#contact$/);
+      await expect(page.locator('#contact').getByRole('link', { name: /^Email me about your project/ })).toBeInViewport();
     }
   }
 });

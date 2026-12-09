@@ -1,7 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ButtonLink from '../../components/ButtonLink.astro';
+import LandingHero from '../../components/LandingHero.astro';
+import SectionShell from '../../components/SectionShell.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import { selectProjectCardImage } from '../../lib/projects';
 import { siteAssets } from '../../data/assets';
 import { siteContact, siteOwner } from '../../data/identity';
 import { services, servicePath, type Service } from '../../data/services';
@@ -19,6 +22,8 @@ const proof = service.proof.map((item) => {
   if (!project) throw new Error(`Unknown proof project: ${item.slug}`);
   return { ...item, project };
 });
+const [featured, ...supporting] = proof;
+const thumbnail = selectProjectCardImage(featured.project);
 const related = service.related.map((slug) => {
   const relatedService = services.find((entry) => entry.slug === slug);
   if (!relatedService || slug === service.slug) throw new Error(`Invalid related service: ${slug}`);
@@ -35,105 +40,94 @@ const related = service.related.map((slug) => {
   ogImageHeight={siteAssets.seoImageHeight}
   structuredData={buildServiceStructuredData(service, Astro.site)}
 >
-  <main id="content" class="service-page site-canvas">
-    <nav class="service-breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Portfolio</a><span aria-hidden="true">/</span>
-      <a href="/services/">Services</a><span aria-hidden="true">/</span>
-      <span aria-current="page">{service.title}</span>
-    </nav>
+  <main id="content">
+    <LandingHero heading={service.heading} introduction={service.introduction}>
+      <a class="detail-link hero-email" href={`mailto:${siteContact.email}`}>Email me about your project</a>
+    </LandingHero>
 
-    <header class="service-intro">
-      <p class="section-kicker">{siteOwner.publicName} · {service.title}</p>
-      <h1>{service.heading}</h1>
-      <p class="service-lead">{service.introduction}</p>
-      <div class="service-actions">
-        <ButtonLink href="#service-contact" variant="primary">Discuss your app</ButtonLink>
-        <a class="service-text-link" href="#service-proof">See relevant project work <span aria-hidden="true">↓</span></a>
-      </div>
-    </header>
+    <div class="section-divider" aria-hidden="true"></div>
+    <section id="service-proof" class="section-inner feature-wrap" aria-labelledby="featured-title">
+      <a class="home-featured-proof-card service-feature" href={`/projects/${featured.slug}`}>
+        <header class="feature-header">
+          <p class="home-proof-project-label">{featured.project.data.title}</p>
+          <h2 id="featured-title" class="section-title">{featured.label}</h2>
+        </header>
+        {thumbnail && <img class="feature-image" src={thumbnail} alt="" decoding="async" />}
+        <div class="feature-story">
+          <p>{featured.text}</p>
+          <span class="detail-link">Read the {featured.project.data.title} case study</span>
+        </div>
+      </a>
+    </section>
 
-    <section class="service-section" aria-labelledby="service-scope">
-      <h2 id="service-scope">What I can handle</h2>
-      <div class="service-scope-list">
-        {service.scope.map((item) => (
-          <article class="service-scope-item">
+    <SectionShell id="service-scope" title={service.scopeTitle}>
+      <div class="detail-columns">
+        {service.scope.map(item => (
+          <article>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
           </article>
         ))}
       </div>
-    </section>
+    </SectionShell>
 
-    <section class="service-section service-approach" aria-labelledby="service-approach">
-      <h2 id="service-approach">{service.approach.title}</h2>
-      <p>{service.approach.text}</p>
-    </section>
+    {supporting.length > 0 && (
+      <SectionShell id="more-work" title="More project work">
+        <div class="detail-columns">
+          {supporting.map(({ project, slug, text }) => (
+            <a class="home-service-card supporting-case" href={`/projects/${slug}`}>
+              <h3>{project.data.title}</h3>
+              <p>{text}</p>
+            </a>
+          ))}
+        </div>
+      </SectionShell>
+    )}
 
-    <section id="service-proof" class="service-section" aria-labelledby="service-proof-title">
-      <h2 id="service-proof-title">Relevant project work</h2>
-      <div class="service-proof-grid">
-        {proof.map(({ project, label, text }) => (
-          <article class="service-proof-card">
-            <p class="section-kicker">{label}</p>
-            <h3><a href={`/projects/${project.slug}`}>{project.data.title} <span aria-hidden="true">›</span></a></h3>
-            <p>{text}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <section class="service-section" aria-labelledby="related-services-title">
-      <h2 id="related-services-title">Related services</h2>
-      <ul class="service-related">
-        {related.map((entry) => (
-          <li><a href={servicePath(entry.slug)}>{entry.title} <span aria-hidden="true">›</span></a></li>
-        ))}
-      </ul>
-    </section>
-
-    <section id="service-contact" class="service-contact" aria-labelledby="service-contact-title">
-      <p class="section-kicker">Work with {siteOwner.publicName}</p>
-      <h2 id="service-contact-title">Let’s look at your app.</h2>
-      <p>{service.contact}</p>
-      <div class="service-actions">
-        <ButtonLink href={`mailto:${siteContact.email}`} variant="primary">Email {siteOwner.publicName}</ButtonLink>
-        <a class="service-text-link" href={siteContact.linkedin.url} target="_blank" rel="noreferrer noopener">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+    <nav class="section-inner related" aria-label="Related services">
+      <h2>Related services</h2>
+      <div>{related.map(entry => <a class="detail-link" href={servicePath(entry.slug)}>{entry.heading}</a>)}</div>
+    </nav>
+    <div id="service-contact"><ContactSection note={`${service.contact} Employment inquiries are welcome too.`} /></div>
   </main>
 </BaseLayout>
 
 <style>
-  .service-page { padding-top: 32px; padding-bottom: 64px; }
-  .service-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--color-text-soft); font-size: 14px; }
-  .service-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
-  .service-intro { padding-block: clamp(28px, 6vw, 64px); }
-  h1 { max-width: 880px; margin-top: 18px; font-size: clamp(36px, 5vw, 58px); line-height: 1.08; font-weight: 700; text-wrap: balance; }
-  h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.2; font-weight: 600; text-wrap: balance; }
-  h3 { font-size: 21px; line-height: 1.25; font-weight: 600; }
-  p:not(.section-kicker) { color: var(--color-text-muted); line-height: 1.65; font-size: 17px; }
-  .service-lead { max-width: 780px; margin-top: 24px; }
-  .service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
-  .service-actions > a { display: inline-flex; align-items: center; min-height: 44px; }
-  .service-text-link, .service-related a { color: var(--color-accent-hover); }
-  a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
-  .service-section { padding-block: clamp(28px, 5vw, 48px); border-top: 1px solid var(--color-border); scroll-margin-top: calc(var(--header-height) + 24px); }
-  .service-scope-list { margin-top: 28px; display: grid; gap: 28px; }
-  .service-scope-item { display: grid; grid-template-columns: 1fr 2fr; gap: 20px 32px; }
-  .service-approach p { max-width: 780px; margin-top: 20px; }
-  .service-proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
-  .service-proof-card { padding: clamp(22px, 3vw, 30px); border-radius: var(--radius-card); background: var(--surface-card); }
-  .service-proof-card h3 { margin-top: 12px; }
-  .service-proof-card h3 a { display: inline-block; min-height: 44px; }
-  .service-proof-card p:last-child { margin-top: 8px; font-size: 16px; }
-  .service-related { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 16px; list-style: none; padding: 0; }
-  .service-related a { display: inline-flex; align-items: center; min-height: 44px; }
-  .service-contact { padding: clamp(24px, 5vw, 44px); border-radius: var(--radius-card); background: var(--surface-card); scroll-margin-top: calc(var(--header-height) + 24px); }
-  .service-contact h2 { margin-top: 12px; }
-  .service-contact p:not(.section-kicker) { margin-top: 16px; max-width: 680px; }
-  @media (max-width: 640px) {
-    .service-scope-item, .service-proof-grid { grid-template-columns: 1fr; }
-    .service-scope-item { gap: 10px; }
-    .service-actions { align-items: flex-start; flex-direction: column; }
+  .detail-link { color: var(--color-accent); font-size: 14px; font-weight: 600; }
+  a.detail-link:is(:hover, :focus-visible) { color: var(--color-accent-hover); }
+  .hero-email { display: inline-flex; align-items: center; min-height: 40px; }
+  .feature-wrap { padding-block: clamp(24px, 4vw, 44px); }
+  .service-feature {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 64ch);
+    grid-template-areas: "image heading" "image story";
+    place-content: center;
+    gap: 12px clamp(18px, 2.5vw, 28px);
+    padding: clamp(22px, 3.5vw, 42px);
+    text-align: left;
+    background: var(--surface-card);
+  }
+  .feature-header { grid-area: heading; align-self: end; }
+  .feature-header p { margin-bottom: 8px; }
+  .feature-image { grid-area: image; width: 100%; height: auto; align-self: stretch; contain: size; object-fit: contain; }
+  @media (min-width: 701px) {
+    .feature-image { object-position: right center; }
+  }
+  .feature-story { grid-area: story; }
+  .feature-story p, .detail-columns p { color: var(--color-text-muted); font-size: 16px; line-height: 1.55; }
+  .feature-story span { display: block; margin-top: 16px; }
+  .detail-columns { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: clamp(18px, 3vw, 32px); text-align: center; }
+  .detail-columns h3, .related h2 { font-size: 18px; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+  .detail-columns p { margin-top: 8px; }
+  .supporting-case { min-height: 0; justify-content: center; gap: 8px; padding: 18px 24px; }
+  .supporting-case p { margin-top: 0; }
+  .supporting-case:is(:hover, :focus-visible) h3 { color: var(--color-accent-hover); }
+  .related { text-align: center; padding-block: 20px 32px; }
+  .related div { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 24px; margin-top: 8px; }
+  .related a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 700px) {
+    .service-feature { grid-template-columns: 1fr; grid-template-areas: "heading" "image" "story"; text-align: center; gap: 16px; }
+    .feature-image { height: 180px; }
+    .detail-columns { grid-auto-flow: row; }
   }
 </style>

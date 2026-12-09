@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { navItems = headerNavItems } = Astro.props as Props;
-const useLocalContact = /^\/(services|work|about)\/?$/.test(Astro.url.pathname);
+const useLocalContact = /^\/(services(?:\/[^/]+)?|work|about)\/?$/.test(Astro.url.pathname);
 ---
 
 <header class="site-header-shell">
