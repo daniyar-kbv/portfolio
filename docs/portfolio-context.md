@@ -171,6 +171,7 @@ This file captures project knowledge and decisions that should survive across ch
   - `misc.css`
 - Keep those imports grouped in `src/styles/global.css`; visual refactors should preserve import order unless snapshots are intentionally reviewed.
 - `ProfilePortrait.astro` and `ContactActions.astro` are shared contact UI primitives used by the homepage contact card and project-page CTA. Keep homepage/project wrappers distinct so each layout can evolve independently.
+- Wherever the contact portrait sits beside text, align its top and bottom edges with the text block. In stacked mobile cards, center the square portrait above the text.
 - `ArchiveProjectCard.astro` owns compact archive card rendering. `ProjectCard.astro` is the default/general project card and should not regain archive-only variant branches.
 - `ProjectCardMedia.astro` and `ProjectCardContent.astro` are shared internals for default and archive project cards. Keep wrapper components separate and move shared card anatomy into these internals when it applies to both variants.
 - Archive-specific card CSS lives with homepage/archive styling, while general project-card CSS remains in `src/styles/components/project-card.css`.

@@ -105,8 +105,10 @@
 }
 
 .contact-portrait {
-  width: 112px;
-  height: 112px;
+  width: clamp(112px, 12vw, 136px);
+  height: auto;
+  align-self: stretch;
+  contain: size;
   border-radius: 28px;
   object-fit: cover;
   box-shadow: var(--shadow-icon);
