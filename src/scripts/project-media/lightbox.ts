@@ -1,4 +1,5 @@
 import type { ProjectMediaElements, ProjectMediaSlide, ProjectMediaState } from './helpers';
+import { clampPanOffset, minScale, nextZoomScale } from './lightbox-geometry';
 
 interface ProjectLightboxDialogOptions {
   elements: ProjectMediaElements;
@@ -7,8 +8,6 @@ interface ProjectLightboxDialogOptions {
   syncPlayback: () => void;
 }
 
-const minScale = 1;
-const maxScale = 4;
 const zoomStep = 0.25;
 const panStep = 48;
 // Arrow keys move the view toward the requested edge of the image.
@@ -52,10 +51,8 @@ export function createProjectLightboxDialog({
       return;
     }
 
-    const maxX = image.offsetWidth * (scale - 1) / 2;
-    const maxY = image.offsetHeight * (scale - 1) / 2;
-    offsetX = Math.max(-maxX, Math.min(maxX, offsetX));
-    offsetY = Math.max(-maxY, Math.min(maxY, offsetY));
+    offsetX = clampPanOffset(offsetX, image.offsetWidth, scale);
+    offsetY = clampPanOffset(offsetY, image.offsetHeight, scale);
 
     image.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) scale(${scale})`;
     stage.classList.toggle('is-zoomed', scale > minScale);
@@ -99,7 +96,7 @@ export function createProjectLightboxDialog({
   };
 
   const zoomBy = (delta: number) => {
-    scale = Math.min(maxScale, Math.max(minScale, Number((scale + delta).toFixed(2))));
+    scale = nextZoomScale(scale, delta);
     updateTransform();
   };
 
