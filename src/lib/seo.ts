@@ -58,7 +58,7 @@ export function buildServiceStructuredData(service: Service, site: URL | undefin
       '@id': `${pageUrl}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Portfolio', item: siteUrl },
-        { '@type': 'ListItem', position: 2, name: 'Services', item: absoluteUrl('/#services', site) },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: absoluteUrl('/services/', site) },
         { '@type': 'ListItem', position: 3, name: service.title, item: pageUrl },
       ],
     },

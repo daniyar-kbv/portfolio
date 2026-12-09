@@ -57,7 +57,7 @@ This file captures project knowledge and decisions that should survive across ch
   - close on link click,
   - left-aligned full-width menu rows.
 - Navigation links to Home, Services, Work, About & Experience, and Contact. Home leads with UniClub, Blackville, and MountainXperience Tracking in a three-card row. Use transparent website thumbnails for cards. MountainXperience uses the satellite route phone from the transparent website banner. Explore my work uses two equal columns, and Services links three cards to matching directory sections. The grids stack on phones. Preserve project URLs and legacy homepage anchors.
-- Services groups mobile product development, backend/API work, and AI features and automation. Retain native iOS, payments, and modernization specialties.
+- The Services directory uses the compact Work and About hero. Its four cards cover mobile product development, backend and API integration, mobile AI, and standalone workflow automation. Each card opens its service, with the project name as a separate link and a one-sentence caption describing Dan's contribution. Keep native iOS, payments, and modernization specialties below. Header Contact on this page points to its own contact section.
 - Homepage hero sizing is content-driven with the existing minimum-height treatment so the longer role/supporting copy remains visible on narrow screens.
 - Group Work cards by responsibility. In each project's `workCardSummary`, describe what someone could do with the product and what Dan personally built or contributed. Show the full summary at every width. For team projects, distinguish Dan's part from the team's result.
 - About & Experience uses the compact Work hero and centers the page content. Lead with AirbaFresh as the iOS leadership example. For each experience entry, show the role, then company and dates, then one concrete contribution.
@@ -93,9 +93,9 @@ This file captures project knowledge and decisions that should survive across ch
   - `Legacy`
   - `AI`
 - Homepage positioning, proof points, selected-proof slugs, and project-outcome copy live in `src/data/homepage.ts`. Its service cards derive from `src/data/services.ts`.
-- `src/data/services.ts` owns the six service records: card copy, metadata, buyer problem, technical scope, approach, contextual project proof, related-service slugs, and contact prompt. `src/pages/services/[slug].astro` is the shared static route/template with component-local styling and existing semantic tokens; do not duplicate it into six implementations.
-- Service routes use trailing slashes: `/services/mobile-app-development/`, `/services/ios-app-development/`, `/services/app-rescue-modernization/`, `/services/storekit-payments-monetization/`, `/services/mobile-backend-api-integration/`, `/services/ai-mobile-app-integration/`.
-- Each service contains 2–4 public case-study links. Missing proof or related-service targets fail the build. HashtagGenerator is direct AI API proof delivered as a buildable project, not an App Store launch. The AI page explicitly labels Stop Overthinking as non-AI supporting persistence/paid-access proof. Do not imply that integration of HashtagGenerator's existing API included building or training its backend model.
+- `src/data/services.ts` owns the service records: card copy, metadata, buyer problem, technical scope, approach, contextual project proof, related-service slugs, and contact prompt. `src/pages/services/[slug].astro` is the shared static route/template with component-local styling and existing semantic tokens; do not duplicate it into separate implementations.
+- Service routes use trailing slashes: `/services/mobile-app-development/`, `/services/ios-app-development/`, `/services/app-rescue-modernization/`, `/services/storekit-payments-monetization/`, `/services/mobile-backend-api-integration/`, `/services/ai-mobile-app-integration/`, `/services/workflow-automation/`.
+- Link relevant evidence on each service. Workflow automation uses Kaztour. HashtagGenerator integrated OpenAI directly into iOS and was handed over as an Xcode project. Use the App Store names for the two journals.
 - Archive sections and category taxonomy live in `src/data/project-taxonomy.ts`.
 - Owner/contact/meta data live in `src/data/identity.ts`.
 - Runtime asset paths live in `src/data/assets.ts`.
@@ -333,7 +333,7 @@ Important checks already covered:
 - project banner lightbox keyboard behavior,
 - reduced motion disables parallax,
 - built HTML contains homepage/project SEO metadata, JSON-LD, canonical links, favicon links, and valid related case-study links,
-- all six service routes have unique metadata, canonical/social URLs, Service/provider/breadcrumb data, homepage links, valid proof links, related services, contact, and sitemap coverage; SEO tests honor `SITE_URL` so an alternate-origin build can verify portability,
+- all service routes have unique metadata, canonical/social URLs, Service/provider/breadcrumb data, homepage links, valid proof links, related services, contact, and sitemap coverage; SEO tests honor `SITE_URL` so an alternate-origin build can verify portability,
 - visual snapshots for homepage and representative project pages.
 
 ## Commit And Workflow Rules

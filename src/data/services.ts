@@ -163,4 +163,16 @@ export const services: Service[] = [
     related: ['mobile-backend-api-integration', 'storekit-payments-monetization', 'ios-app-development'],
     contact: 'Tell me what the AI feature should help users do, which API you plan to use, and how access will be paid for or limited.',
   },
+  {
+    slug: 'workflow-automation', title: 'Workflow automation', icon: 'server.rack',
+    summary: 'Connect conversations, business rules, and CRM records.',
+    seoTitle: 'Workflow Automation and CRM Integration | Dan Kurman',
+    description: 'Turn customer messages into structured inquiries for your team. See how I connected Telegram intake, voice transcription, and Bitrix24 for Kaztour.',
+    heading: 'From a customer message to a booking inquiry.',
+    introduction: 'When an agent has to read a message, ask for missing details, and type the result into a CRM, the handoff takes time. I build the intake and integration around the information the agent actually needs.',
+    scope: [{title:'Capture the request',text:'Start with the customer’s own words. A typed message or voice transcription can supply several fields at once.'},{title:'Ask for missing details',text:'Define which fields the team needs, ask a follow-up when a detail is missing, and give the customer a chance to check the request.'},{title:'Hand off to the team',text:'Map the confirmed details to the destination system so an agent can pick up the inquiry with its context.'}],
+    approach:{title:'Start with a real inquiry',text:'Bring a typical message, the follow-up questions your team asks, and the record they need at the end. Those examples define the workflow and its acceptance checks.'},
+    proof:[{slug:'kaz-tour-telegram-bot',label:'Travel agency intake',text:'I built a Telegram bot that extracted trip details, asked follow-up questions, and sent the inquiry to a travel agent in Bitrix24.'}],
+    related:['mobile-backend-api-integration','ai-mobile-app-integration'],contact:'Tell me which manual handoff you want to improve.',
+  },
 ];

@@ -1,0 +1,125 @@
+---
+import Landing from '../../layouts/Landing.astro';
+import LandingHero from '../../components/LandingHero.astro';
+import { servicePath } from '../../data/services';
+
+const cards = [
+  {
+    title: 'Mobile product development for iOS and Android',
+    slug: 'mobile-app-development',
+    icon: 'iphone.gen3',
+    description: 'I can take a product from requirements and UX/UI design through implementation, testing, and submission to the App Store and Google Play.',
+    project: { name: 'UniClub', slug: 'uniclub', detail: 'I built the iOS and Android app parents used to find classes and request a booking.' },
+  },
+  {
+    title: 'Backend development and API integration',
+    slug: 'mobile-backend-api-integration',
+    icon: 'server.rack',
+    description: 'I build the services behind mobile products and connect existing APIs to the screens that depend on them.',
+    project: { name: 'Blackville', slug: 'blackville', detail: 'I rebuilt checkout in the iOS app and moved Stripe payment verification to the PHP backend.' },
+  },
+  {
+    title: 'Mobile AI features',
+    slug: 'ai-mobile-app-integration',
+    icon: 'wand.and.sparkles',
+    description: 'I connect AI models to mobile apps and build the screens where people enter a prompt, review a result, and use it.',
+    project: { name: 'HashtagGenerator', slug: 'hashtaggenerator', detail: 'I built the iPhone app that turned a keyword or photo into hashtags and let users buy more credits.' },
+  },
+  {
+    title: 'Standalone workflow automation',
+    slug: 'workflow-automation',
+    icon: 'wrench.and.screwdriver',
+    description: 'I automate the steps between a customer’s message and the software your team uses to follow up.',
+    project: { name: 'Kaztour', slug: 'kaz-tour-telegram-bot', detail: 'I built a Telegram bot that asked travelers for missing trip details and sent booking inquiries to Bitrix24.' },
+  },
+];
+
+const specialties = [
+  ['Native iOS development', 'ios-app-development'],
+  ['Payments and monetization', 'storekit-payments-monetization'],
+  ['App rescue and modernization', 'app-rescue-modernization'],
+] as const;
+---
+<Landing heading="Services" canonicalPath="/services/" description="I can own a mobile product or join your team to deliver a particular feature or integration.">
+  <LandingHero
+    slot="intro"
+    heading="Services"
+    introduction="I build mobile apps for iOS and Android, with native iOS as my deepest specialty. I can take a product from design through release or join your team to build a feature, connect a backend, or automate a workflow."
+  />
+  <div class="section-divider"></div>
+  <div class="section-inner service-panels">
+    {cards.map(({ title, slug, icon, description, project }) => (
+      <section id={slug} class="home-service-card service-panel">
+        <span class="home-service-glyph" aria-hidden="true">
+          <span class="home-service-glyph-symbol" style={`--service-symbol-url: url('/assets/sf-symbols/${icon}.svg')`}></span>
+        </span>
+        <h2><a href={servicePath(slug)}>{title}</a></h2>
+        <p>{description}</p>
+        <div class="project-example">
+          <a href={`/projects/${project.slug}`}>{project.name}</a>
+          <span>{project.detail}</span>
+        </div>
+      </section>
+    ))}
+    <section id="ios-app-development" class="specialties">
+      <h2>Specialties</h2>
+      <p>I can help with native iOS work, payment problems, or an app you’ve inherited.</p>
+      <div class="service-links">
+        {specialties.map(([label, slug]) => <a href={servicePath(slug)}>{label}</a>)}
+      </div>
+    </section>
+  </div>
+</Landing>
+
+<style>
+  .service-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding-block: clamp(24px, 4vw, 44px);
+    text-align: center;
+  }
+  .service-panel {
+    position: relative;
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    justify-items: center;
+    row-gap: 10px;
+  }
+  .service-panel .home-service-glyph { margin-bottom: 8px; }
+  .service-panel h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+  }
+  h2 { font-size: clamp(18px, 2vw, 22px); font-weight: 600; line-height: 1.18; text-wrap: balance; }
+  .project-example a, .service-links a { color: var(--color-accent); }
+  .service-panel p { margin: 0; text-wrap: pretty; }
+  .project-example {
+    display: grid;
+    justify-items: center;
+    align-self: start;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .project-example a { position: relative; z-index: 1; font-weight: 600; }
+  .project-example span { color: var(--color-text-muted); text-wrap: balance; }
+  a:is(:hover, :focus-visible) { color: var(--color-accent-hover); }
+  .specialties { grid-column: 1 / -1; display: grid; gap: 6px; padding-block: 18px; }
+  .specialties h2 { font-size: 18px; }
+  .specialties p { color: var(--color-text-muted); font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+  .service-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; }
+  .service-links a { padding-block: 5px; font-size: 14px; font-weight: 600; }
+  @media (max-width: 760px) {
+    .service-panels { grid-template-columns: minmax(0, 1fr); }
+    .service-links { flex-direction: column; align-items: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .service-panel { transition: none; }
+    .service-panel:is(:hover, :focus-within, :active) { transform: none; }
+  }
+</style>

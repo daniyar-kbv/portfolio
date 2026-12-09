@@ -27,6 +27,40 @@ test('homepage service cards link to the three directory sections', async ({ pag
   }
 });
 
+test('service directory links navigate to their matching page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const service of services) {
+    await page.goto('/services/', { waitUntil: 'domcontentloaded' });
+    await page.locator('main').locator(`a[href="${servicePath(service.slug)}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`${servicePath(service.slug)}$`));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(service.heading);
+  }
+});
+
+test('service card padding opens the service and the project link is a separate tab stop', async ({ page }) => {
+  await page.goto('/services/');
+  const card = page.locator('#mobile-app-development');
+  const links = card.getByRole('link');
+  await expect(links).toHaveCount(2);
+  await card.click({ position: { x: 12, y: 12 } });
+  await expect(page).toHaveURL(/\/services\/mobile-app-development\/$/);
+  await page.goBack();
+  await links.first().focus();
+  await page.keyboard.press('Tab');
+  await expect(links.last()).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/projects\/uniclub\/?$/);
+});
+
+test('Services header Contact jumps to the directory contact section', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/services/');
+  await page.getByRole('button', { name: 'Open navigation menu' }).click();
+  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Contact' }).click();
+  await expect(page).toHaveURL(/\/services\/#contact$/);
+  await expect(page.locator('#contact a[href^="mailto:"]')).toBeInViewport();
+});
+
 async function openSlackLessProject(page: Page) {
   await page.setViewportSize({ width: 1512, height: 900 });
   await page.goto('/projects/slackless', { waitUntil: 'domcontentloaded' });

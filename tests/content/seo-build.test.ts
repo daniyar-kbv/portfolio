@@ -122,20 +122,22 @@ function assertProjectSeo(html: string) {
   }
 }
 
-async function assertServiceSeo() {
+async function assertServiceSeo(homepageHtml: string) {
   const expectedSlugs = [
     'mobile-app-development', 'ios-app-development', 'app-rescue-modernization',
-    'storekit-payments-monetization', 'mobile-backend-api-integration', 'ai-mobile-app-integration',
+    'storekit-payments-monetization', 'mobile-backend-api-integration', 'ai-mobile-app-integration', 'workflow-automation',
   ];
   const actualSlugs = services.map((service) => service.slug);
   if (actualSlugs.length !== expectedSlugs.length || expectedSlugs.some((slug) => !actualSlugs.includes(slug))) {
-    addFailure('services', 'the six approved service routes must exist exactly once');
+    addFailure('services', 'the approved service routes must exist exactly once');
   }
   const titles = new Set<string>();
   const descriptions = new Set<string>();
   const sitemapFiles = (await readdir(distDir)).filter((file) => /^sitemap-\d+\.xml$/.test(file));
   const sitemap = (await Promise.all(sitemapFiles.map((file) => readFile(path.join(distDir, file), 'utf8')))).join('');
   const sitemapUrls = new Set(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]));
+  const homepageServices = await readBuiltHtml('services', 'services/index.html');
+  expectIncludes('homepage', homepageHtml, 'href="/services/"', 'missing Services hub');
 
   for (const service of services) {
     const scope = `services/${service.slug}/index.html`;
@@ -160,6 +162,7 @@ async function assertServiceSeo() {
     expectIncludes(scope, html, 'name="twitter:card" content="summary_large_image"', 'missing Twitter card');
     const headings = Array.from(html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g));
     if (headings.length !== 1 || headings[0][1] !== escapeHtml(service.heading)) addFailure(scope, 'expected one descriptive H1');
+    expectIncludes(scope, homepageServices, `href="${servicePath(service.slug)}"`, 'homepage card does not link to the service');
     if (!sitemapUrls.has(canonical)) addFailure(scope, 'service canonical is missing from the sitemap');
 
     const nodes = parseJsonLd(scope, html);
@@ -172,7 +175,7 @@ async function assertServiceSeo() {
     }
     const breadcrumb = nodes.find((node) => node['@type'] === 'BreadcrumbList');
     const items = breadcrumb?.itemListElement as Array<Record<string, unknown>> | undefined;
-    if (items?.length !== 3 || items[0]?.item !== url('/') || items[1]?.item !== url('/#services') || items[2]?.item !== canonical) {
+    if (items?.length !== 3 || items[0]?.item !== url('/') || items[1]?.item !== url('/services/') || items[2]?.item !== canonical) {
       addFailure(scope, 'service breadcrumb URLs are incorrect');
     }
     if (/"(?:aggregateRating|review|offers|price|areaServed|address)"/.test(JSON.stringify(nodes))) {
@@ -180,8 +183,8 @@ async function assertServiceSeo() {
     }
     const proofSection = html.match(/<section id="service-proof"[\s\S]*?<\/section>/)?.[0] || '';
     const projectLinks = Array.from(proofSection.matchAll(/<a\b[^>]*href="\/projects\/([^"/]+)"/g), (match) => match[1]);
-    if (projectLinks.length < 2 || projectLinks.length > 4 || new Set(projectLinks).size !== projectLinks.length) {
-      addFailure(scope, 'expected 2–4 distinct, crawlable proof links');
+    if (projectLinks.length < (service.slug === 'workflow-automation' ? 1 : 2) || projectLinks.length > 4 || new Set(projectLinks).size !== projectLinks.length) {
+      addFailure(scope, 'expected distinct, crawlable proof links');
     }
     for (const item of service.proof) {
       if (!projectLinks.includes(item.slug)) addFailure(scope, `missing proof link: ${item.slug}`);
@@ -232,7 +235,7 @@ async function assertRelatedLinks() {
 
 const homepageHtml = await readBuiltHtml('dist/index.html', 'index.html');
 assertHomepageSeo(homepageHtml);
-await assertServiceSeo();
+await assertServiceSeo(homepageHtml);
 
 const blackvilleHtml = await readBuiltHtml('dist/projects/blackville/index.html', 'projects/blackville/index.html');
 assertProjectSeo(blackvilleHtml);
