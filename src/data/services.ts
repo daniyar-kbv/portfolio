@@ -12,6 +12,8 @@ type ServiceListing = {
   project: { name: string; slug: string; detail: string };
 };
 
+type ProjectProof = { slug: string; label: string; text: string };
+
 export type Service = {
   slug: string;
   title: string;
@@ -25,7 +27,8 @@ export type Service = {
   introduction: string;
   scope: Array<{ title: string; text: string }>;
   scopeTitle: string;
-  proof: Array<{ slug: string; label: string; text: string }>;
+  featuredProof: ProjectProof;
+  supportingProof: ProjectProof[];
   related: string[];
   contact: string;
 };
@@ -56,8 +59,8 @@ export const services: Service[] = [
       { title: "Build the app and its backend", text: "I can build native apps or share code across iOS and Android. I choose the approach with your team based on the screens, device features and code you already have, then connect the app to the accounts, data and services it needs." },
       { title: "Test, submit and keep improving", text: "I test the main flows on devices, prepare the builds for App Store and Google Play submission, and work through feedback. I can stay involved after release or hand the product over to your team." },
     ],
-    proof: [
-      { slug: "uniclub", label: "From class search to booking request", text: "Parents could filter classes by age and schedule and request a place. I built the iOS and Android app with React Native and Expo, and the Django and PostgreSQL backend that recorded each request." },
+    featuredProof: { slug: "uniclub", label: "From class search to booking request", text: "Parents could filter classes by age and schedule and request a place. I built the iOS and Android app with React Native and Expo, and the Django and PostgreSQL backend that recorded each request." },
+    supportingProof: [
       { slug: "mountainxperience-tracking", label: "Native apps for mountain guides", text: "I built native iOS and Android apps and the Firebase backend that alerted the team when a guide was overdue." },
       { slug: "blackville", label: "Taking over an existing product", text: "I stabilized the inherited marketplace for release, then rebuilt checkout once customers started ordering." },
     ],
@@ -80,8 +83,8 @@ export const services: Service[] = [
       { title: "Extend an existing app", text: "I work in SwiftUI or UIKit to fit the app you have. I can add StoreKit purchases, private CloudKit sync, or a Swift component to an older Objective-C app while preserving access for existing users." },
       { title: "Work through device and release issues", text: "I use device builds and TestFlight to check the things previews miss, including permissions, restored purchases and data after a reinstall. I can also handle signing, entitlements and App Store submission." },
     ],
-    proof: [
-      { slug: "airbafresh", label: "Leading iOS through the first release", text: "I led iOS development from architecture through the first release. I built the catalog and checkout around the warehouse serving each shopper’s address, so people ordered groceries their warehouse could deliver." },
+    featuredProof: { slug: "airbafresh", label: "Leading iOS through the first release", text: "I led iOS development from architecture through the first release. I built the catalog and checkout around the warehouse serving each shopper’s address, so people ordered groceries their warehouse could deliver." },
+    supportingProof: [
       { slug: "stop-overthinking", label: "Private journal sync", text: "I built writing history with SwiftData and checked that private CloudKit entries could be restored through TestFlight." },
       { slug: "kalyan-studio-apps", label: "Swift in an Objective-C music app", text: "I introduced StoreKit 2 through a Swift bridge and restored access for musicians who had bought the original paid apps." },
     ],
@@ -103,8 +106,8 @@ export const services: Service[] = [
       { title: "Agree on the release blockers", text: "I show you which problems stop someone completing a core task, what can wait, and how we can check each repair. If replacing a dependency is enough, we can keep the parts of the app that already work." },
       { title: "Check existing users can carry on", text: "I test the repaired journey on a fresh install and, where relevant, as an existing user with saved data or purchases. Then I prepare a build for feedback before submission." },
     ],
-    proof: [
-      { slug: "blackville", label: "Getting an inherited marketplace to release", text: "I took over Blackville’s iOS app, fixed crashes that interrupted shopping, and worked with the founder through TestFlight and App Store release. The checkout rebuild came later, after customers started placing orders." },
+    featuredProof: { slug: "blackville", label: "Getting an inherited marketplace to release", text: "I took over Blackville’s iOS app, fixed crashes that interrupted shopping, and worked with the founder through TestFlight and App Store release. The checkout rebuild came later, after customers started placing orders." },
+    supportingProof: [
       { slug: "snowdon-summit-weather", label: "Replacing a discontinued weather feed", text: "I rebuilt the weather utility after its API was discontinued and worked through App Store validation issues." },
       { slug: "kalyan-studio-apps", label: "Preserving access during a migration", text: "I repaired the purchase layer so musicians who had paid for the original apps could still open their library." },
     ],
@@ -125,8 +128,8 @@ export const services: Service[] = [
       { title: "Digital purchases and restores", text: "I connect the paywall to products, transaction updates and access checks. A musician who reinstalls your app should be able to recover their library. Someone buying consumable credits needs a balance that reflects the completed purchase." },
       { title: "Marketplace checkout", text: "For physical goods, checkout has to agree with the backend on the price, address and order. I connect Stripe PaymentSheet and Apple Pay to server-side verification, including recovery when payment succeeds and the app closes before confirmation." },
     ],
-    proof: [
-      { slug: "kalyan-studio-apps", label: "Musicians could preview and buy new recordings without losing their library.", text: "The client brought me back to rebuild the paywall and add previews and purchases for the Heritage Collection across iOS and Android. I preserved the earlier StoreKit migration and legacy buyer access on iOS, and tested purchases across four Android apps." },
+    featuredProof: { slug: "kalyan-studio-apps", label: "Musicians could preview and buy new recordings without losing their library.", text: "The client brought me back to rebuild the paywall and add previews and purchases for the Heritage Collection across iOS and Android. I preserved the earlier StoreKit migration and legacy buyer access on iOS, and tested purchases across four Android apps." },
+    supportingProof: [
       { slug: "blackville", label: "From a Stripe payment to a marketplace order", text: "I rebuilt the iOS checkout and PHP payment verification so an order could be recovered from the server after an interrupted checkout." },
       { slug: "hashtaggenerator", label: "Buying credits for a mobile AI feature", text: "I connected StoreKit 2 credit packs to the app’s local wallet so people could pay for more generations." },
     ],
@@ -155,8 +158,8 @@ export const services: Service[] = [
       { title: "Trace an unreliable integration", text: "I follow one real request from the app to the server and back. For checkout, that means checking what the payment provider confirmed, what the backend stored, and what the customer sees if they reopen the app." },
       { title: "Run work after the app closes", text: "I build the server-side jobs, callbacks and notifications a phone cannot reliably handle alone. I define what happens when a request arrives twice or a device goes offline before receiving an update." },
     ],
-    proof: [
-      { slug: "blackville", label: "Verifying marketplace orders on the server", text: "After Blackville launched and customers started ordering, I rebuilt checkout across iOS and PHP. I integrated Stripe PaymentSheet and Apple Pay, and moved payment verification to the server so an interrupted checkout could still produce an order." },
+    featuredProof: { slug: "blackville", label: "Verifying marketplace orders on the server", text: "After Blackville launched and customers started ordering, I rebuilt checkout across iOS and PHP. I integrated Stripe PaymentSheet and Apple Pay, and moved payment verification to the server so an interrupted checkout could still produce an order." },
+    supportingProof: [
       { slug: "uniclub", label: "Django APIs for class bookings", text: "I built the Django and PostgreSQL backend that supplied class schedules and recorded booking requests from parents." },
       { slug: "mountainxperience-tracking", label: "Overdue alerts with Firebase", text: "I connected the native apps to Firestore and Cloud Functions so the team could receive an alert when a guide missed the expected return time." },
     ],
@@ -183,9 +186,8 @@ export const services: Service[] = [
       { title: "Design the input and result", text: "I start with real examples of what people will enter and what a useful answer looks like. I build the input, permissions and result screens around that task, including the option to save or copy a result." },
       { title: "Handle waiting, retries and credits", text: "We decide what happens if generation fails or someone closes the app mid-request. I can connect a backend proxy for provider credentials and usage limits, and integrate credit purchases when generation is paid." },
     ],
-    proof: [
-      { slug: "hashtaggenerator", label: "From a keyword or photo to hashtags", text: "I built the iPhone app that let people generate hashtags from text or a photo, copy the ones they wanted, and buy more credits. I integrated OpenAI, saved results with SwiftData, and handed the client the buildable Xcode project." },
-    ],
+    featuredProof: { slug: "hashtaggenerator", label: "From a keyword or photo to hashtags", text: "I built the iPhone app that let people generate hashtags from text or a photo, copy the ones they wanted, and buy more credits. I integrated OpenAI, saved results with SwiftData, and handed the client the buildable Xcode project." },
+    supportingProof: [],
     related: ['mobile-backend-api-integration', 'storekit-payments-monetization', 'ios-app-development'],
     contact: "Tell me what people will give the feature and what they should be able to do with the result.",
   },
@@ -210,9 +212,8 @@ export const services: Service[] = [
       { title: "What information is usually missing?", text: "I look at the questions your team asks before it can move a request forward. The workflow can pick up details the customer already supplied and ask only for what is missing." },
       { title: "What does your team need before it can act?", text: "I work with the person who handles the request to define what they need in their CRM or task list. We test a sample together and check whether they can take the next step without reopening the original conversation." },
     ],
-    proof: [
-      { slug: "kaz-tour-telegram-bot", label: "Travel inquiries from Telegram to Bitrix24", text: "I built Kaztour’s Telegram bot so travelers could describe a trip and an agent could pick up the booking inquiry in Bitrix24. The bot gathered the missing details before the handoff." },
-    ],
+    featuredProof: { slug: "kaz-tour-telegram-bot", label: "Travel inquiries from Telegram to Bitrix24", text: "I built Kaztour’s Telegram bot so travelers could describe a trip and an agent could pick up the booking inquiry in Bitrix24. The bot gathered the missing details before the handoff." },
+    supportingProof: [],
     related: ['mobile-backend-api-integration','ai-mobile-app-integration'],
     contact: "Tell me which manual handoff takes time and what the person receiving it needs.",
   },

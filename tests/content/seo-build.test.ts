@@ -196,15 +196,17 @@ async function assertServiceSeo(homepageHtml: string) {
       addFailure(scope, 'missing return link to the Services directory');
     }
     const projectLinks = Array.from(body.matchAll(/href="\/projects\/([^"/]+)\/"/g), match => match[1]);
-    const expected = service.proof.map(item => item.slug);
+    const proof = [service.featuredProof, ...service.supportingProof];
+    const expected = proof.map(item => item.slug);
     const supportingWork = body.match(/<section id="more-work"[\s\S]*?<\/section>/)?.[0] ?? '';
     const supportingCards = Array.from(supportingWork.matchAll(/<a\b[^>]*class="work-card"[^>]*>[\s\S]*?<\/a>/g));
-    if (supportingCards.length !== expected.length - 1) addFailure(scope, 'supporting projects must use related Work cards');
+    if (supportingCards.length !== service.supportingProof.length) addFailure(scope, 'supporting projects must use related Work cards');
+    if (!service.supportingProof.length && supportingWork) addFailure(scope, 'empty supporting work section');
     if (projectLinks[0] !== leadProjects[service.slug] || projectLinks.join() !== expected.join() || new Set(expected).size !== expected.length) {
       addFailure(scope, 'wrong featured project or supporting case studies');
     }
     if (body.indexOf('id="service-proof"') < 0 || body.indexOf('id="service-proof"') > body.indexOf('id="service-scope"')) addFailure(scope, 'featured work must precede service scope');
-    for (const item of service.proof) {
+    for (const item of proof) {
       await readBuiltHtml(scope, `projects/${item.slug}/index.html`);
       expectIncludes(scope, body, escapeHtml(item.text), `missing evidence context for ${item.slug}`);
     }

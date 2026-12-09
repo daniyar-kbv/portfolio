@@ -19,9 +19,10 @@ export function getStaticPaths() {
 interface Props { service: Service }
 const { service } = Astro.props;
 const requireProject = createProjectLookup(await getCollection('projects'), Astro.url.pathname);
-const proof = service.proof.map(item => ({ ...item, project: requireProject(item.slug) }));
-const [featured, ...supporting] = proof;
-const thumbnail = selectProjectCardImage(featured.project);
+const featured = service.featuredProof;
+const featuredProject = requireProject(featured.slug);
+const supporting = service.supportingProof.map(item => ({ project: requireProject(item.slug), text: item.text }));
+const thumbnail = selectProjectCardImage(featuredProject);
 const related = service.related.map((slug) => {
   const relatedService = services.find((entry) => entry.slug === slug);
   if (!relatedService || slug === service.slug) throw new Error(`Invalid related service: ${slug}`);
@@ -49,13 +50,13 @@ const related = service.related.map((slug) => {
     <section id="service-proof" class="section-inner feature-wrap" aria-labelledby="featured-title">
       <a class="home-featured-proof-card service-feature interactive-card" href={`/projects/${featured.slug}/`}>
         <header class="feature-header">
-          <p class="home-proof-project-label">{featured.project.data.title}</p>
+          <p class="home-proof-project-label">{featuredProject.data.title}</p>
           <h2 id="featured-title" class="section-title">{featured.label}</h2>
         </header>
         {thumbnail && <img class="feature-image" {...await cardImage(thumbnail)} alt="" decoding="async" />}
         <div class="feature-story">
           <p>{featured.text}</p>
-          <span class="detail-link">Read the {featured.project.data.title} case study</span>
+          <span class="detail-link">Read the {featuredProject.data.title} case study</span>
         </div>
       </a>
     </section>
