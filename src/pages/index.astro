@@ -6,6 +6,7 @@ import SectionShell from '../components/SectionShell.astro';
 import SelectedProofSection from '../components/SelectedProofSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { siteAssets } from '../data/assets';
+import { workGroups } from '../data/work-groups';
 import { serviceListings, servicePath } from '../data/services';
 import {
   compactProofSlugs,
@@ -21,6 +22,9 @@ import { absoluteUrl, buildHomepageStructuredData } from '../lib/seo';
 const requireProject = createProjectLookup(await getCollection('projects'), Astro.url.pathname);
 const featuredProofProjects = featuredProofSlugs.map(requireProject);
 const compactProofProjects = compactProofSlugs.map(requireProject);
+const legacyBookmarks = workGroups.flatMap(({ id, legacyBookmarks }) =>
+  legacyBookmarks.map(hash => [hash, id])
+);
 const canonicalUrl = absoluteUrl('/', Astro.site);
 const homepageStructuredData = buildHomepageStructuredData({
   pageUrl: canonicalUrl,
@@ -89,14 +93,10 @@ const homepageStructuredData = buildHomepageStructuredData({
     </SectionShell>
 
     <ContactSection />
-    <script is:inline>
+    <script is:inline define:vars={{ legacyBookmarks }}>
       // Bookmarks from the former homepage archive now open the matching Work group.
+      const groups = new Map(legacyBookmarks);
       function openLegacyWorkGroup() {
-        const groups = new Map([
-          ['#flagship', 'uniclub'], ['#production', 'uniclub'],
-          ['#backend', 'blackville'], ['#legacy', 'blackville'],
-          ['#ai', 'apprevshare-ios-sdk'],
-        ]);
         const group = groups.get(location.hash);
         if (group) location.replace('/work/#' + group);
       }

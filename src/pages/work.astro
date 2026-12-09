@@ -5,37 +5,18 @@ import SectionShell from '../components/SectionShell.astro';
 import WorkProjectCard from '../components/WorkProjectCard.astro';
 import LandingHero from '../components/LandingHero.astro';
 import { createProjectLookup } from '../lib/projects';
+import { workGroups } from '../data/work-groups';
 
 const description = 'Choose a project by the kind of responsibility you need, from building a first release to adding a feature to an established product.';
 const requireProject = createProjectLookup(await getCollection('projects'), Astro.url.pathname);
-const groups = [
-  {
-    id: 'uniclub',
-    title: 'Products I built or led',
-    linkLabel: 'Products I built or led',
-    slugs: ['uniclub','airbafresh','slackless','24goals','kex','mountainxperience-tracking','end-of-day','stop-overthinking'],
-  },
-  {
-    id: 'blackville',
-    title: 'Features, integrations, and product takeovers',
-    linkLabel: 'Features, integrations & takeovers',
-    slugs: ['blackville','kalyan-studio-apps','kaz-tour-telegram-bot','hashtaggenerator','snowdon-summit-weather','istokhome','mig','mentalmind','magazinchik'],
-  },
-  {
-    id: 'apprevshare-ios-sdk',
-    title: 'Developer tools and experiments',
-    linkLabel: 'Tools & experiments',
-    slugs: ['apprevshare-ios-sdk','devicecluster','swiftnetworkrouting','driver-drowsiness-detection','disaster-tweets','asl-recognition'],
-  },
-] as const;
 ---
 <Landing heading="Work" title="Mobile App Development Case Studies | Dan Kurman" description={description} canonicalPath="/work/">
   <LandingHero slot="intro" heading="Work" introduction={description}>
     <nav aria-label="Project groups" class="group-links">
-      {groups.map(({ id, linkLabel }) => <a class="text-link" href={`#${id}`}>{linkLabel}</a>)}
+      {workGroups.map(({ id, linkLabel }) => <a class="text-link" href={`#${id}`}>{linkLabel}</a>)}
     </nav>
   </LandingHero>
-  {groups.map(({ id, title, slugs }) => (
+  {workGroups.map(({ id, title, slugs }) => (
     <SectionShell id={id} title={title} class="work-group">
       <div class="work-grid">
         {slugs.map(slug => <WorkProjectCard project={requireProject(slug)} />)}

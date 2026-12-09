@@ -164,7 +164,7 @@ This file captures project knowledge and decisions that should survive across ch
   - `Daniyar Kurmanbayev` is the full/legal person name and `Dan Kurman` is the public/alternate name;
   - LinkedIn is the stable `sameAs` URL;
   - project `typeTags` and `techTags` are used as JSON-LD keywords.
-- Old homepage category fragments forward to the corresponding Work group. Preserve the current homepage section anchors as on-page destinations.
+- `src/data/work-groups.ts` owns each Work group's stable ID, legacy homepage bookmarks, navigation label, heading and ordered project slugs. Old bookmarks forward to the group ID. Preserve current homepage section anchors as on-page destinations.
 - Set `relatedProjectSlugs` in each case study to one to three other projects in reading order. Lead with work that addresses a similar buyer problem or demonstrates a similar responsibility. Each entry must be unique and point to an existing project.
 - Resolve curated project slugs for Home, Work, Services and related case studies with `createProjectLookup` in `src/lib/projects.ts`. Render references in their authored order. A missing entry fails the build with its slug and referring page.
 - Favicon/search asset set should include `32x32`, `96x96`, and `180x180` Apple touch icon PNG files. Runtime `.DS_Store` files should not exist under `public/`.
