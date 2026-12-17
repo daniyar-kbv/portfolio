@@ -1,5 +1,9 @@
 # Portfolio Context For Future Codex Sessions
 
+## Optional website analytics
+
+Start analytics on the first production visit without a banner. Keep Privacy settings collapsed in the footer. Respect owner exclusions and saved opt-outs, including earlier declines, until changed or site data is cleared. Localhost emits preview events to the console only. Production collection requires the exact dankurman.com origin and both PUBLIC_GA_MEASUREMENT_ID and PUBLIC_FIREBASE_API_KEY at build time. Disable enhanced measurement, Google Signals and advertising before enabling collection. Keep contact intent distinct from confirmed inquiries. Use published page paths and approved campaign values only.
+
 This file captures project knowledge and decisions that should survive across chats. Read it together with `AGENTS.md` and `README.md` before making portfolio, content, asset, or design changes.
 
 ## Source Of Truth

@@ -37,6 +37,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",
-    "@lucide/astro": "^1.14.0"
+    "@lucide/astro": "^1.14.0",
+    "firebase": "^13.5.1",
+    "web-vitals": "^6.2.3"
   }
 }

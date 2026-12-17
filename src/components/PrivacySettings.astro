@@ -1,0 +1,32 @@
+---
+const path = Astro.props.path as string;
+---
+<footer id="privacy" data-path={path} hidden>
+  <details>
+    <summary>Privacy settings</summary>
+    <div>
+      <label><input id="analytics-enabled" type="checkbox" /> Website analytics</label>
+      <p id="privacy-error" role="alert" hidden>Analytics is off for this page. Your browser couldn't save the setting.</p>
+      <p>Analytics starts automatically on your first visit. You can turn it off here for this browser. Clearing site data resets your choice.</p>
+      <p>I use Google Analytics for Firebase to improve this site. It uses cookies and collects a browser identifier, device information, approximate location, referral source, page views, performance data and interactions, including clicks on email and LinkedIn links. <a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer" target="_blank">How Google uses data</a></p>
+    </div>
+  </details>
+</footer>
+<script src="../scripts/analytics.ts"></script>
+<style>
+  footer { text-align: center; padding: 0 16px 24px; color: var(--color-text-muted); font-size: 14px; }
+  summary, label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; min-height: 44px; }
+  summary::-webkit-details-marker { display: none; }
+  div {
+    max-width: 32rem; margin: 0 auto;
+    background: var(--surface-card); text-align: left; padding: 20px;
+    border: 1px solid var(--color-border-strong); border-radius: 18px;
+    box-shadow: 0 8px 36px rgb(0 0 0 / 42%); line-height: 1.45;
+  }
+  label { color: var(--color-text); font-weight: 600; font-size: 18px; }
+  input { width: 20px; height: 20px; accent-color: var(--color-accent); cursor: pointer; }
+  p { margin-top: 6px; }
+  a { text-decoration: underline; }
+  summary:hover { color: var(--color-accent-hover); }
+  :is(input, summary, a):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+</style>

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
+import PrivacySettings from '../components/PrivacySettings.astro';
 import { siteAssets } from '../data/assets';
 import { siteMeta, siteOwner } from '../data/identity';
 import { absoluteUrl } from '../lib/seo';
@@ -49,6 +50,7 @@ const structuredDataJson =
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    {canonicalPath === '/' && <meta name="google-site-verification" content="_L5hsRSdgkKNlLO-3JDpw1CJcV99pfIjnPP75CtONSU" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="author" content={siteOwner.legalName} />
@@ -86,6 +88,7 @@ const structuredDataJson =
     </a>
     <SiteHeader />
     <slot />
+    <PrivacySettings path={canonicalPath ?? Astro.url.pathname} />
     <script src="../scripts/parallax-hero.ts"></script>
   </body>
 </html>
