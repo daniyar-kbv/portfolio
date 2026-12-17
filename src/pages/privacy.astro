@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteContact } from '../data/identity';
+---
+<BaseLayout
+  title="Privacy policy | Dan Kurman"
+  description="How I use analytics on dankurman.com, how to turn it off, and how to contact me about your data."
+  canonicalPath="/privacy/"
+>
+  <main id="content" data-privacy-policy class="mx-auto max-w-3xl px-6 py-12 sm:px-8 sm:py-16">
+    <h1 class="section-title">Privacy policy for dankurman.com</h1>
+    <section>
+      <h2>How I use website data</h2>
+      <p>I'm Daniyar Kurmanbayev, also known as Dan Kurman. I use Google Analytics for Firebase to understand how people find my work, which projects they read about and where they decide to contact me.</p>
+      <p>Analytics starts automatically on your first visit. Google uses cookies and browser identifiers to measure visits. The data includes device information, approximate location, referral source, campaign details, pages viewed, scrolling, interactions with project media and site performance. I measure clicks on email and LinkedIn links. Those clicks don't tell me whether you sent a message.</p>
+      <p>I have Google Signals and advertising features turned off. I've set event data retention to 14 months. Aggregated reports can remain available longer. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data</a> and <a href="https://support.google.com/analytics/answer/7667196?hl=en">how retention works</a>.</p>
+    </section>
+    <section>
+      <h2>Your choices</h2>
+      <p>Open Privacy settings at the bottom of any page and turn off Website analytics. This stops future measurement in that browser and removes the site's Google Analytics cookies. It doesn't erase earlier reports. The site saves your choice in browser storage. Clearing site data resets it. You can turn analytics back on at any time.</p>
+    </section>
+    <section>
+      <h2>Hosting and messages</h2>
+      <p>Cloudflare hosts this site and handles technical information such as your IP address and web requests to deliver and protect it. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
+      <p>If you email me or contact me through LinkedIn, I use what you share to reply and follow up about the opportunity. I keep inquiry notes separately from website analytics. External sites have their own privacy practices.</p>
+    </section>
+    <section id="privacy-contact">
+      <h2>Contact</h2>
+      <p>For questions about your data or to request access, correction or deletion, email <a href={`mailto:${siteContact.email}`}>{siteContact.email}</a>.</p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  section { margin-top: 2rem; }
+  h2 { font-size: 1.375rem; font-weight: 600; }
+  p { margin-top: .75rem; line-height: 1.65; color: var(--color-text-muted); }
+  a { color: var(--color-accent); text-decoration: underline; overflow-wrap: anywhere; }
+  a:hover, a:focus-visible { color: var(--color-accent-hover); }
+</style>

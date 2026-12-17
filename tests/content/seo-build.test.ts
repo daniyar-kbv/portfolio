@@ -242,6 +242,16 @@ for (const [project, service] of [
   check(file, $('.case-study-content a[href="' + servicePath(service) + '"]').length, 'missing contextual service link');
 }
 
+const policy = await readPage('privacy/index.html');
+check('privacy', canonical(policy) === url('/privacy/'), 'incorrect policy canonical');
+check('privacy', policy('main h1').text() === 'Privacy policy for dankurman.com', 'missing policy heading');
+check('privacy', policy('[data-privacy-policy] #privacy-contact a[href^="mailto:"]').length === 1, 'missing privacy contact');
+check('privacy', !policy('main').text().includes('Draft for review'), 'private review note published');
+for (const file of ['index.html', 'privacy/index.html', '404.html']) {
+  const $ = await readPage(file);
+  check(file, $('footer a[href="/privacy/"]').not('[hidden] a, details a').length === 1, 'policy must be accessible without JavaScript');
+}
+
 if (failures.length) {
   console.error('SEO build check failed:');
   failures.forEach(failure => console.error('- ' + failure));

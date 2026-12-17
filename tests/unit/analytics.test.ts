@@ -11,6 +11,7 @@ test('analytics uses published paths, approved campaigns and referrer origins on
 });
 
 test('contact intent excludes message contents and distinguishes project resources', () => {
+  assert.equal(linkEvent(new URL("mailto:privacy@example.org"), "privacy"), undefined);
   assert.deepEqual(linkEvent(new URL('mailto:someone@example.org?body=private'), 'hero'), ['contact_click', { method: 'email', placement: 'hero' }]);
   assert.equal(linkEvent(new URL('https://www.linkedin.com/in/example'), 'resource')?.[0], 'resource_click');
 });

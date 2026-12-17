@@ -44,7 +44,7 @@ function stop() {
 if (excluded()) {
   stop();
 } else if (local || enabled) {
-  footer.hidden = false;
+  footer.querySelector('details')!.hidden = false;
   toggle.checked = preferenceAllowsAnalytics();
   toggle.onchange = () => {
     error.hidden = true;
@@ -120,7 +120,8 @@ async function start() {
     if (!(event.target instanceof Element)) return;
     const link = event.target.closest('a');
     if (link && !footer.contains(link)) {
-      const placement = link.closest('#contact') ? 'contact' : link.closest('.site-header-shell') ? 'header'
+      const placement = link.closest('[data-privacy-policy]') ? 'privacy'
+        : link.closest('#contact') ? 'contact' : link.closest('.site-header-shell') ? 'header'
         : link.closest('.home-hero, .landing-hero') ? 'hero' : link.closest('.project-link-tile') ? 'resource' : 'body';
       const action = linkEvent(new URL(link.getAttribute('href')!, context.page_location), placement);
       if (action) record(...action);

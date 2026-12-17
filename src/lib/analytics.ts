@@ -25,6 +25,7 @@ export function pageContext(path: string, search: string, referrer: string) {
 }
 
 export function linkEvent(url: URL, placement: string): [string, Record<string, string>] | undefined {
+  if (placement === 'privacy') return;
   if (url.protocol === 'mailto:') return ['contact_click', { method: 'email', placement }];
   if (!['http:', 'https:'].includes(url.protocol)) return;
   if (placement === 'contact' && url.hostname === 'www.linkedin.com') {

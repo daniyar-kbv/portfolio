@@ -1,8 +1,9 @@
 ---
 const path = Astro.props.path as string;
 ---
-<footer id="privacy" data-path={path} hidden>
-  <details>
+<footer id="privacy" data-path={path}>
+  <a class="policy" href="/privacy/">Privacy policy</a>
+  <details hidden>
     <summary>Privacy settings</summary>
     <div>
       <label><input id="analytics-enabled" type="checkbox" /> Website analytics</label>
@@ -15,6 +16,8 @@ const path = Astro.props.path as string;
 <script src="../scripts/analytics.ts"></script>
 <style>
   footer { text-align: center; padding: 0 16px 24px; color: var(--color-text-muted); font-size: 14px; }
+  .policy { display: inline-flex; align-items: center; min-height: 44px; margin-inline: 10px; }
+  details:not([hidden]):not([open]) { display: inline-block; margin-inline: 10px; }
   summary, label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; min-height: 44px; }
   summary::-webkit-details-marker { display: none; }
   div {
@@ -27,6 +30,6 @@ const path = Astro.props.path as string;
   input { width: 20px; height: 20px; accent-color: var(--color-accent); cursor: pointer; }
   p { margin-top: 6px; }
   a { text-decoration: underline; }
-  summary:hover { color: var(--color-accent-hover); }
+  summary:hover, .policy:hover { color: var(--color-accent-hover); }
   :is(input, summary, a):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 </style>
