@@ -23,3 +23,11 @@ test('first visits default on while saved refusals remain off, including old six
   assert.equal(analyticsEnabled('broken'), false);
   assert.equal(analyticsEnabled('{}'), false);
 });
+
+test('Firebase owns the production page view and only preview logs one manually', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const source = await readFile(new URL('../../src/scripts/analytics.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(source, /record\(['"]page_view['"]\)/);
+  assert.match(source, /send_page_view: true/);
+  assert.match(source, /if \(local\) send\('page_view', context\)/);
+});

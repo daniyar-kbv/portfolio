@@ -105,7 +105,7 @@ async function start() {
         measurementId,
       });
       const instance = analytics.initializeAnalytics(app, { config: {
-        ...context, send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
+        ...context, send_page_view: true, allow_google_signals: false, allow_ad_personalization_signals: false,
       } });
       send = (name, data) => analytics.logEvent(instance, name, data);
     } catch { return; }
@@ -113,7 +113,8 @@ async function start() {
   function record(name: string, data: Record<string, unknown> = {}) {
     if (allowed() && !signal.aborted) send(name, { ...context, ...data });
   }
-  record('page_view');
+  // Firebase sends the production page view during initialization.
+  if (local) send('page_view', context);
   if (path === '/404') record('page_not_found');
   document.addEventListener('click', event => {
     if (!(event.target instanceof Element)) return;
