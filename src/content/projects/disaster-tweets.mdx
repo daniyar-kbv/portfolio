@@ -96,60 +96,14 @@
 }
 ---
 
-## Summary
+## When a disaster word is a figure of speech
 
-Built an NLP classifier to detect whether a tweet describes a real disaster. Started with classical ML baselines, then iterated through feature engineering, balancing, embeddings, and sequence models. Shipped a Django web demo to run predictions end-to-end.
-Key highlights:
-- Benchmarked classical pipelines vs neural models on the Kaggle dataset
-- Used text cleaning + SMOTE to stabilize training on an imbalanced target
-- Reached ~82% accuracy with a tuned neural approach and validated tradeoffs
+A tweet can describe a fire or call a performance “fire.” In this academic team project, I compared ways to tell whether a tweet was reporting a real disaster. We tested models based on word counts and TF-IDF alongside neural models that used word embeddings and word order.
 
-## Quick facts
+Removing URLs and usernames reduced the number of features and made training faster. It barely changed accuracy. We kept punctuation such as exclamation marks when it helped preserve the meaning of a message.
 
-- Role: ML Engineer (NLP) + Full-stack (demo web app)
-- Timeframe: Not specified
-- Platform: Web demo + model training notebooks
-- Status: Completed (academic project + demo)
-- Team: Team project
+## Deciding which tweets to flag
 
-## Problem
+Raising the confidence threshold reduced false alarms but also missed some real reports. I compared precision and recall to see how that choice affected the disaster category. Our best result was about 82% accuracy on the project’s evaluation data.
 
-- Disaster tweets are short, noisy, and full of slang, URLs, usernames, and emojis.
-- The dataset is imbalanced, so naive training skews toward “not disaster.”
-- For this use case, false positives are costly (bad alerts), so precision matters.
-
-## Solution
-
-Created a repeatable training pipeline: EDA → cleaning → balancing → baseline models → neural models. Tested CountVectorizer/TF-IDF pipelines with multiple classifiers, then moved to neural approaches with GloVe embeddings and sequence modeling (BiGRU). Tuned decision thresholds and probability aggregation to improve precision and overall accuracy. Packaged the best model flow into a Django web demo for interactive predictions.
-- Compared ANN (embeddings + dense) vs RNN (BiGRU) and selected based on metrics tradeoffs
-
-## Architecture
-
-- Data: Kaggle “NLP Getting Started” tweets dataset (train/test split provided)
-- Preprocess: lowercasing, URL/user removal, stopwords, punctuation rules, lemmatization
-- Balancing: SMOTE for minority class amplification during training
-- Baselines: CountVectorizer/TF-IDF → classifier (RF/LR/DT/NB) pipeline
-- Neural: TextVectorization → GloVe embedding → ANN and BiGRU variants
-- Inference: probability aggregation + tuned threshold → binary label
-- Demo: Django web app wrapper for prediction flow
-
-## Hard problems solved
-
-- Controlled noise without over-cleaning: removed junk tokens while keeping signal like “!” that impacts meaning
-- Stabilized training under class imbalance: used SMOTE and verified it improved validation behavior
-- Avoided “accuracy-only” optimization: explicitly compared precision/recall tradeoffs for disaster detection
-- Explored feature/compute tradeoffs: cleaning barely moved accuracy but reduced training time by shrinking feature space
-- Systematically tuned thresholds and probability aggregation to shift precision/recall to the target operating point
-- Evaluated model families (bag-of-words vs embeddings vs sequence models) to find what actually generalized
-
-## Impact / Results
-
-- Achieved best reported result of ~82% accuracy on the project’s evaluation setup
-- Improved disaster-class precision by tuning decision logic, accepting recall tradeoffs where appropriate
-- Delivered a working web demo that runs the full pipeline from raw text to prediction output
-
-## Tech stack
-
-- Architecture: TF-IDF/CountVectorizer baselines + ANN (GloVe) + BiGRU RNN
-- Backend/Infra: Django
-- Tooling: Python, scikit-learn, TensorFlow/Keras, NLTK, Kaggle dataset
+I built the Django demo so someone could enter a tweet and see a prediction. It ran the text through the same preprocessing steps we used to evaluate the classifier.

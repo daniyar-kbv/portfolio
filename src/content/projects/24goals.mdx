@@ -94,62 +94,18 @@
 }
 ---
 
-## Summary
+## Planning a month, one day at a time
 
-I built the iOS goal-tracking app and its Django backend.
+At the start of each 30-day cycle, people picked three areas of their lives to work on. A goal might take the whole month, but the calendar had to answer a daily question. What should I do today?
 
-24 Goals (GOALSTER) is a personal task and goal app built around repeating 30-day cycles. Users select three life spheres, plan goals, execute daily tasks in a calendar workflow, and review end-of-period results. The product included optional social and premium features, plus a content library for retention.
-Key highlights:
-- Reached #8 in Productivity (Free) and Top 100 Free Apps in the first week
-- Built with programmatic UIKit + reactive MVVM and a typed networking layer
-- Replaced unstable deep-link auth with reliable email OTP verification
+I built the iPhone calendar in UIKit. People could switch between a week and a month, then group the day’s tasks by morning, afternoon and evening. Someone who wanted accountability could invite an observer to follow a goal. I tied comments to that goal and checked whether the observer had permission to see it.
 
-## Quick facts
+## Saving results before the next cycle
 
-- Role: I built the iOS goal-tracking app and its Django backend.
-- Timeframe: Built from scratch; 3 major updates shipped
-- Platform: iOS 13+
-- Status: Discontinued (removed from the App Store)
-- Team: 1
+I built the Django API behind the planner. At the end of a cycle, a scheduled Celery task saved the results before resetting the three areas for the next month. That gave people a record of the period they had just finished. I also enforced premium limits in the API so they applied even when a request came from outside the app.
 
-## Problem
+## When sign-in opened the App Store
 
-- Most goal apps stop at to-do lists and don’t create a repeatable 30-day loop with planning, execution, and reflection.
-- Deep-link based email confirmation was unreliable on iOS (links sometimes opened the App Store even when installed).
-- The app needed premium gating and social/accountability features without bloating the core daily workflow.
+Some people tapped the confirmation link in their email and landed in the App Store even though they already had 24Goals installed. I replaced that step with a one-time code they could enter in the app.
 
-## Solution
-
-24 Goals structured behavior change into a simple loop: pick three spheres for a 30-day period, plan measurable goals, execute daily tasks via calendar time blocks, and reflect at period end. Accountability was optional (public goals, mentors/observers, comments). Premium unlocked higher limits and reflection tools.
-
-## Architecture
-
-- Programmatic UIKit + SnapKit; no storyboards
-- Reactive MVVM with RxSwift/RxCocoa; ViewModels orchestrate API calls and UI state
-- Typed networking layer (endpoint enum + headers) to a Django REST backend with JWT auth
-- SceneDelegate routing for Firebase Dynamic Links (auth and premium flows)
-- Modular feature areas: Auth, Calendar/Goals, Emotions, Feed, Profile, Premium
-- Local persistence via UserDefaults wrapper; some domain objects persisted via NSCoding
-- Firebase used for analytics/messaging/crash reporting (and dynamic links)
-
-## Hard problems solved
-
-- Replaced dynamic-link login after detecting an Apple deep-link edge case that redirected users to the App Store despite installation
-- Designed a typed API surface covering a large domain (auth, spheres, goals, observers, feed, premium) while keeping headers consistent (language/timezone/FCM)
-- Built a calendar UX that supports month/week modes and daily goal grouping (morning/day/evening) without UI stutter
-- Implemented premium gating end-to-end: client UI states + backend constraints (e.g., visualization limits and premium-only creation)
-- Implemented observer flows with confirmation states and goal-linked comments, keeping permissions scoped to the right users
-- Backend period lifecycle: scheduled sphere resets and results snapshots at period end, plus inactivity/rating prompts via Celery
-
-## Impact / Results
-
-- Hit #8 in Productivity (Free) and entered the top 100 overall during the first week
-- Delivered 3 major updates and maintained the product through multiple iterations
-- Improved login reliability by replacing the original dynamic-link authorization path
-
-## Tech stack
-
-- iOS: Swift, UIKit, RxSwift/RxCocoa, StoreKit, Firebase (Analytics/Messaging/Dynamic Links/Crashlytics)
-- Architecture: MVVM, typed API client (endpoints + DTOs), modular feature structure
-- Backend/Infra: Django, Django REST Framework, JWT, Celery, Firebase Admin (push)
-- Tooling: CocoaPods, SnapKit, Kingfisher, JTAppleCalendar, Lottie
+In its first week, 24Goals reached #8 among free Productivity apps and the top 100 free apps overall. I shipped three major updates. The app has since been discontinued.

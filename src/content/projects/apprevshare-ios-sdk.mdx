@@ -76,62 +76,18 @@
 }
 ---
 
-## Summary
+## Which purchases could the SDK detect on its own?
 
-An iOS SDK for referral revenue attribution. Apps integrate it once, and it monitors StoreKit purchases to report transactions to a backend for verification and commission splitting. I joined to improve reliability, reduce duplicate reporting, and align expectations with real StoreKit behavior.
-Key highlights:
-- Passive StoreKit 2 listener with automatic reporting (no “report purchase” calls from host app)
-- Stronger deduplication and bounded retries to prevent backend spam
-- Clear documentation of unavoidable platform limits (especially for consumables)
+The founder wanted apps to report purchases for referral commissions even when the app developer left out a reporting call. I joined to improve the existing iOS SDK. The first question was what StoreKit 2 would tell us without help from the host app.
 
-## Quick facts
+A listener on `Transaction.updates` could pick up purchases made outside the app and transactions StoreKit delivered again. It could miss a purchase completed on the same device through the app’s own checkout. I added periodic checks of `Transaction.currentEntitlements` to find active subscriptions and non-consumable purchases. I documented the gap for consumables, which that check couldn’t reliably recover.
 
-- Role: iOS SDK engineer (hired to harden StoreKit monitoring + reporting)
-- Timeframe: Short engagement + follow-up scope planned, then paused by client
-- Platform: iOS 15+ (Swift Package), plus a SwiftUI example app
-- Status: Paused (client postponed further SDK work)
-- Team: Small founder-led team (me + founder)
+## Keeping one purchase from generating repeated reports
 
-## Problem
+At launch, the listener could see the same transaction again. A failed network request could also start a series of retries. I checked StoreKit’s verification result, saved the transaction IDs already reported and limited the number of attempts per transaction.
 
-- SDK had to detect purchases even if the host app “forgets” to report them. Anti-fraud requirement.
-- StoreKit 2 doesn’t provide a true always-on callback for same-device purchases independent of purchase handling.
-- Backend was getting spammed from replays and retry loops, especially on app launch.
+That protection only lasted as long as the app kept its local data. I recommended that the client’s backend also check transaction IDs before crediting a referral, since reinstalling the app could erase the local record.
 
-## Solution
+## Showing the founder what the SDK reported
 
-I implemented a two-path capture strategy: Transaction.updates for replay/out-of-app cases plus periodic Transaction.currentEntitlements polling for near-real-time detection of subscriptions and non-consumables. I also tightened reporting to be idempotent on-device and bounded on failures, and clarified what must be enforced server-side.
-- Added device-side dedupe + max retry attempts per transaction, and recommended backend idempotency
-
-## Architecture
-
-- Swift Package entry point (AppRevShareSDK) wrapping APIClient + StoreKitManager
-- StoreKitManager runs a single listener, consumes Transaction.updates and currentEntitlements polling
-- Verified transactions only (StoreKit VerificationResult gating)
-- Local persistence in UserDefaults for devKey, identifiers, processed transaction IDs, attempt counters
-- Thread-safe dedupe helpers (locks around processed IDs / attempt counts)
-- Network layer with typed request/response models for register, update identifier, report payment
-- Opt-in logger with header masking and structured request/response/error logs
-- SwiftUI example app to validate integration: init, register, update identifier, purchase trigger
-
-## Hard problems solved
-
-- Identified and corrected a key assumption: Transaction.updates is not a universal “every purchase” stream for same-device purchases
-- Designed a practical capture strategy that improves reliability without heavy CPU/RAM cost (updates + entitlements polling)
-- Reduced backend spam by preventing duplicate re-reporting on replayed transactions and by adding bounded retries
-- Implemented safe on-device idempotency while documenting its limits (reinstall wipes storage; backend must be idempotent)
-- Worked within a backend constraint where registration could disable the SDK entirely (success=false) and ensured zero calls after disable
-- Validated flows despite referral-gated registration and server-side transaction verification rejecting mismatched sandbox data
-
-## Impact / Results
-
-- Improved purchase detection reliability for subscriptions and non-consumables while documenting consumable limitations
-- Prevented repeated reporting loops and reduced noisy traffic patterns during app boot/replay scenarios
-- Delivered changes via a feature branch and proof via recorded demos against a test app
-
-## Tech stack
-
-- iOS: Swift, StoreKit 2, SwiftUI (example app)
-- Architecture: Swift Package, passive listener, on-device idempotency + retry control
-- Backend/Infra: REST API contract (register/update/report), server-side App Store verification (client-owned)
-- Tooling: Xcode, XCTest, structured logging utilities
+I used a SwiftUI sample app to demonstrate registration, a purchase and the report sent to the server. I delivered the changes on a feature branch with recorded demos. The client paused further SDK work after that handoff.

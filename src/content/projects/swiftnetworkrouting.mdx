@@ -62,60 +62,14 @@
 }
 ---
 
-## Summary
+## Defining an API call once
 
-A small Swift networking layer on top of Alamofire. It standardizes how endpoints are described, how requests are built (JSON + multipart), how responses are logged, and how errors are mapped into consistent messages. Designed to reduce repeated “glue code” across apps while keeping customization points explicit.
-Key highlights:
-- Single EndPoint contract for URL, params, headers, and content type
-- Router that supports JSON requests and multipart uploads
-- Pluggable logging and error handling without app-level coupling
+Across my iOS projects, I kept writing the same code to assemble URLs, set headers and decode responses. I wrote SwiftNetworkRouting so each feature could describe the request in one place and leave the mechanics to a shared router.
 
-## Quick facts
+An endpoint defined the path, HTTP method, parameters, headers and content type. The router used that definition to choose between a regular request and a multipart upload. That meant a screen could send a file and its accompanying text fields without assembling the multipart body itself.
 
-- Role: Author / iOS Developer
-- Timeframe: Internal reusable library (ongoing)
-- Platform: iOS (Swift)
-- Status: Active (open-source)
-- Team: Solo
+## Giving the same failure the same meaning
 
-## Problem
+When several screens called the same service, each one could interpret a failed request differently. I centralized HTTP status handling and decoding into Swift models. Apps could still supply a custom error message or replace the error handler.
 
-- Networking code tends to sprawl: endpoints, headers, encoding, decoding, logging, and errors end up duplicated per feature.
-- Multipart uploads are easy to implement inconsistently (file metadata, mixed parameter types, boundary handling).
-- Error surfaces are often noisy or vague, making debugging and UX messaging inconsistent.
-
-## Solution
-
-I built a lightweight library that enforces an explicit endpoint definition (EndPoint) and a single request executor (Router). The router chooses request behavior based on content type, logs requests/responses via a NetworkLogger, and delegates status-code evaluation to an ErrorHandler. Successful responses decode into a generic Codable model with a standard JSONDecoder, while failure paths return human-readable error messages.
-- Includes a multipart builder that supports files, data, URLs, and strings in one place
-
-## Architecture
-
-- EndPoint protocol defines baseURL, path, method, headers, params, and content type
-- EndPoint extensions build merged headers, full URL with query items, and multipart form-data append logic
-- Router&lt;EP&gt; orchestrates requests using Alamofire (AF.request / AF.upload)
-- NetworkLogger protocol + DefaultNetworkLogger for cURL-style request logs and response summaries
-- ErrorHandler protocol + DefaultErrorHandler to map status codes into consistent results/messages
-- Generic response decoding into Codable models with consistent error messages for missing/invalid payloads
-
-## Hard problems solved
-
-- Unified JSON and multipart flows under one API without leaking Alamofire details into feature code
-- Built a multipart encoder that accepts mixed payload types (file, data, URL, string) safely and predictably
-- Made logging swappable so apps can move from print-based debugging to structured logging later
-- Centralized HTTP status handling to prevent “per-call” error mapping drift across the codebase
-- Kept the surface area small while still allowing overrides (custom error messages, custom error mapping)
-- Identified and isolated a method-mapping edge case (HTTP method mapping bug) to prevent silent request failures
-
-## Impact / Results
-
-- Reduced networking boilerplate across projects by standardizing endpoint + router patterns
-- Improved debugging speed with consistent request/response logs and stable error messaging
-- Made multipart uploads safer to implement and easier to review
-
-## Tech stack
-
-- iOS: Swift, Alamofire
-- Architecture: Protocol-driven design, Generic Router, Codable decoding
-- Backend/Infra: REST/JSON, Multipart form-data uploads
-- Tooling: CocoaPods, GitHub
+I also made the logger replaceable. The default logger printed requests in a format I could replay with curl, which helped me check the method, headers and parameters outside the app. I published the library as open source.

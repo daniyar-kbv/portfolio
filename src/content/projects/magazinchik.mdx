@@ -82,61 +82,14 @@
 }
 ---
 
-## Summary
+## Checking the address before filling the basket
 
-Express grocery delivery app concept for Kazakhstan with a “~15 minutes” promise. I built the iOS client end to end: address-first onboarding, catalog + search, cart/checkout, payments (including Kaspi transfer), and order lifecycle screens. The project was stopped in pre-production, before App Store release.
-Key highlights:
-- Address-first flow tied to delivery availability and district detection
-- Full shopping loop: browse → cart → checkout → orders → receipts
-- Reactive UI updates across app state (cart, address, auth)
+The store’s delivery area determined whether a shopper could place an order. I built the iPhone app for a grocery delivery prototype alongside a designer and a backend developer. I started with the address so the app could identify the district and check coverage before someone spent time shopping.
 
-## Quick facts
+A shopper could change quantities on the product list, on a detail screen or in the basket. I connected those screens to the same cart updates so the totals stayed in sync. If an item sold out, the basket flagged it before checkout.
 
-- Role: iOS Developer (end-to-end delivery app build)
-- Timeframe: Pre-production build delivered; project stopped before launch
-- Platform: iOS (iPhone)
-- Status: Discontinued (pre-production)
-- Team: Small team with backend + design
+## Following an order after checkout
 
-## Problem
+I built checkout for cash, Kaspi transfers and card payments, including the bank’s 3D Secure step. While the store prepared the order, the app showed a countdown. I handled both confirmation and failure so the shopper knew whether the order had gone through.
 
-- Needed a fast, local-first UX: ₸ pricing, +7 phone auth, Kaspi payments, RU/KZ audience.
-- Had to make “15 minutes to this address” a core product constraint across screens.
-- Required resilience for real-world edge cases: out-of-stock, store hours, offline, 3DS, cancellations.
-
-## Solution
-
-I implemented the full iOS app in UIKit with programmatic layout. The UX starts with address selection (with delivery zone checks), then supports quick cart building from lists and product details. Checkout includes multiple payment methods and a 3DS step. The order flow covers confirmation, in-progress states, cancellation, history, order details, and a receipt view. Profile includes addresses, cards, FAQ, and support.
-- Built as a production-ready client, but never shipped due to project closure
-
-## Architecture
-
-- UIKit + SnapKit UI, pragmatic MVC with lightweight ViewModels
-- RxSwift/RxCocoa bindings for cart, address, auth, and network results
-- Alamofire Router-based networking + typed Codable models
-- Shared app state (cart, address, cached catalog) published via reactive subjects
-- Yandex MapKit district selection + “find district” backend integration
-- Lottie-based order-forming and empty/error states
-- Reachability-driven offline handling and retry UI
-
-## Hard problems solved
-
-- Designed an address-first lifecycle with delivery availability gating and district resolution
-- Kept cart state consistent across lists, product screens, checkout, and bottom banners using reactive streams
-- Modeled inventory instability: out-of-stock labeling + cart warnings + safe checkout behavior
-- Implemented a time-based order forming flow with countdown + success/failure outcomes without blocking the UI
-- Built a multi-payment checkout (cash, Kaspi transfer, card + 3DS screen) with clear validation and recovery
-- Shipped a robust set of operational states (offline, store closed, generic retry) to avoid dead ends
-
-## Impact / Results
-
-- Delivered a complete pre-production iOS app covering the full delivery funnel and edge cases
-- Validated feasibility of a Kazakhstan-localized “fast delivery” experience (address-first, Kaspi, RU strings)
-- Produced a codebase ready for backend hardening and production rollout, but project was stopped before release
-
-## Tech stack
-
-- iOS: Swift, UIKit, SnapKit, RxSwift/RxCocoa, Kingfisher, Lottie
-- Architecture: MVC + ViewModels (reactive bindings)
-- Backend/Infra: Alamofire, Yandex MapKit, Firebase Analytics, ReachabilitySwift
-- Tooling: CocoaPods, GitHub
+The prototype also covered cancellations, order history and receipts. I delivered the iOS app for pre-production testing. The project stopped before a public launch.

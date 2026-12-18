@@ -104,59 +104,14 @@
 }
 ---
 
-## Summary
+## Why cropped eyes didn’t work on driving footage
 
-Built a driver drowsiness detection demo that localizes eyes and mouth cues on video, then triggers a warning after yawning and an alert after ~1 second of closed eyes. We iterated on dataset quality (re-annotation + augmentation), compared Faster R-CNN (Detectron2) vs YOLOv5, and shipped the best-performing pipeline behind a simple web UI.
-Key highlights:
-- Re-annotated face images to make eye detection work in full-face frames
-- Chose YOLOv5 after recall/precision tradeoffs with Faster R-CNN
-- Deployed a Dockerized Flask app behind NGINX on GCP
+Our first training images showed close-ups of eyes. In a driving video, the model had to find those eyes in a full face, under changing light and sometimes with motion blur. I worked on the eye and mouth detectors for this academic team project.
 
-## Quick facts
+We labeled full-face frames and varied brightness, blur and noise during training. We compared Faster R-CNN with YOLOv5 and chose YOLOv5 after testing which detections each model missed at different confidence thresholds.
 
-- Role: ML Engineer (Computer Vision) + Backend/Deployment (demo web app)
-- Timeframe: Not specified
-- Platform: Web demo (video upload → processed output) + CV model inference
-- Status: Completed (academic project + demo)
-- Team: Team project
+## Telling a blink from prolonged eye closure
 
-## Problem
+One frame with closed eyes could be a blink. We tracked how long the eyes stayed closed across frames before raising an alert. The demo also flagged yawns and marked the relevant parts of the video.
 
-- Original Kaggle data was not annotated for detection and didn’t transfer well from “eyes-only” images to full-face frames.
-- The system needed high recall to avoid missing drowsiness events, while keeping false alerts manageable.
-- The demo had to process full videos, overlay detections, and return a clear output artifact.
-
-## Solution
-
-We rebuilt the dataset around full-face frames and annotated eyes + yawning states, then used augmentation to simulate real driving conditions (brightness, blur, noise). After benchmarking Detectron2 Faster R-CNN and tuning thresholds, we moved to YOLOv5 for better practical accuracy. The final demo is a Flask web app that accepts a video upload, runs PyTorch inference frame-by-frame, overlays detections, and returns a processed video with warning/alert events.
-- Implemented event logic: “yawn warning” and “eyes closed &gt; 1s” alert
-
-## Architecture
-
-- Data: Kaggle base dataset → CVAT re-annotation (full-face) → Roboflow split + augmentation
-- Model training: transfer learning with Detectron2 (Faster R-CNN) and YOLOv5
-- Inference: PyTorch YOLOv5 on video frames → bounding boxes + class labels + confidence
-- Event engine: timers/thresholds to trigger yawning warnings and closed-eye alerts
-- Demo app: Flask (templates + Jinja2) for upload/result flow
-- Deployment: Docker Compose on GCP VM + NGINX reverse proxy
-
-## Hard problems solved
-
-- Fixed a core dataset mismatch: “eyes-only” training data failed on full-face inference, so we re-annotated for the real input distribution
-- Designed augmentations to reflect driving noise (lighting shifts, blur, in-cabin noise) without breaking labels
-- Tuned for safety-oriented recall: explored confidence thresholds and accepted precision tradeoffs to reduce missed detections
-- Switched model families when Faster R-CNN thresholding still missed classes at higher confidence cutoffs
-- Implemented temporal logic (closed-eyes duration) instead of relying on single-frame predictions
-- Built a robust video pipeline: decode → infer → annotate → re-encode → return output reliably in a web workflow
-
-## Impact / Results
-
-- Delivered a working demo that flags yawns and sustained eye-closure events on uploaded driving videos
-- Produced a repeatable dataset + training pipeline with clear learnings on model selection and threshold tradeoffs
-- Deployed an end-to-end system (model + web app + infra) suitable for showcasing to non-technical stakeholders
-
-## Tech stack
-
-- Architecture: Object detection + temporal event rules (yawn / eyes-closed)
-- Backend/Infra: Flask, Docker Compose, NGINX, Google Cloud VM
-- Tooling: PyTorch, YOLOv5, Detectron2, Roboflow, CVAT
+I deployed the Flask web app on a Google Cloud virtual machine. Someone could upload a recorded driving clip and play back the annotated video to see when each alert appeared.
