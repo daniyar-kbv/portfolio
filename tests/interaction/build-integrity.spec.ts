@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { createRequire } from 'node:module';
 import type axe from 'axe-core';
-import { routes } from './routes';
+import { routes as portfolioRoutes } from './routes';
+
+const routes = [...portfolioRoutes, '/privacy/'];
 
 const require = createRequire(import.meta.url);
 
