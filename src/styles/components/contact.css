@@ -113,6 +113,7 @@
 }
 
 .contact-portrait {
+  aspect-ratio: auto;
   width: clamp(112px, 12vw, 136px);
   height: auto;
   align-self: stretch;

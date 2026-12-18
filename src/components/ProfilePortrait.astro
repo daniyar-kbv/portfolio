@@ -1,5 +1,6 @@
 ---
 import { siteAssets } from '../data/assets';
+import { responsiveImage } from '../lib/responsive-images';
 
 interface Props {
   class?: string;
@@ -10,7 +11,7 @@ const { class: className = '', loading = 'lazy' } = Astro.props as Props;
 ---
 
 <img
-  src={siteAssets.profilePortrait}
+  {...await responsiveImage(siteAssets.profilePortrait, [192, 320, 480, 640], '(max-width: 560px) 144px, 256px')}
   alt={siteAssets.profilePortraitAlt}
   class={className}
   loading={loading}

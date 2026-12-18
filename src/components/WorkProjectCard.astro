@@ -22,7 +22,7 @@ if (!summary) throw new Error(`Missing card summary for ${project.slug}`);
       <h3 class="project-card-title">{title}</h3>
       {!related && <p class="project-card-kicker">{workCardSubtitle ?? subtitle}</p>}
     </header>
-    {image && <img class="work-image" {...await cardImage(image)} alt={project.data.thumbnailAlt} loading="lazy" decoding="async" />}
+    {image && <img class="work-image" {...await cardImage(image, 'work')} alt={project.data.thumbnailAlt} loading="lazy" decoding="async" />}
     <p class="project-card-description work-card-summary">{summary}</p>
     {!related && techTags.length > 0 && <p class="project-card-tech">{techTags.join(' · ')}</p>}
     <span class="project-card-button">View project</span>

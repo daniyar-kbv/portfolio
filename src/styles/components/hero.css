@@ -43,6 +43,26 @@
   text-align: center;
 }
 
+/* Keep fallback text close to SF Pro so the hero doesn't gain a line during swap. */
+@font-face {
+  font-family: 'Hero fallback';
+  src: local('Arial Bold'), local('Liberation Sans Bold'), local('Roboto Bold');
+  font-weight: 700;
+  size-adjust: 92%;
+}
+
+@font-face {
+  font-family: 'Hero fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  font-weight: 400;
+  size-adjust: 92%;
+}
+
+.home-banner-name,
+.home-banner-role {
+  font-family: 'SF Pro Display', -apple-system, 'Portfolio SF Pro Display', 'Hero fallback', sans-serif;
+}
+
 .home-banner-name {
   margin-top: 18px;
   font-size: clamp(38px, 4.6vw, 60px);

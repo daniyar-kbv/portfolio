@@ -57,7 +57,7 @@ const hasMultipleBanners = slides.length > 1;
                       {...await bannerImage(src)}
                       data-original-src={src}
                       alt={alt}
-                      loading={index === 0 ? 'eager' : 'lazy'}
+                      loading="lazy"
                       decoding="async"
                       class="project-gallery-image"
                       data-banner-media

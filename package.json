@@ -10,7 +10,7 @@
     "check": "astro check",
     "test:content": "tsx tests/content/content-integrity.test.ts",
     "test:seo": "npm run build && npm run test:seo:built",
-    "test:seo:built": "tsx tests/content/seo-build.test.ts",
+    "test:seo:built": "tsx tests/content/seo-build.test.ts && tsx tests/content/image-delivery.test.ts",
     "test:visual": "playwright test tests/visual/portfolio.visual.spec.ts",
     "test:interaction": "playwright test tests/interaction",
     "test:unit": "tsx --test tests/unit/*.test.ts",

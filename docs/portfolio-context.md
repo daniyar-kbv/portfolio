@@ -124,6 +124,8 @@ This file captures project knowledge and decisions that should survive across ch
 - Archive sections and category taxonomy live in `src/data/project-taxonomy.ts`.
 - Owner/contact/meta data live in `src/data/identity.ts`.
 - Runtime asset paths live in `src/data/assets.ts`. Serve hero, gallery preview and project card images as responsive, fingerprinted WebP files. The fullscreen viewer requests the original image on demand. Unversioned public assets revalidate; fingerprinted build assets can be cached immutably.
+- Size phone previews for the visible phone inside each card. Keep intrinsic image dimensions, including the separate desktop UniClub source. Prioritize the hero and lazy-load walkthrough stills, card previews and contact media. The SEO suite checks image delivery in built HTML.
+- Keep the homepage headline and supporting text fallback close to SF Pro metrics. Compare line counts before and after font loading at desktop and mobile widths if the hero copy or typography changes.
 - Header navigation lives in `src/data/navigation.ts`.
 - Current archive taxonomy is:
   - `Flagship Engineering`

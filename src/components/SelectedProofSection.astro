@@ -1,6 +1,6 @@
 ---
 import SectionShell from './SectionShell.astro';
-import { cardImage } from '../lib/responsive-images';
+import { cardImage, responsiveImage } from '../lib/responsive-images';
 import type { ProjectEntry } from '../lib/projects';
 import { selectProjectCardImage } from '../lib/projects';
 
@@ -14,7 +14,8 @@ interface Props {
 const { featuredProjects, compactProjects, outcomes, outcomeHeadlines = {} } = Astro.props as Props;
 const [lead, ...supporting] = featuredProjects;
 const leadImage = lead && selectProjectCardImage(lead);
-const desktopScreens = await cardImage('/assets/projects/uniclub/class-search-and-booking.png');
+const desktopScreens = await responsiveImage('/assets/projects/uniclub/class-search-and-booking.png',
+  [280, 400, 560, 720, 800], '(min-width: 950px) 360px, 38vw');
 
 function getOutcome(project: ProjectEntry) {
   return outcomes[project.slug] ?? project.data.description;
@@ -43,8 +44,9 @@ function getOutcomeHeadline(project: ProjectEntry) {
           </div>
           {leadImage && (
             <picture>
-              {lead.slug === 'uniclub' && <source media="(min-width: 641px)" srcset={desktopScreens.srcset} sizes="(min-width: 1024px) 360px, 38vw" />}
-              <img {...await cardImage(leadImage)} alt="" loading="lazy" decoding="async" />
+              {lead.slug === 'uniclub' && <source media="(min-width: 641px)" srcset={desktopScreens.srcset}
+                sizes={desktopScreens.sizes} width={desktopScreens.width} height={desktopScreens.height} />}
+              <img {...await cardImage(leadImage, 'lead')} alt="" loading="lazy" decoding="async" />
             </picture>
           )}
         </a>
@@ -63,7 +65,7 @@ function getOutcomeHeadline(project: ProjectEntry) {
             {image && (
               <div class="home-featured-proof-media">
                 <img
-                  {...await cardImage(image)}
+                  {...await cardImage(image, 'featured')}
                   alt={project.data.thumbnailAlt}
                   loading="lazy"
                   decoding="async"
@@ -93,7 +95,7 @@ function getOutcomeHeadline(project: ProjectEntry) {
           {image && (
             <div class="home-compact-proof-media">
               <img
-                {...await cardImage(image)}
+                {...await cardImage(image, 'compact')}
                 alt={project.data.thumbnailAlt}
                 loading="lazy"
                 decoding="async"

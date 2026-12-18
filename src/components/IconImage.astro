@@ -1,4 +1,6 @@
 ---
+import { siteAssets } from '../data/assets';
+
 interface Props {
   src: string;
   class?: string;
@@ -6,10 +8,13 @@ interface Props {
 }
 
 const { src, class: className = '', loading = 'lazy' } = Astro.props as Props;
+const size = src === siteAssets.icons.contact || src === siteAssets.icons.linkedin ? 192 : 256;
 ---
 
 <img
   src={src}
+  width={size}
+  height={size}
   alt=""
   aria-hidden="true"
   class={className}

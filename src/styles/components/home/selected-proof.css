@@ -88,6 +88,7 @@
 }
 
 .home-featured-proof-media img {
+  width: auto;
   height: clamp(238px, 26vw, 328px);
   object-fit: contain;
   filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.16));
