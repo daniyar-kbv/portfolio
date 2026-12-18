@@ -1,0 +1,104 @@
+{
+  "linkedin:social:profile": [],
+  "linkedin:social:portfolio": [],
+  "upwork:referral:profile": [],
+  "fiverr:referral:profile": [],
+  "outreach:email:contract": [],
+  "outreach:email:employment": [],
+  "linkedin:social:contact_info": [],
+  "linkedin:social:featured": [],
+  "linkedin:messaging:direct": [
+    "contract",
+    "employment"
+  ],
+  "email:email:direct": [
+    "contract",
+    "employment"
+  ],
+  "telegram:messaging:direct": [
+    "contract",
+    "employment"
+  ],
+  "whatsapp:messaging:direct": [
+    "contract",
+    "employment"
+  ],
+  "other:messaging:direct": [
+    "contract",
+    "employment"
+  ],
+  "upwork:referral:portfolio": [],
+  "upwork:referral:proposal": [],
+  "upwork:messaging:direct": [
+    "contract",
+    "employment"
+  ],
+  "fiverr:referral:portfolio": [],
+  "fiverr:messaging:direct": [
+    "contract",
+    "employment"
+  ],
+  "resume:pdf:employment": [
+    "ios",
+    "mobile",
+    "mobile_sdk",
+    "ios_ai",
+    "product_engineering",
+    "technical_product_manager",
+    "ai_evaluation"
+  ],
+  "resume:docx:employment": [
+    "ios",
+    "mobile",
+    "mobile_sdk",
+    "ios_ai",
+    "product_engineering",
+    "technical_product_manager",
+    "ai_evaluation"
+  ],
+  "job_application:application_form:employment": [
+    "ios",
+    "mobile",
+    "mobile_sdk",
+    "ios_ai",
+    "product_engineering",
+    "technical_product_manager",
+    "ai_evaluation"
+  ],
+  "linkedin:application_form:employment": [
+    "ios",
+    "mobile",
+    "mobile_sdk",
+    "ios_ai",
+    "product_engineering",
+    "technical_product_manager",
+    "ai_evaluation"
+  ],
+  "indeed:application_form:employment": [
+    "ios",
+    "mobile",
+    "mobile_sdk",
+    "ios_ai",
+    "product_engineering",
+    "technical_product_manager",
+    "ai_evaluation"
+  ],
+  "company:application_form:employment": [
+    "ios",
+    "mobile",
+    "mobile_sdk",
+    "ios_ai",
+    "product_engineering",
+    "technical_product_manager",
+    "ai_evaluation"
+  ],
+  "other:application_form:employment": [
+    "ios",
+    "mobile",
+    "mobile_sdk",
+    "ios_ai",
+    "product_engineering",
+    "technical_product_manager",
+    "ai_evaluation"
+  ]
+}

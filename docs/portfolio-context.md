@@ -2,6 +2,8 @@
 
 ## Optional website analytics
 
+External links use approved source, medium and campaign combinations in `src/data/campaigns.json` with optional campaign content for direct conversation intent or role category. Job form links use the submission platform and `application_form` medium. Resume links retain their PDF or DOCX medium. Refresh the public allowlist from the private attribution generator. Keep campaign data out of internal links, canonicals and shared page URLs. Continue accepting previously issued campaigns.
+
 Keep the approved privacy policy at `/privacy/` linked from every footer, including when analytics is excluded or JavaScript is off. Only the interactive settings depend on the analytics script.
 
 Start analytics on the first production visit without a banner. Keep Privacy settings collapsed in the footer. Respect owner exclusions and saved opt-outs, including earlier declines, until changed or site data is cleared. Localhost emits preview events to the console only. Production collection requires the exact dankurman.com origin and both PUBLIC_GA_MEASUREMENT_ID and PUBLIC_FIREBASE_API_KEY at build time. Disable enhanced measurement, Google Signals and advertising before enabling collection. Keep contact intent distinct from confirmed inquiries. Use published page paths and approved campaign values only.

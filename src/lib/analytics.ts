@@ -1,3 +1,5 @@
+import campaigns from '../data/campaigns.json';
+
 const site = 'https://dankurman.com';
 
 export function analyticsEnabled(saved: string | null): boolean {
@@ -11,16 +13,23 @@ export function analyticsEnabled(saved: string | null): boolean {
 
 export function pageContext(path: string, search: string, referrer: string) {
   const params = new URLSearchParams(search);
-  const approved = (key: string, choices: string[]) => {
-    const value = params.get(key);
-    return value && choices.includes(value) ? value : undefined;
+  const single = (key: string) => {
+    const values = params.getAll('utm_' + key);
+    return values.length === 1 && /^[a-z_]+$/.test(values[0]) ? values[0] : undefined;
   };
+  const source = single('source');
+  const medium = single('medium');
+  const campaign = single('campaign');
+  const content = single('content');
+  const key = [source, medium, campaign].join(':');
+  const allowed: string[] | undefined = campaigns[key as keyof typeof campaigns];
   return {
     page_location: site + path,
     page_referrer: /^https?:\/\//.test(referrer) ? new URL(referrer).origin : '',
-    campaign_source: approved('utm_source', ['linkedin', 'upwork', 'fiverr', 'resume', 'outreach']),
-    campaign_medium: approved('utm_medium', ['social', 'referral', 'email', 'pdf']),
-    campaign_name: approved('utm_campaign', ['portfolio', 'profile', 'proposal', 'employment', 'contract']),
+    campaign_source: allowed ? source : undefined,
+    campaign_medium: allowed ? medium : undefined,
+    campaign_name: allowed ? campaign : undefined,
+    campaign_content: content && allowed?.includes(content) ? content : undefined,
   };
 }
 

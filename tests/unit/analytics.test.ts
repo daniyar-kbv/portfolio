@@ -2,6 +2,19 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { analyticsEnabled, pageContext, linkEvent } from '../../src/lib/analytics';
 
+test('application forms retain platform and optional role separately from resume traffic', () => {
+  for (const source of ['linkedin', 'indeed', 'company', 'other', 'job_application']) {
+    const query = '?utm_source=' + source + '&utm_medium=application_form&utm_campaign=employment';
+    const read = (suffix = '') => pageContext('/projects/blackville/', query + suffix, '');
+    assert.equal(read().campaign_source, source);
+    assert.equal(read().campaign_medium, 'application_form');
+    assert.equal(read().campaign_content, undefined);
+    assert.equal(read('&utm_content=ios').campaign_content, 'ios');
+    assert.equal(read('&utm_content=contract').campaign_content, undefined);
+    assert.equal(read('&utm_content=ios&job_id=123').page_location, 'https://dankurman.com/projects/blackville/');
+  }
+});
+
 test('analytics uses published paths, approved campaigns and referrer origins only', () => {
   const context = pageContext('/work/', '?utm_source=linkedin&utm_medium=social&utm_campaign=portfolio&email=private#x', 'https://example.org/private?q=name');
   assert.equal(context.page_location, 'https://dankurman.com/work/');
@@ -31,4 +44,16 @@ test('Firebase owns the production page view and only preview logs one manually'
   assert.doesNotMatch(source, /record\(['"]page_view['"]\)/);
   assert.match(source, /send_page_view: true/);
   assert.match(source, /if \(local\) send\('page_view', context\)/);
+});
+
+test('placements retain approved intent or resume role only for the matching campaign', () => {
+  const read = (query: string) => pageContext('/', '?' + query, '');
+  const direct = 'utm_source=linkedin&utm_medium=messaging&utm_campaign=direct';
+  assert.equal(read(direct + '&utm_content=employment').campaign_content, 'employment');
+  assert.equal(read(direct + '&utm_content=ios').campaign_content, undefined);
+  assert.equal(read(direct + '&utm_content=private').campaign_content, undefined);
+  assert.equal(read(direct + '&utm_source=email').campaign_source, undefined);
+  assert.equal(read('utm_source=resume&utm_medium=docx&utm_campaign=employment&utm_content=ios').campaign_content, 'ios');
+  assert.equal(read('utm_source=outreach&utm_medium=email&utm_campaign=contract').campaign_name, 'contract');
+  assert.equal(read('utm_source=upwork&utm_medium=social&utm_campaign=featured').campaign_name, undefined);
 });
