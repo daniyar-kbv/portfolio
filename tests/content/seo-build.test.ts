@@ -57,6 +57,18 @@ function projectSlugs(hrefs: (string | undefined)[]) {
   return hrefs.flatMap(href => href?.match(/^\/projects\/([^/]+)\/$/)?.slice(1) ?? []);
 }
 
+const personId = url('/#person');
+function assertIdentity(scope: string, nodes: Record<string, unknown>[]) {
+  const people = nodes.filter(node => node['@type'] === 'Person');
+  const person = people[0];
+  check(scope, people.length === 1 && person?.['@id'] === personId && person.name === 'Daniyar Kurmanbayev' &&
+    person.alternateName === 'Dan Kurman' && person.url === url('/'), 'inconsistent portfolio identity');
+  check(scope, Array.isArray(person?.sameAs) && person.sameAs.includes('https://github.com/daniyar-kbv') &&
+    person.sameAs.includes('https://www.linkedin.com/in/daniyar-kbv/'), 'missing professional profiles');
+  check(scope, Array.isArray(person?.knowsAbout) && person.knowsAbout[0] === 'Native iOS development' &&
+    person.knowsAbout.includes('Android development'), 'missing mobile expertise');
+}
+
 function assertHomepageSeo($: CheerioAPI) {
   const scope = 'index.html';
   check(scope, $('head title').text() === 'Dan Kurman | Senior Mobile Developer for iOS and Android', 'incorrect homepage title');
@@ -86,6 +98,7 @@ function assertHomepageSeo($: CheerioAPI) {
     check(scope, meta($, 'og:image:' + key) === value, 'incorrect Open Graph image ' + key);
   }
   const nodes = parseJsonLd(scope, $);
+  assertIdentity(scope, nodes);
   for (const type of ['Person', 'ProfilePage', 'WebSite']) {
     check(scope, nodes.some(node => node['@type'] === type), 'missing JSON-LD type ' + type);
   }
@@ -134,6 +147,7 @@ async function assertServiceSeo() {
     const nodes = parseJsonLd(scope, $);
     const node = nodes.find(node => node['@type'] === 'Service');
     const provider = node?.provider as Record<string, unknown> | undefined;
+    assertIdentity(scope, provider ? [provider] : []);
     check(scope, node?.url === expectedUrl && node['@id'] === expectedUrl + '#service' &&
       node.name === service.title && node.description === service.description &&
       provider?.['@id'] === url('/') + '#person' && provider.name === 'Daniyar Kurmanbayev' &&
@@ -172,10 +186,15 @@ async function assertProjectSeo() {
   for (const slug of routes) {
     const scope = 'projects/' + slug + '/index.html';
     const $ = await readPage(scope);
+    const nodes = parseJsonLd(scope, $);
+    assertIdentity(scope, nodes);
+    const work = nodes.find(node => node['@type'] === 'CreativeWork');
+    for (const key of ['author', 'creator']) {
+      check(scope, (work?.[key] as Record<string, unknown>)?.['@id'] === personId, 'incorrect ' + key);
+    }
     if (slug === 'blackville') {
       check(scope, $('head title').text() === 'Blackville Case Study | iOS Marketplace Launch and Checkout Rebuild | Dan Kurman', 'incorrect project title');
       check(scope, canonical($) === url('/projects/blackville/'), 'incorrect project canonical');
-      const nodes = parseJsonLd(scope, $);
       for (const type of ['CreativeWork', 'BreadcrumbList']) {
         check(scope, nodes.some(node => node['@type'] === type), 'missing JSON-LD type ' + type);
       }
@@ -230,6 +249,28 @@ for (const [route, title] of [
   const file = route + '/index.html';
   const $ = await readPage(file);
   check(file, $('head title').text() === title, 'incorrect landing page title');
+  const nodes = parseJsonLd(file, $);
+  assertIdentity(file, nodes);
+  const profile = route === 'about';
+  const page = nodes.find(node => node['@type'] === (profile ? 'ProfilePage' : 'CollectionPage'));
+  check(file, page?.['@id'] === url('/' + route + '/#page') &&
+    (page.isPartOf as Record<string, unknown>)?.['@id'] === url('/#website'), 'incorrect page or website ID');
+  check(file, page?.url === url('/' + route + '/') && page.name === $('h1').text().trim() &&
+    page.description === meta($, 'description'), 'incorrect landing page schema');
+  check(file, !hasForbiddenServiceKey(nodes), 'unexpected geography or commercial claims');
+  const owner = page?.[profile ? 'mainEntity' : 'author'] as Record<string, unknown>;
+  check(file, owner?.['@id'] === personId, 'incorrect landing page owner');
+  if (!profile) {
+    const links = $(route === 'work' ? 'main a.work-card' : 'main a[href^="/services/"]').toArray();
+    const list = page?.mainEntity as Record<string, unknown>;
+    const items = list?.itemListElement;
+    check(file, list?.['@type'] === 'ItemList' && Array.isArray(items) && items.length === links.length &&
+      links.length === (route === 'work' ? 23 : 7) && links.every((link, i) => {
+        const label = route === 'work' ? $(link).find('h3').text() : $(link).text();
+        return items[i]?.['@type'] === 'ListItem' && items[i].position === i + 1 &&
+          items[i].url === url($(link).attr('href')!) && items[i].name === label.trim();
+      }), 'structured list must match displayed names, order and URLs');
+  }
 }
 
 for (const [project, service] of [

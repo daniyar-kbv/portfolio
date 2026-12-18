@@ -9,17 +9,21 @@ import { workGroups } from '../data/work-groups';
 
 const description = 'Choose a project by the kind of responsibility you need, from building a first release to adding a feature to an established product.';
 const requireProject = createProjectLookup(await getCollection('projects'), Astro.url.pathname);
+const groups = workGroups.map(group => ({ ...group, projects: group.slugs.map(requireProject) }));
+const items = groups.flatMap(group => group.projects.map(({ slug, data }) => ({
+  name: data.title, path: `/projects/${slug}/`,
+})));
 ---
-<Landing heading="Work" title="Mobile App Development Case Studies | Dan Kurman" description={description} canonicalPath="/work/">
+<Landing heading="Work" title="Mobile App Development Case Studies | Dan Kurman" description={description} canonicalPath="/work/" items={items}>
   <LandingHero slot="intro" heading="Work" introduction={description}>
     <nav aria-label="Project groups" class="group-links">
       {workGroups.map(({ id, linkLabel }) => <a class="text-link" href={`#${id}`}>{linkLabel}</a>)}
     </nav>
   </LandingHero>
-  {workGroups.map(({ id, title, slugs }) => (
+  {groups.map(({ id, title, projects }) => (
     <SectionShell id={id} title={title} class="work-group">
       <div class="work-grid">
-        {slugs.map(slug => <WorkProjectCard project={requireProject(slug)} />)}
+        {projects.map(project => <WorkProjectCard project={project} />)}
       </div>
     </SectionShell>
   ))}

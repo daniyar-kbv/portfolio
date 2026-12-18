@@ -1,16 +1,16 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import ContactSection from '../components/ContactSection.astro';
-interface Props {
+import { buildLandingStructuredData, type LandingPage } from '../lib/seo';
+type Props = LandingPage & {
   heading: string;
   title: string;
   description: string;
-  canonicalPath: string;
   centered?: boolean;
-}
+};
 const { heading, title, description, canonicalPath, centered = false } = Astro.props;
 ---
-<BaseLayout title={title} description={description} canonicalPath={canonicalPath}>
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath} structuredData={buildLandingStructuredData(Astro.props, Astro.site)}>
   <main id="content" class:list={[{ 'landing-centered': centered }]}>
     <slot name="intro">
       <header class="section-inner section-inner--homepage landing-intro"><p class="section-kicker">Dan Kurman</p><h1 class="section-title">{heading}</h1><p class="section-description">{description}</p></header>

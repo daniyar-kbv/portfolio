@@ -45,30 +45,67 @@ export function buildServiceStructuredData(service: Service, site: URL | undefin
       serviceType: service.title,
       description: service.description,
       url: pageUrl,
-      provider: {
-        '@type': 'Person',
-        '@id': `${siteUrl}#person`,
-        name: siteOwner.legalName,
-        alternateName: siteOwner.publicName,
-        url: siteUrl,
-      },
+      provider: personIdentity(siteUrl),
     },
   ];
 }
 
-function personNode(pageUrl?: string, imageUrl?: string): JsonLdNode {
-  const personId = pageUrl ? `${pageUrl}#person` : '#person';
-
+function personIdentity(siteUrl?: string) {
   return {
     '@type': 'Person',
-    '@id': personId,
+    '@id': `${siteUrl ?? ''}#person`,
     name: siteOwner.legalName,
     alternateName: siteOwner.publicName,
     jobTitle: siteOwner.role,
-    url: pageUrl,
+    url: siteUrl,
+    sameAs: [siteContact.linkedin.url, siteContact.github.url],
+    knowsAbout: siteOwner.expertise,
+  };
+}
+
+export type LandingPage =
+  | { canonicalPath: '/about/'; items?: never }
+  | { canonicalPath: '/work/' | '/services/'; items: { name: string; path: string }[] };
+
+export function buildLandingStructuredData(
+  { canonicalPath, heading, description, items }: LandingPage & { heading: string; description: string },
+  site: URL | undefined,
+): JsonLdNode[] {
+  const root = absoluteUrl('/', site);
+  const person = personIdentity(root);
+  const owner = { '@id': person['@id'] };
+  const url = absoluteUrl(canonicalPath, site);
+  const page = {
+    '@id': `${url}#page`,
+    url,
+    name: heading,
+    description,
+    isPartOf: { '@id': `${root}#website` },
+  };
+  if (!items) {
+    return [
+      { ...person, image: absoluteUrl(siteAssets.profilePortrait, site) },
+      { ...page, '@type': 'ProfilePage', mainEntity: owner },
+    ];
+  }
+  return [person, {
+    ...page,
+    '@type': 'CollectionPage',
+    author: owner,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: items.map(({ name, path }, index) => ({
+        '@type': 'ListItem', position: index + 1, name, url: absoluteUrl(path, site),
+      })),
+    },
+  }];
+}
+
+function personNode(pageUrl?: string, imageUrl?: string) {
+  return {
+    ...personIdentity(pageUrl),
     image: imageUrl,
     email: `mailto:${siteContact.email}`,
-    sameAs: [siteContact.linkedin.url],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Toronto',
@@ -82,12 +119,13 @@ export function buildHomepageStructuredData({
   pageImageUrl,
   profileImageUrl,
 }: HomepageStructuredDataInput): JsonLdNode[] {
-  const personId = pageUrl ? `${pageUrl}#person` : '#person';
+  const person = personNode(pageUrl, profileImageUrl);
+  const personId = person['@id'];
   const websiteId = pageUrl ? `${pageUrl}#website` : '#website';
   const profilePageId = pageUrl ? `${pageUrl}#profile` : '#profile';
 
   return [
-    personNode(pageUrl, profileImageUrl),
+    person,
     {
       '@type': 'WebSite',
       '@id': websiteId,
@@ -123,7 +161,7 @@ export function buildProjectStructuredData({
 }: ProjectStructuredDataInput): JsonLdNode[] {
   const projectTitle = formatProjectSeoTitle(project);
   const person = personNode(siteUrl, absoluteUrl(siteAssets.profilePortrait, siteUrl ? new URL(siteUrl) : undefined));
-  const personId = typeof person['@id'] === 'string' ? person['@id'] : '#person';
+  const personId = person['@id'];
   const projectId = pageUrl ? `${pageUrl}#case-study` : `#${project.slug}-case-study`;
   const breadcrumbId = pageUrl ? `${pageUrl}#breadcrumb` : `#${project.slug}-breadcrumb`;
   const keywords = [...project.data.typeTags, ...project.data.techTags].join(', ');

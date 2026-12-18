@@ -11,8 +11,12 @@ const specialties = [
   ['Payments and monetization', 'storekit-payments-monetization'],
   ['App rescue and modernization', 'app-rescue-modernization'],
 ] as const;
+const items = [
+  ...serviceListings.map(({ directoryTitle, title, slug }) => ({ name: directoryTitle ?? title, path: servicePath(slug) })),
+  ...specialties.map(([name, slug]) => ({ name, path: servicePath(slug) })),
+];
 ---
-<Landing heading="Services" title="Mobile App, Backend & Automation Services | Dan Kurman" canonicalPath="/services/" description="I can own a mobile product or join your team to deliver a particular feature or integration.">
+<Landing heading="Services" title="Mobile App, Backend & Automation Services | Dan Kurman" canonicalPath="/services/" items={items} description="I can own a mobile product or join your team to deliver a particular feature or integration.">
   <LandingHero
     slot="intro"
     heading="Services"

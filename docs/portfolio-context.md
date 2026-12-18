@@ -171,10 +171,12 @@ This file captures project knowledge and decisions that should survive across ch
 - Base metadata should include author, canonical URL, Open Graph locale, Open Graph image dimensions/type when known, Twitter card metadata, and the favicon set.
 - JSON-LD is built in `src/lib/seo.ts`:
   - homepage emits `Person`, `ProfilePage`, and `WebSite`;
+  - About & Experience emits its own `ProfilePage` pointing to the same homepage `#person`. Keep the existing address limited to the homepage and project graphs.
+  - Work and Services emit `CollectionPage` with an ordered `ItemList` matching visible card and specialty links. Use the rendered data sources for names and destinations.
   - project pages emit `CreativeWork` and `BreadcrumbList`;
   - service pages omit breadcrumbs and emit `Service`, with a Person provider referencing the same homepage person ID; no added geography, prices, ratings, or reviews;
   - `Daniyar Kurmanbayev` is the full/legal person name and `Dan Kurman` is the public/alternate name;
-  - LinkedIn is the stable `sameAs` URL;
+  - reuse the homepage `#person` ID for authors, creators and providers. Use untagged LinkedIn and GitHub profile URLs for `sameAs`. Keep `siteOwner.expertise` grounded in public work, with native iOS first. The order of `knowsAbout` does not encode proficiency.
   - project `typeTags` and `techTags` are used as JSON-LD keywords.
 - `src/data/work-groups.ts` owns each Work group's stable ID, legacy homepage bookmarks, navigation label, heading and ordered project slugs. Old bookmarks forward to the group ID. Preserve current homepage section anchors as on-page destinations.
 - Set `relatedProjectSlugs` in each case study to one to three other projects in reading order. Lead with work that addresses a similar buyer problem or demonstrates a similar responsibility. Each entry must be unique and point to an existing project.
