@@ -160,6 +160,7 @@ This file captures project knowledge and decisions that should survive across ch
 
 ## SEO Conventions
 
+- Maintain `src/data/sitemap-lastmod.json` by canonical path. Record the timestamp with timezone of the latest substantive content, link, image description or structured data change. Include affected pages when shared content changes. Keep dates stable across builds, cosmetic edits and tooling changes. Add or retire entries with their routes. The release check compares the generated XML with these timestamps.
 - Keep `public/favicon.ico` as the root fallback containing the unchanged 32px and 96px DK PNGs. Preserve the explicit PNG and Apple touch links.
 
 - Keep SEO platform-neutral for Upwork, LinkedIn, resume, search, and direct client traffic. Do not add keyword stuffing, fake ratings, fake testimonials, fake service pricing, or claims that are not backed by the portfolio content.

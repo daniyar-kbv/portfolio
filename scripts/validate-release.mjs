@@ -2,6 +2,8 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { load } from 'cheerio';
 
+import modified from '../src/data/sitemap-lastmod.json' with { type: 'json' };
+
 const dist = new URL('../dist/', import.meta.url);
 const origin = new URL(process.env.SITE_URL || 'https://dankurman.com').origin;
 const read = file => readFile(new URL(file, dist), 'utf8');
@@ -17,7 +19,17 @@ const sitemap = new Set();
 for (const location of index) {
   const url = new URL(location);
   check(url.origin === origin, `Wrong sitemap origin: ${location}`);
-  for (const entry of locs(await read(url.pathname.slice(1)))) sitemap.add(entry);
+  const xml = load(await read(url.pathname.slice(1)), { xml: true });
+  for (const entry of xml('url')) {
+    const href = xml(entry).children('loc').text();
+    sitemap.add(href);
+    const timestamp = Date.parse(modified[new URL(href).pathname]);
+    check(timestamp <= Date.now() && timestamp === Date.parse(xml(entry).children('lastmod').text()),
+      `Missing, mismatched or future sitemap lastmod for ${href}`);
+  }
+}
+for (const route of Object.keys(modified)) {
+  check(sitemap.has(origin + route), `Obsolete sitemap lastmod for ${route}`);
 }
 const files = await readdir(dist, { recursive: true });
 const canonicalPages = new Set();

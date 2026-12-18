@@ -129,7 +129,14 @@ async function assertServiceSeo() {
   const sitemapUrls = new Set<string>();
   for (const file of (await readdir(distDir)).filter(file => /^sitemap-\d+\.xml$/.test(file))) {
     const xml = load(await readFile(path.join(distDir, file), 'utf8'), { xml: true });
-    for (const loc of xml('url > loc')) sitemapUrls.add(xml(loc).text());
+    for (const entry of xml('url')) {
+      const location = xml(entry).children('loc').text();
+      sitemapUrls.add(location);
+      const dates = xml(entry).children('lastmod');
+      const date = dates.text();
+      check(location, dates.length === 1 && Number.isFinite(Date.parse(date)) &&
+        Date.parse(date) <= Date.now(), 'expected one valid, non-future lastmod');
+    }
   }
   const directory = await readPage('services/index.html');
   for (const service of services) {
