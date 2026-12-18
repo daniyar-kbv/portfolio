@@ -189,6 +189,10 @@ async function assertProjectSeo() {
     const nodes = parseJsonLd(scope, $);
     assertIdentity(scope, nodes);
     const work = nodes.find(node => node['@type'] === 'CreativeWork');
+    const description = meta($, 'description');
+    check(scope, description && /\bI\b/.test(description), 'describe the personal contribution in first person');
+    check(scope, description === work?.description && description === meta($, 'og:description') &&
+      description === meta($, 'twitter:description'), 'project descriptions must agree across formats');
     for (const key of ['author', 'creator']) {
       check(scope, (work?.[key] as Record<string, unknown>)?.['@id'] === personId, 'incorrect ' + key);
     }
@@ -252,6 +256,13 @@ for (const [route, title] of [
   const nodes = parseJsonLd(file, $);
   assertIdentity(file, nodes);
   const profile = route === 'about';
+  if (profile) {
+    const intro = $('.landing-hero p').toArray().map(p => $(p).text()).join(' ');
+    check(file, intro.includes('Daniyar Kurmanbayev, also known as Dan Kurman') &&
+      intro.includes('specializing in native iOS') && intro.includes('open to contract work and employment'),
+      'introduce both names, iOS specialty and availability');
+    check(file, $('main a[href="/projects/uniclub/"]').length === 1, 'missing UniClub case study');
+  }
   const page = nodes.find(node => node['@type'] === (profile ? 'ProfilePage' : 'CollectionPage'));
   check(file, page?.['@id'] === url('/' + route + '/#page') &&
     (page.isPartOf as Record<string, unknown>)?.['@id'] === url('/#website'), 'incorrect page or website ID');

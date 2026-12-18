@@ -166,7 +166,8 @@ This file captures project knowledge and decisions that should survive across ch
 - Homepage title and description are maintained in src/data/homepage.ts and cover product delivery and employment.
 - Service pages have unique descriptive titles, descriptions, and H1s, inherited Open Graph/Twitter metadata, canonical URLs from `Astro.site`/`SITE_URL`, and generated sitemap entries. Keep each page useful for a distinct buyer intent; no artificial word-count targets, filler FAQs, near-duplicate landing pages, or location pages.
 - Project page title template: `{Project Title} Case Study | {Project Subtitle} | Dan Kurman`.
-- Project meta descriptions should continue to come from each project’s existing `description` field.
+- Use each project’s `description` for search, social previews and CreativeWork. Describe Dan’s contribution in the first person and distinguish team work, prototypes, testing and releases.
+- On About, follow AirbaFresh’s iOS leadership example with UniClub’s mobile and backend ownership before the role history.
 - Give Work, Services and About descriptive search titles while keeping their navigation labels short. Link a case study to a service when the work just described gives the reader a concrete reason to follow it.
 - Base metadata should include author, canonical URL, Open Graph locale, Open Graph image dimensions/type when known, Twitter card metadata, and the favicon set.
 - JSON-LD is built in `src/lib/seo.ts`:
