@@ -137,6 +137,10 @@
   color: var(--color-text);
 }
 
+.case-study p code {
+  overflow-wrap: anywhere;
+}
+
 .case-study pre code {
   padding: 0;
   background: transparent;
