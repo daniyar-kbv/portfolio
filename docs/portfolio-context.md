@@ -160,6 +160,8 @@ This file captures project knowledge and decisions that should survive across ch
 
 ## SEO Conventions
 
+- Keep `public/favicon.ico` as the root fallback containing the unchanged 32px and 96px DK PNGs. Preserve the explicit PNG and Apple touch links.
+
 - Keep SEO platform-neutral for Upwork, LinkedIn, resume, search, and direct client traffic. Do not add keyword stuffing, fake ratings, fake testimonials, fake service pricing, or claims that are not backed by the portfolio content.
 - The production origin defaults to `https://dankurman.com`, with `SITE_URL` available for other public builds. Project canonical URLs use a trailing slash to match their sitemap entries. The release build checks every indexable page, the sitemap and robots.txt.
 - Canonical links, social image metadata and structured data share the `absoluteUrl` resolver in `src/lib/seo.ts`. Built-page SEO checks parse HTML, JSON-LD and sitemap XML and derive expected URLs independently.

@@ -347,6 +347,19 @@ for (const file of ['index.html', 'privacy/index.html', '404.html']) {
   check(file, $('footer a[href="/privacy/"]').not('[hidden] a, details a').length === 1, 'policy must be accessible without JavaScript');
 }
 
+const icon = await readFile(path.join(distDir, 'favicon.ico')).catch(() => Buffer.alloc(0));
+check('favicon.ico', icon.subarray(0, 6).equals(Buffer.from([0, 0, 1, 0, 2, 0])), 'expected a two-image ICO');
+if (icon.length >= 38) {
+  for (const [index, size] of [32, 96].entries()) {
+    const entry = 6 + index * 16;
+    const offset = icon.readUInt32LE(entry + 12);
+    const length = icon.readUInt32LE(entry + 8);
+    const png = await readFile(path.join(distDir, 'assets/favicon/favicon-' + size + '.png'));
+    check('favicon.ico', icon[entry] === size && icon[entry + 1] === size &&
+      icon.subarray(offset, offset + length).equals(png), 'expected the existing DK icon at ' + size + 'px');
+  }
+}
+
 if (failures.length) {
   console.error('SEO build check failed:');
   failures.forEach(failure => console.error('- ' + failure));
