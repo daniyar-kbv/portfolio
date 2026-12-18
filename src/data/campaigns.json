@@ -5,6 +5,10 @@
   "fiverr:referral:profile": [],
   "outreach:email:contract": [],
   "outreach:email:employment": [],
+  "github:referral:profile": [],
+  "github:referral:profile_readme": [],
+  "github:referral:repo_readme": [],
+  "email:email:signature": [],
   "linkedin:social:contact_info": [],
   "linkedin:social:featured": [],
   "linkedin:messaging:direct": [
@@ -56,6 +60,17 @@
     "technical_product_manager",
     "ai_evaluation"
   ],
+  "cover_letter:document:employment": [
+    "ios",
+    "mobile",
+    "mobile_sdk",
+    "ios_ai",
+    "product_engineering",
+    "technical_product_manager",
+    "ai_evaluation"
+  ],
+  "wellfound:referral:profile": [],
+  "hh:referral:profile": [],
   "job_application:application_form:employment": [
     "ios",
     "mobile",

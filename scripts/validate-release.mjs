@@ -41,6 +41,20 @@ for (const file of files.filter(file => file.endsWith('.html'))) {
   canonicalPages.add(expected);
 }
 for (const entry of sitemap) check(canonicalPages.has(entry), `No indexable page for ${entry}`);
+const redirects = (await read('_redirects')).split(/\r?\n/).filter(line => line.startsWith('/'));
+check(redirects.length <= 2000, 'Cloudflare Pages static redirect limit exceeded');
+const aliases = new Set();
+for (const rule of redirects) {
+  const [alias, target, status] = rule.split(/\s+/);
+  check(!aliases.has(alias), `Duplicate redirect: ${alias}`);
+  aliases.add(alias);
+  check(rule.length <= 1000, `Redirect is too long: ${alias}`);
+  if (alias.startsWith('/assets/')) continue;
+  check(status === '302' && /^\/(?:projects\/[a-z0-9-]+\/)?\?utm_source=/.test(target),
+    `Unexpected sharing destination: ${rule}`);
+  check(canonicalPages.has(origin + target.split('?')[0]), `Missing destination: ${rule}`);
+  check(!sitemap.has(origin + alias + '/'), `Redirect conflicts with an indexable route: ${alias}`);
+}
 check((await read('robots.txt')).split(/\r?\n/).includes(`Sitemap: ${origin}/sitemap-index.xml`), 'Incorrect robots.txt sitemap');
 if (failures.length) throw new Error(failures.join('\n'));
 console.log(`Release URLs verified for ${canonicalPages.size} pages on ${origin}.`);

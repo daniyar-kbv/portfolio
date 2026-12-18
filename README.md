@@ -146,6 +146,10 @@ Legacy Wix contact-link exports are archival only. If the importer is run, it wr
 
 ## Cloudflare Pages Deployment
 
+The generated section of `public/_redirects` maps branded sharing paths to existing pages with approved campaign parameters. Refresh it with the attribution generator alongside the campaign allowlist. Preserve manual asset redirects. The build checks capacity, destinations and sitemap separation.
+
+For local HTTP checks, build first, serve `dist` with `wrangler pages dev dist --ip 127.0.0.1 --port 4399`, then run `node scripts/check-short-links.mjs` in a second terminal. Astro preview alone does not exercise Pages redirects.
+
 - Build command: `npm run build`
 - Output directory: `dist`
 - Node version: use the current project runtime, Node 20+ is recommended

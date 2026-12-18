@@ -2,7 +2,9 @@
 
 ## Optional website analytics
 
-External links use approved source, medium and campaign combinations in `src/data/campaigns.json` with optional campaign content for direct conversation intent or role category. Job form links use the submission platform and `application_form` medium. Resume links retain their PDF or DOCX medium. Refresh the public allowlist from the private attribution generator. Keep campaign data out of internal links, canonicals and shared page URLs. Continue accepting previously issued campaigns.
+Branded sharing aliases are permanent external entry points. Cloudflare Pages serves one static 302 directly to the existing tagged homepage or case study. Keep the redirect free of scripts and events. Only the destination initializes analytics. Exclude aliases from internal navigation, metadata and sitemaps. Keep the portrait redirect and other manual rules outside the generated block in `public/_redirects`. Never accept arbitrary destinations or personal identifiers.
+
+External links use approved source, medium and campaign combinations in `src/data/campaigns.json` with optional campaign content for direct conversation intent or role category. Job form links use the submission platform and `application_form` medium. Resume links retain their PDF or DOCX medium. Cover letters use `cover_letter / document / employment` with an optional role and case study. Job board profiles use the platform as source with `referral / profile` and point to the homepage. Refresh the public allowlist from the private attribution generator. Keep campaign data out of internal links, canonicals and shared page URLs. Continue accepting previously issued campaigns.
 
 Keep the approved privacy policy at `/privacy/` linked from every footer, including when analytics is excluded or JavaScript is off. Only the interactive settings depend on the analytics script.
 
