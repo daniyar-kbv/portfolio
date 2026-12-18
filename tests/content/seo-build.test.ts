@@ -288,10 +288,17 @@ for (const [project, service] of [
   ['blackville', 'storekit-payments-monetization'],
   ['uniclub', 'mobile-app-development'],
   ['kaz-tour-telegram-bot', 'workflow-automation'],
+  ['airbafresh', 'ios-app-development'],
+  ['kalyan-studio-apps', 'storekit-payments-monetization'],
+  ['hashtaggenerator', 'ai-mobile-app-integration'],
+  ['mentalmind', 'app-rescue-modernization'],
+  ['mountainxperience-tracking', 'mobile-app-development'],
+  ['kex', 'mobile-backend-api-integration'],
 ]) {
   const file = 'projects/' + project + '/index.html';
   const $ = await readPage(file);
-  check(file, $('.case-study-content a[href="' + servicePath(service) + '"]').length, 'missing contextual service link');
+  const link = $('.case-study-content p a[href="' + servicePath(service) + '"]');
+  check(file, link.length === 1 && link.text().trim().length > 0, 'expected one contextual link to ' + service);
 }
 
 const policy = await readPage('privacy/index.html');
