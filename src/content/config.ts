@@ -16,6 +16,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     subtitle: z.string(),
+    seoSubtitle: z.string().trim().min(1).optional(),
     description: z.string(),
     heroIntroduction: z.string().optional(),
     workCardSummary: z.string().optional(),
@@ -43,7 +44,8 @@ const projects = defineCollection({
     showMediaBanner: z.boolean(),
     media: z.array(z.string()).optional(),
     screenshots: z.array(z.string()).optional(),
-    coverAlt: z.string().optional(),
+    thumbnailAlt: z.string().trim(),
+    bannerAlts: z.record(z.string().trim().min(1)).optional(),
     relatedProjectSlugs: z.array(z.string().min(1)).min(1).max(3),
     relatedCardSummary: z.string().trim().min(1),
     highlightsHeading: z.string().trim().min(1),

@@ -10,7 +10,6 @@ import ContactSection from '../../components/ContactSection.astro';
 import RelatedProjects from '../../components/RelatedProjects.astro';
 import { siteAssets } from '../../data/assets';
 import { originalImageMetadata } from '../../lib/responsive-images';
-import { homepageHero } from '../../data/homepage';
 import {
   selectRelatedProjects,
   resolveProjectGallery,
@@ -33,9 +32,9 @@ const { Content } = await project.render();
 
 const { slides, hero, poster } = resolveProjectGallery(project);
 const hasLinksSection = shouldRenderProjectLinks(project);
-const seoImage = data.thumbnail || siteAssets.seoImage;
-const thumbnail = data.thumbnail ? await originalImageMetadata(data.thumbnail) : undefined;
-const heroMediaAlt = slides.length ? `${data.title} product visual` : homepageHero.bannerAlt;
+const preview = data.thumbnail && data.thumbnailAlt ? data.thumbnail : undefined;
+const thumbnail = preview ? await originalImageMetadata(preview) : undefined;
+const seoImage = preview ?? siteAssets.seoImage;
 const projectSeoTitle = formatProjectSeoTitle(project);
 const canonicalPath = `/projects/${project.slug}/`;
 const canonicalUrl = absoluteUrl(canonicalPath, Astro.site);
@@ -56,7 +55,7 @@ const relatedProjects = selectRelatedProjects(project, projects);
   ogImage={seoImage}
   ogImageWidth={thumbnail?.width ?? (seoImage === siteAssets.seoImage ? siteAssets.seoImageWidth : undefined)}
   ogImageHeight={thumbnail?.height ?? (seoImage === siteAssets.seoImage ? siteAssets.seoImageHeight : undefined)}
-  ogImageAlt={`${data.title} thumbnail`}
+  ogImageAlt={preview ? data.thumbnailAlt : siteAssets.seoImageAlt}
   ogTitle={projectSeoTitle}
   ogDescription={data.description}
   ogType="article"
@@ -69,7 +68,6 @@ const relatedProjects = selectRelatedProjects(project, projects);
       description={data.heroIntroduction ?? data.workCardSummary ?? data.description}
       banner={hero}
       poster={poster}
-      bannerAlt={heroMediaAlt}
     />
 
     <nav class="project-back-affordance" aria-label="Project navigation">

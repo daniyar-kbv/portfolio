@@ -1,7 +1,6 @@
 ---
 import SectionShell from './SectionShell.astro';
 import { cardImage } from '../lib/responsive-images';
-import { homepageThumbnailAlt } from '../data/homepage';
 import type { ProjectEntry } from '../lib/projects';
 import { selectProjectCardImage } from '../lib/projects';
 
@@ -65,7 +64,7 @@ function getOutcomeHeadline(project: ProjectEntry) {
               <div class="home-featured-proof-media">
                 <img
                   {...await cardImage(image)}
-                  alt={homepageThumbnailAlt[project.slug] ?? ''}
+                  alt={project.data.thumbnailAlt}
                   loading="lazy"
                   decoding="async"
                 />
@@ -95,7 +94,7 @@ function getOutcomeHeadline(project: ProjectEntry) {
             <div class="home-compact-proof-media">
               <img
                 {...await cardImage(image)}
-                alt={homepageThumbnailAlt[project.slug] ?? ''}
+                alt={project.data.thumbnailAlt}
                 loading="lazy"
                 decoding="async"
               />

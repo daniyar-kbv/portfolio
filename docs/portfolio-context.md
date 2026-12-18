@@ -152,7 +152,7 @@ This file captures project knowledge and decisions that should survive across ch
   - `showMediaBanner`
   - `media`
   - `screenshots`
-  - `coverAlt`
+  - `thumbnailAlt` and `bannerAlts`
   - `highlights`
 - The `wix` frontmatter block is archival only.
 - The `wix` frontmatter block is optional for new hand-written project pages because they do not come from Wix imports.
@@ -166,7 +166,8 @@ This file captures project knowledge and decisions that should survive across ch
   Use the same trailing-slash paths in project cards and in-text case-study links.
 - Homepage title and description are maintained in src/data/homepage.ts and cover product delivery and employment.
 - Service pages have unique descriptive titles, descriptions, and H1s, inherited Open Graph/Twitter metadata, canonical URLs from `Astro.site`/`SITE_URL`, and generated sitemap entries. Keep each page useful for a distinct buyer intent; no artificial word-count targets, filler FAQs, near-duplicate landing pages, or location pages.
-- Project page title template: `{Project Title} Case Study | {Project Subtitle} | Dan Kurman`.
+- Project titles use `{Project Title} Case Study | {Project Subtitle} | Dan Kurman`. For titles over the site's 70-character budget, omit "Case Study" and supply a shorter `seoSubtitle` only if needed. Keep the product name, search intent and author across search and social titles. Leave the H1 unchanged.
+- Describe useful thumbnail details once in `thumbnailAlt`. Decorative imagery uses empty alt text. SwiftNetworkRouting has a placeholder thumbnail, so its share preview uses the portfolio image. Key `bannerAlts` by exact media path, including videos. Describe what the screenshots show or what a chart demonstrates. The hero, walkthrough controls and fullscreen viewer share these descriptions. Keep visible captions and action labels separate.
 - Use each project’s `description` for search, social previews and CreativeWork. Describe Dan’s contribution in the first person and distinguish team work, prototypes, testing and releases.
 - On About, follow AirbaFresh’s iOS leadership example with UniClub’s mobile and backend ownership before the role history.
 - Give Work, Services and About descriptive search titles while keeping their navigation labels short. Link a case study to a service when the work just described gives the reader a concrete reason to follow it.

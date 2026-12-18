@@ -44,7 +44,7 @@ const sectionIcons: Record<ProjectCategory, string> = {
           description={project.data.description}
           techTags={project.data.techTags}
           image={image}
-          alt={project.data.coverAlt || `${project.data.title} preview`}
+          alt={project.data.thumbnailAlt}
           showVisual={category !== 'AI'}
         />
       );

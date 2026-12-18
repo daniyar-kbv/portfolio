@@ -54,8 +54,12 @@ test('walkthroughs honor opt-out, alternate media, explicit order and legacy-onl
   const fallback = { showMediaBanner: true, thumbnail: '/assets/thumb.png' };
   const video = '/assets/demo.mp4';
   const image = '/assets/one.png';
-  const p = project('p', { ...fallback, banners: ['wix:image://old', video, image], bannerCaptions: { [image]: 'Still frame' } });
+  const p = project('p', {
+    ...fallback, banners: ['wix:image://old', video, image], bannerCaptions: { [image]: 'Still frame' },
+    bannerAlts: { [image]: 'Model scores', [video]: 'Detection demo' },
+  });
   const gallery = resolveProjectGallery(p);
+  assert.deepEqual(gallery.slides.map(slide => slide.alt), ['Detection demo', 'Model scores']);
   assert.deepEqual(gallery.slides.map(({ src, type, caption }) => [src, type, caption]), [
     [video, 'video', undefined], [image, 'image', 'Still frame'],
   ]);

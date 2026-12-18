@@ -26,15 +26,15 @@ const hasMultipleBanners = slides.length > 1;
       >
         <div class="project-banner-viewport" data-banner-viewport>
           <div class="project-banner-track" data-banner-track>
-            {slides.map(async ({ src, type, caption, label }, index) => {
-              const alt = `${title} ${label}`;
-              const openLabel = `Open ${alt} fullscreen`;
+            {slides.map(async ({ src, type, caption, label, alt }, index) => {
+              const openLabel = `Open ${title} ${label} fullscreen`;
 
               return (
                 <button
                   type="button"
                   class:list={['project-banner-button', caption && 'project-banner-button--captioned']}
                   aria-label={caption ? `${caption} ${openLabel}` : openLabel}
+                  aria-description={alt}
                   aria-hidden={index === 0 ? undefined : 'true'}
                   tabindex={index === 0 ? undefined : '-1'}
                   data-lightbox-open
@@ -145,7 +145,7 @@ const hasMultipleBanners = slides.length > 1;
         </div>
         <div class="project-lightbox-stage" data-lightbox-stage>
           <img
-            alt={`${title} ${slides[0].label}`}
+            alt={slides[0].type === 'image' ? slides[0].alt : ''}
             decoding="async"
             class="project-lightbox-image"
             draggable="false"

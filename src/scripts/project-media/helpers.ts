@@ -91,7 +91,7 @@ export function collectProjectMediaSlides(openButtons: HTMLButtonElement[]): Pro
       alt:
         slideMedia instanceof HTMLImageElement
           ? (slideMedia.getAttribute('alt') ?? '')
-          : button.getAttribute('aria-label') ?? '',
+          : button.getAttribute('aria-description') ?? '',
       type: button.dataset.bannerType === 'video' ? 'video' : 'image',
     };
   });

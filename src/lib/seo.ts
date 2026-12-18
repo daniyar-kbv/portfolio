@@ -30,7 +30,10 @@ export function absoluteUrl(pathOrUrl: string | undefined, site: URL | undefined
 }
 
 export function formatProjectSeoTitle(project: ProjectEntry): string {
-  return `${project.data.title} Case Study | ${project.data.subtitle} | ${siteOwner.publicName}`;
+  const { title, subtitle, seoSubtitle } = project.data;
+  const standard = `${title} Case Study | ${subtitle} | ${siteOwner.publicName}`;
+  if (!seoSubtitle && standard.length <= 70) return standard;
+  return `${title} | ${seoSubtitle ?? subtitle} | ${siteOwner.publicName}`;
 }
 
 export function buildServiceStructuredData(service: Service, site: URL | undefined): JsonLdNode[] {

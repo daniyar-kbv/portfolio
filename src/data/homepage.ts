@@ -8,7 +8,6 @@ export const homepageMeta = {
   title: 'Dan Kurman | Senior Mobile Developer for iOS and Android',
   description:
     'Explore Dan Kurman’s work across mobile design, iOS and Android development, backend integration, and engineering leadership. Open to contract work and employment.',
-  ogImageAlt: 'Portfolio SEO image',
 };
 
 export const homepageHero = {
@@ -19,7 +18,7 @@ export const homepageHero = {
     'I work across iOS, Android, and the backend services they depend on. Native iOS is my deepest specialty.',
   availability: 'Open to contract work and employment.',
   secondaryIdentity: `${siteOwner.legalName} · ${siteOwner.location}`,
-  bannerAlt: 'Portfolio banner',
+  bannerAlt: '',
   ctas: [
     {
       label: 'Email me about your project',
@@ -71,15 +70,6 @@ export type ServiceArea = (typeof serviceAreas)[number];
 
 export const featuredProofSlugs = ['uniclub', 'blackville', 'mountainxperience-tracking'] as const;
 export const compactProofSlugs = ['kalyan-studio-apps', 'airbafresh', 'slackless'] as const;
-// Describe only details the thumbnail adds to the adjacent project story.
-export const homepageThumbnailAlt: Record<string, string> = {
-  uniclub: '',
-  blackville: 'Product grid with furniture and clothing, category filters, and a shopping cart.',
-  'mountainxperience-tracking': 'A satellite map shows a recorded route and three labeled positions.',
-  'kalyan-studio-apps': 'Music player with tempo controls and a metronome.',
-  airbafresh: 'Grocery catalog with bread prices and a quantity selector for each item.',
-  slackless: 'Screen time summary showing time spent in each app against a daily limit.',
-};
 export const projectOutcomeCopy: Record<string,string> = {
   'kalyan-studio-apps': 'Musicians could preview the Heritage Collection recordings before buying them and keep access to the music they already owned.',
   airbafresh: "A shopper's delivery address determined which warehouse supplied the groceries they could order.",

@@ -70,6 +70,7 @@ export function selectProjectCardImage(project: ProjectEntry): string | null {
 }
 
 export interface GallerySlide {
+  alt: string;
   src: string;
   type: 'image' | 'video';
   caption?: string;
@@ -94,11 +95,12 @@ export function resolveProjectGallery({ data }: ProjectEntry) {
     : [];
   const slides: GallerySlide[] = sources.map((src, index) => ({
     src,
+    alt: data.bannerAlts?.[src] ?? (src === data.thumbnail ? data.thumbnailAlt : ''),
     type: getRenderableMediaType(src),
     caption: data.bannerCaptions?.[src],
     label: sources.length > 1 ? getBannerLabel(src, index) : 'banner',
   }));
-  const hero = slides[0] ?? { type: 'image' as const, src: siteAssets.heroImage };
+  const hero = slides[0] ?? { type: 'image' as const, src: siteAssets.heroImage, alt: '' };
   const poster = hero.type === 'video'
     ? slides.find(slide => slide.type === 'image')?.src ?? siteAssets.heroImage
     : undefined;

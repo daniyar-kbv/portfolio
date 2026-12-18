@@ -45,8 +45,15 @@ for (const slug of projectSlugs) {
       await expect(dialog).toBeVisible();
       const viewer = dialog.locator('img:visible, video:visible');
       await expect(viewer).toHaveAttribute('src', original);
+      const description = await active.getAttribute('aria-description');
+      expect(description).toBeTruthy();
+      await expect(active).toHaveAccessibleDescription(description!);
       if (await viewer.evaluate(el => el.tagName === 'IMG')) {
+        await expect(active.locator('img')).toHaveAttribute('alt', description!);
+        await expect(viewer).toHaveAttribute('alt', description!);
         await expect.poll(() => viewer.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      } else {
+        await expect(viewer).toHaveAttribute('aria-label', description!);
       }
       await page.keyboard.press('Escape');
       await expect(dialog).toHaveCount(0);

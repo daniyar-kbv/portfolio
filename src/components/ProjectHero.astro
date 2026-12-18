@@ -5,9 +5,8 @@ import { bannerImage } from '../lib/responsive-images';
 interface Props {
   title: string;
   description: string;
-  banner: Pick<GallerySlide, 'src' | 'type'>;
+  banner: Pick<GallerySlide, 'src' | 'type' | 'alt'>;
   poster?: string | null;
-  bannerAlt?: string;
 }
 
 const {
@@ -15,7 +14,6 @@ const {
   description,
   banner,
   poster,
-  bannerAlt = `${title} banner`,
 } = Astro.props as Props;
 
 const still = poster ? await bannerImage(poster) : undefined;
@@ -26,7 +24,7 @@ const still = poster ? await bannerImage(poster) : undefined;
     {banner.type === 'video' && (
       <video
         src={banner.src}
-        aria-label={bannerAlt}
+        aria-label={banner.alt}
         muted
         loop
         poster={still?.src}
@@ -39,7 +37,7 @@ const still = poster ? await bannerImage(poster) : undefined;
     {banner.type === 'image' && (
       <img
         {...await bannerImage(banner.src)}
-        alt={bannerAlt}
+        alt={banner.alt}
         width="1512"
         height="156"
         loading="eager"

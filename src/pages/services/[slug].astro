@@ -8,7 +8,7 @@ import WorkProjectCard from '../../components/WorkProjectCard.astro';
 import ContactSection from '../../components/ContactSection.astro';
 import { createProjectLookup, selectProjectCardImage } from '../../lib/projects';
 import { siteAssets } from '../../data/assets';
-import { siteContact, siteOwner } from '../../data/identity';
+import { siteContact } from '../../data/identity';
 import { services, servicePath, type Service } from '../../data/services';
 import { buildServiceStructuredData } from '../../lib/seo';
 
@@ -34,7 +34,6 @@ const related = service.related.map((slug) => {
   title={service.seoTitle}
   description={service.description}
   canonicalPath={servicePath(service.slug)}
-  ogImageAlt={`${service.title} by ${siteOwner.publicName}`}
   ogImageWidth={siteAssets.seoImageWidth}
   ogImageHeight={siteAssets.seoImageHeight}
   structuredData={buildServiceStructuredData(service, Astro.site)}
@@ -53,7 +52,7 @@ const related = service.related.map((slug) => {
           <p class="home-proof-project-label">{featuredProject.data.title}</p>
           <h2 id="featured-title" class="section-title">{featured.label}</h2>
         </header>
-        {thumbnail && <img class="feature-image" {...await cardImage(thumbnail)} alt="" decoding="async" />}
+        {thumbnail && <img class="feature-image" {...await cardImage(thumbnail)} alt={featuredProject.data.thumbnailAlt} decoding="async" />}
         <div class="feature-story">
           <p>{featured.text}</p>
           <span class="detail-link">Read the {featuredProject.data.title} case study</span>

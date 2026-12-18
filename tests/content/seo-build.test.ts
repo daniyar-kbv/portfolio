@@ -14,7 +14,17 @@ function check(scope: string, condition: unknown, message: string) {
 }
 
 async function readPage(file: string) {
-  return load(await readFile(path.join(distDir, file), 'utf8'));
+  const $ = load(await readFile(path.join(distDir, file), 'utf8'));
+  for (const img of $('img.work-image, img.feature-image')) {
+    const placeholder = $(img).closest('a').attr('href') === '/projects/swiftnetworkrouting/';
+    const alt = $(img).attr('alt');
+    check(file, placeholder ? alt === '' : descriptive(alt), 'use descriptive card text except for the placeholder');
+  }
+  return $;
+}
+
+function descriptive(alt?: string) {
+  return !!alt?.trim() && !/\b(banner|thumbnail|product visual|preview|screenshot)( \d+)?$|\.(png|webp|avif|jpe?g)$/i.test(alt.trim());
 }
 
 function meta($: CheerioAPI, key: string) {
@@ -88,7 +98,7 @@ function assertHomepageSeo($: CheerioAPI) {
   check(scope, images.length, 'missing selected-work thumbnails');
   for (const image of images) {
     const alt = $(image).attr('alt');
-    check(scope, alt !== undefined && !/\.(png|jpe?g|webp)\b/i.test(alt), 'selected-work thumbnail has missing or filename alt text');
+    check(scope, $(image).closest('picture').length ? alt === '' : descriptive(alt), 'describe supporting screenshots and leave the redundant lead image decorative');
   }
   for (const size of [32, 96]) {
     check(scope, $('head link[rel~="icon"][type="image/png"][sizes="' + size + 'x' + size + '"][href="/assets/favicon/favicon-' + size + '.png"]').length, 'missing favicon at size ' + size);
@@ -179,6 +189,7 @@ async function assertServiceSeo() {
 }
 
 async function assertProjectSeo() {
+  const titles = new Set<string>();
   const entries = await readdir(path.join(distDir, 'projects'), { withFileTypes: true });
   const routes = new Set(entries.filter(entry => entry.isDirectory()).map(entry => entry.name));
   const highlightHeadings = new Set<string>();
@@ -189,6 +200,25 @@ async function assertProjectSeo() {
     const nodes = parseJsonLd(scope, $);
     assertIdentity(scope, nodes);
     const work = nodes.find(node => node['@type'] === 'CreativeWork');
+    const title = $('head title').text();
+    check(scope, title.length <= 70 && title.endsWith(' | Dan Kurman') && title.includes($('main h1').text().trim())
+      && !titles.has(title), 'use a short, unique project title with the project and author');
+    titles.add(title);
+    check(scope, title === meta($, 'og:title') && title === meta($, 'twitter:title'), 'sharing titles must match');
+    const preview = meta($, 'og:image:alt');
+    check(scope, descriptive(preview) && preview === meta($, 'twitter:image:alt'), 'describe the shared image');
+    const descriptions = new Set<string>();
+    for (const img of $('img.project-gallery-image')) {
+      const alt = $(img).attr('alt') ?? '';
+      check(scope, descriptive(alt) && !descriptions.has(alt), 'describe each walkthrough image separately');
+      descriptions.add(alt);
+      check(scope, $(img).closest('button').attr('aria-description') === alt, 'expose the description on the fullscreen control');
+    }
+    const hero = $('.project-hero-image');
+    const firstSlide = $('[data-banner-slide]').first();
+    const heroText = hero.attr(hero.is('video') ? 'aria-label' : 'alt');
+    check(scope, heroText === (firstSlide.attr('aria-description') ?? ''), 'hero must match the walkthrough or be decorative');
+    if (hero.is('video')) check(scope, descriptive(heroText), 'describe the demo video');
     const description = meta($, 'description');
     check(scope, description && /\bI\b/.test(description), 'describe the personal contribution in first person');
     check(scope, description === work?.description && description === meta($, 'og:description') &&
@@ -197,13 +227,19 @@ async function assertProjectSeo() {
       check(scope, (work?.[key] as Record<string, unknown>)?.['@id'] === personId, 'incorrect ' + key);
     }
     if (slug === 'blackville') {
-      check(scope, $('head title').text() === 'Blackville Case Study | iOS Marketplace Launch and Checkout Rebuild | Dan Kurman', 'incorrect project title');
+      check(scope, title === 'Blackville | iOS Marketplace Launch and Checkout Rebuild | Dan Kurman', 'incorrect project title');
       check(scope, canonical($) === url('/projects/blackville/'), 'incorrect project canonical');
       for (const type of ['CreativeWork', 'BreadcrumbList']) {
         check(scope, nodes.some(node => node['@type'] === type), 'missing JSON-LD type ' + type);
       }
     }
     const imageUrl = meta($, 'og:image');
+    if (slug === 'swiftnetworkrouting') {
+      check(scope, imageUrl === url('/assets/seo/seo-image.png'), 'avoid sharing the placeholder');
+    } else {
+      check(scope, imageUrl?.startsWith(url('/assets/projects/' + slug + '/')), 'share the project image');
+    }
+    check(scope, imageUrl === work?.image && imageUrl === meta($, 'twitter:image'), 'preview URLs must match');
     if (!imageUrl?.startsWith(url('/'))) {
       check(scope, false, 'link preview image must have an absolute site URL');
     } else {

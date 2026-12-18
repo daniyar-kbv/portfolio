@@ -4,6 +4,7 @@ export const siteAssets = {
   appleTouchIcon: '/assets/favicon/apple-touch-icon.png',
   heroImage: '/assets/hero/banner-apps.png',
   seoImage: '/assets/seo/seo-image.png',
+  seoImageAlt: 'A collection of Dan Kurman’s iPhone screens for shopping, screen time, goal tracking and class booking.',
   seoImageWidth: 2098,
   seoImageHeight: 1986,
   seoImageType: 'image/png',
